@@ -12,8 +12,55 @@ let getUsers = () => new Promise((resolve, reject) => {
     })
 })
 
-let getUser = () => new Promise((resolve, reject) => {
-    let sql = `SELECT * FROM user WHERE id = ${db.escape(2)}`;
+let getUser = (id) => new Promise((resolve, reject) => {
+    let sql = `SELECT * FROM user WHERE id = ${db.escape(parseInt('2'))}`;
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result);
+        }
+    })
+})
+
+let createUser = (userData) => new Promise((resolve, reject) => {
+    let sql = `INSERT INTO user (username, email, password) VALUES (` +
+        db.escape(userData.username) + ", " +
+        db.escape(userData.email) + ", " +
+        db.escape(userData.password) + ')';
+
+    console.log(sql);
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result);
+        }
+    })
+})
+
+let updateUser = (userData) => new Promise((resolve, reject) => {
+    let sql = `UPDATE user SET` +
+        'username = ' + db.escape(userData.username) + ", " +
+        'email = ' + db.escape(userData.email) + ", " +
+        'password = ' + db.escape(userData.password) +
+        'WHERE id = ' + db.escape(parseInt(userData.id));
+
+    console.log(sql);
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result);
+        }
+    })
+})
+
+let deleteUser = (id) => new Promise((resolve, reject) => {
+    let sql = `DELETE FROM user WHERE id = ${db.escape(parseInt(id))}`;
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -26,5 +73,8 @@ let getUser = () => new Promise((resolve, reject) => {
 
 module.exports = {
     getUsers,
-    getUser
+    getUser,
+    createUser,
+    updateUser,
+    deleteUser
 }
