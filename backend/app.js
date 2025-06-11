@@ -1,0 +1,38 @@
+const express = require('express');
+const app = express();
+const port = 3000;
+
+const db = require('./services/database');
+// const ws = require('./services/websockets');
+
+const path = require("path");
+//
+// app.set("views", path.join(__dirname, "views"));
+// app.set("view engine", "ejs");
+
+app.use(express.static(path.join(__dirname, "public")));
+app.use('/images', express.static('public/images'));
+
+// const cookieParser = require("cookie-parser");
+// app.use(cookieParser());
+
+const bodyParser = require('body-parser');
+app.use(bodyParser.json());
+app.use(bodyParser.urlencoded({extended: true}));
+
+
+const indexRouter = require("./routes/index");
+const trackRouter = require("./routes/track");
+
+app.use("/", indexRouter);
+app.use("/tracks", trackRouter);
+
+// function errorHandler(error, req, res, next) {
+//     res.render("error", {error: error})
+// }
+
+// app.use(errorHandler);
+
+app.listen(port, () => {
+    console.log(`Example app listening at http://localhost:${port}`);
+});
