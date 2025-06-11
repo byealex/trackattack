@@ -23,9 +23,13 @@ app.use(bodyParser.urlencoded({extended: true}));
 
 const indexRouter = require("./routes/index");
 const trackRouter = require("./routes/track");
+const lapRouter = require("./routes/lap");
+const commentRouter = require("./routes/comment");
 
 app.use("/", indexRouter);
 app.use("/tracks", trackRouter);
+app.use("/laps", lapRouter);
+app.use("/comments", commentRouter);
 
 // function errorHandler(error, req, res, next) {
 //     res.render("error", {error: error})
