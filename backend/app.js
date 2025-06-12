@@ -1,4 +1,5 @@
 const express = require('express');
+const cors = require('cors');
 const app = express();
 const port = 3000;
 
@@ -10,11 +11,18 @@ const path = require("path");
 // app.set("views", path.join(__dirname, "views"));
 // app.set("view engine", "ejs");
 
-app.use(express.static(path.join(__dirname, "public")));
-app.use('/images', express.static('public/images'));
+app.use(cors({
+    origin: 'http://localhost:5173',
+    credentials: true
+}))
 
-// const cookieParser = require("cookie-parser");
-// app.use(cookieParser());
+
+app.use(express.static(path.join(__dirname, "public")));
+// app.use(express.static('public'));
+// app.use('/images', express.static('public/images'));
+
+const cookieParser = require("cookie-parser");
+app.use(cookieParser());
 
 const bodyParser = require('body-parser');
 app.use(bodyParser.json());
@@ -22,14 +30,16 @@ app.use(bodyParser.urlencoded({extended: true}));
 
 
 const indexRouter = require("./routes/index");
+const userRouter = require("./routes/user");
 const trackRouter = require("./routes/track");
 const lapRouter = require("./routes/lap");
 const commentRouter = require("./routes/comment");
 
 app.use("/", indexRouter);
+app.use("/users", userRouter);
 app.use("/tracks", trackRouter);
 app.use("/laps", lapRouter);
-app.use("/comments", commentRouter);
+app.use("/", commentRouter);
 
 // function errorHandler(error, req, res, next) {
 //     res.render("error", {error: error})

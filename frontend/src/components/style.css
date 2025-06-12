@@ -1,0 +1,43 @@
+#root {
+    width: 100%;
+}
+
+
+body {
+    padding: 20px;
+    background-color: #252525;
+    color: #f0f0f0;
+    font-family: monospace;
+    display: flex;
+    flex-direction: column;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 0;
+    font-size: 16px;
+}
+
+nav a {
+    color: #f0f0f0;
+    text-decoration: none;
+    padding: 0.25rem 0.5rem;
+}
+
+nav a:hover {
+    color: #FDD814;
+}
+
+.main-nav {
+    display: flex;
+    justify-content: start;
+    align-items: center;
+}
+
+#newPost {
+    background-color: #181818;
+    padding: .75rem 1.5rem;
+    border-radius: 100px;
+}

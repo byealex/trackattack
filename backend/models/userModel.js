@@ -1,3 +1,4 @@
+const bcrypt = require("bcrypt");
 const db = require("../services/database").config;
 
 let getUsers = () => new Promise((resolve, reject) => {
@@ -13,7 +14,7 @@ let getUsers = () => new Promise((resolve, reject) => {
 })
 
 let getUser = (id) => new Promise((resolve, reject) => {
-    let sql = `SELECT * FROM user WHERE id = ${db.escape(parseInt('2'))}`;
+    let sql = `SELECT * FROM user WHERE id = ${db.escape(id)}`;
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -24,7 +25,8 @@ let getUser = (id) => new Promise((resolve, reject) => {
     })
 })
 
-let createUser = (userData) => new Promise((resolve, reject) => {
+let createUser = (userData) => new Promise(async(resolve, reject) => {
+    userData.password = await bcrypt.hash(userData.password, 10);
     let sql = `INSERT INTO user (username, email, password) VALUES (` +
         db.escape(userData.username) + ", " +
         db.escape(userData.email) + ", " +
@@ -41,12 +43,13 @@ let createUser = (userData) => new Promise((resolve, reject) => {
     })
 })
 
-let updateUser = (id, userData) => new Promise((resolve, reject) => {
-    let sql = `UPDATE user SET` +
+let updateUser = (id, userData) => new Promise(async(resolve, reject) => {
+    userData.password = await bcrypt.hash(userData.password, 10);
+    let sql = `UPDATE user SET ` +
         'username = ' + db.escape(userData.username) + ", " +
         'email = ' + db.escape(userData.email) + ", " +
         'password = ' + db.escape(userData.password) +
-        'WHERE id = ' + db.escape(id);
+        ' WHERE id = ' + db.escape(id);
 
     console.log(sql);
 

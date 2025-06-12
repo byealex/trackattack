@@ -1,5 +1,4 @@
 const commentModel = require ('../models/commentModel')
-const lapModel = require("../models/lapModel");
 
 function getComments(req, res, next) {
     commentModel.getComments()
@@ -8,8 +7,9 @@ function getComments(req, res, next) {
 }
 
 function createComment(req, res, next) {
+    const lapId = req.params.lapId;
     const commentData = req.body;
-    lapModel.createLap(commentData)
+    commentModel.createComment(lapId, commentData)
         .then(result => {
             res.status(201).json({ message: 'Comment created successfully' });
         })
@@ -19,7 +19,7 @@ function createComment(req, res, next) {
 function updateComment(req, res, next) {
     const commentId = req.params.id;
     const commentData = req.body;
-    lapModel.updateLap(commentId, commentData)
+    commentModel.updateComment(commentId, commentData)
         .then(result => {
             res.json({ message: 'Comment updated successfully' });
         })
@@ -28,7 +28,7 @@ function updateComment(req, res, next) {
 
 function deleteComment(req, res, next) {
     const commentId = req.params.id;
-    lapModel.deleteLap(commentId)
+    commentModel.deleteComment(commentId)
         .then(result => {
             res.json({ message: 'Comment deleted successfully' });
         })

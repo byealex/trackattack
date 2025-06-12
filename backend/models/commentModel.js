@@ -14,11 +14,11 @@ let getComments = () => new Promise((resolve, reject) => {
     })
 })
 
-let createComment = (commentData) => new Promise((resolve, reject) => {
-    let sql = `INSERT INTO user (content, user_id, lap_id) VALUES (` +
+let createComment = (lapId, commentData) => new Promise((resolve, reject) => {
+    let sql = `INSERT INTO comment (content, user_id, lap_id) VALUES (` +
         db.escape(commentData.content) + ", " +
         db.escape(commentData.user_id) + ", " +
-        db.escape(commentData.lap_id) + ')';
+        db.escape(lapId) + ')';
 
     console.log(sql);
 
@@ -32,11 +32,11 @@ let createComment = (commentData) => new Promise((resolve, reject) => {
 })
 
 let updateComment = (id, commentData) => new Promise((resolve, reject) => {
-    let sql = `UPDATE user SET` +
+    let sql = `UPDATE comment SET ` +
         'content = ' + db.escape(commentData.content) + ", " +
         'user_id = ' + db.escape(commentData.user_id) + ", " +
-        'lap_id = ' + db.escape(commentData.password) +
-        'WHERE id = ' + db.escape(id);
+        'lap_id = ' + db.escape(commentData.lap_id) +
+        ' WHERE id = ' + db.escape(id);
 
     console.log(sql);
 

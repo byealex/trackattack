@@ -1,4 +1,15 @@
 const userModel = require("../models/userModel");
+const authenticationService = require("../services/authentication");
+
+function handleLogin(req, res, next) {
+    userModel.getUsers()
+        .then((users) => {
+            authenticationService.authenticateUser(req.body, users, res);
+        })
+        .catch((err) => {
+            next(err)
+        })
+}
 
 function getUsers(req, res, next) {
     userModel.getUsers()
@@ -7,7 +18,16 @@ function getUsers(req, res, next) {
 }
 
 function getUser(req, res, next) {
-    const userId = req.params.id;
+    const userId = parseInt(req.params.id);
+    // const loggedInUserId = req.user.id;
+
+    // console.log("Type of userId: " + typeof (userId));
+    // console.log("Type of loggedInUserId: " + typeof(loggedInUserId));
+    // potentially make a middleware out of this if
+    // if (loggedInUserId !== userId) {
+    //     return res.status(403).json({ message: "Forbidden: not your data." });
+    // }
+
     userModel.getUser(userId)
         .then(user => {
             if (!user || user.length === 0) {
@@ -47,6 +67,7 @@ function deleteUser(req, res, next) {
 }
 
 module.exports = {
+    handleLogin,
     getUsers,
     getUser,
     createUser,

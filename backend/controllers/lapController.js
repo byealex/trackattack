@@ -7,7 +7,7 @@ function getLaps(req, res, next) {
 }
 
 function getLapDetails(req, res, next) {
-    const id = req.params.lapId;
+    const id = req.params.id;
     lapModel.getLapDetails(id)
         .then(lap => res.json(lap))
         .catch(err => res.sendStatus(500))
