@@ -1,24 +1,45 @@
-import {BrowserRouter as Router, Routes, Route} from 'react-router-dom';
+import {BrowserRouter as Router, Routes, Route, Link} from 'react-router-dom';
 import Homepage from './components/HomePage.jsx';
 import Tracks from './components/Tracks.jsx';
+import PostLapForm from './components/PostLapForm.jsx';
+import Profile from './components/Profile.jsx';
+import LoginPage from "./components/Login.jsx";
+import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
 function App() {
+    // const token = localStorage.getItem('token')
 
     return (
         <Router>
             <nav>
                 <div>
-                    <a href="/">Logo</a>
+                    <Link to="/">Logo</Link>
                 </div>
                 <div className="main-nav">
-                    <a href="/tracks">Tracks</a>
-                    <a id="newPost" href="/laps/newLap">+ Post</a>
-                    <a href="/users/1">Profile</a>
+                    <Link to="/tracks">Tracks</Link>
+                    <Link id="newPost" to="/laps/newLap">+ Post</Link>
+                    <Link to={`/users/profile`}>Profile</Link>
                 </div>
             </nav>
             <Routes>
                 <Route path='/' element={<Homepage/>}/>
-                <Route path='/tracks' element={<Tracks/>}/>
+                <Route path='/login' element={<LoginPage/>}/>
+
+                <Route path='/tracks' element={
+                    <ProtectedRoute>
+                        <Tracks/>
+                    </ProtectedRoute>
+                }/>
+                <Route path='/laps/newLap' element={
+                    <ProtectedRoute>
+                        <PostLapForm/>
+                    </ProtectedRoute>
+                }/>
+                <Route path='/users/profile' element={
+                    <ProtectedRoute>
+                        <Profile/>
+                    </ProtectedRoute>
+                }/>
             </Routes>
         </Router>
     )

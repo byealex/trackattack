@@ -13,9 +13,15 @@ async function authenticateUser({username, password}, users, res) {
 
     if (user && await checkPassword(password, user.password)) {
         const accessToken = jwt.sign({id: user.id, username: user.username}, ACCESS_TOKEN_SECRET, {expiresIn: "1h"});
-        res.cookie("accessToken", accessToken);
+        // res.cookie("accessToken", accessToken);
         console.log('successfully logged in');
-        res.send('success');
+        res.json({
+            message: 'success',
+            token: accessToken,
+            user: {
+                id: user.id,
+                username: user.username
+            }});
         // res.redirect("/" + user.id);
     } else {
         res.send("Username or password are incorrect.");
@@ -24,13 +30,14 @@ async function authenticateUser({username, password}, users, res) {
 
 function authenticateJWT(req, res, next) {
     console.log('Checking auth middleware')
-    const token = req.cookies['accessToken'];
+    const authHeader = req.headers['authorization'];
+    const token = authHeader && authHeader.split(' ')[1];
 
     if (token) {
         // user here is the payload of the token
         jwt.verify(token, ACCESS_TOKEN_SECRET, (err, user) => {
             if (err) {
-                return res.redirect("/");
+                return res.status(403).json({ error: 'Invalid token' });
             }
 
             console.log(user);
@@ -42,7 +49,7 @@ function authenticateJWT(req, res, next) {
             next();
         })
     } else {
-        return res.redirect("/");
+        return res.status(401).json({ error: 'Unauthorized' });
     }
 }
 

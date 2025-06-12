@@ -1,6 +1,6 @@
 // import {Link} from "react-router-dom";
 // import './HomePage.css';
-
+import './Tracks.css'
 
 import {useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
@@ -14,20 +14,19 @@ function Tracks() {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    // handler function that fetches the user depending on the id of the url
-    const fetchUser = async () => {
+    const fetchTrack = async () => {
         setIsLoading(true);
         setError('');
 
         try {
-            // const token = localStorage.getItem('token');
-            const data = await apiService.getTracks();
-            console.log('Fetched user:', data);
+            const token = localStorage.getItem('token');
+            const data = await apiService.getTracks(token);
+            console.log('Fetched tracks:', data);
             setTracks(data);
         } catch (error) {
             setError(error.message);
             if(error.status === 401 || error.status === 403) {
-                navigate('/users');
+                navigate('/');
             }
         } finally {
             setIsLoading(false);
@@ -36,10 +35,10 @@ function Tracks() {
 
     // triggers every time the id changes
     useEffect(() => {
-        fetchUser();
+        fetchTrack();
     }, []);
 
-    if(isLoading) return <div>Loading users...</div>;
+    if(isLoading) return <div>Loading tracks...</div>;
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
@@ -49,7 +48,6 @@ function Tracks() {
             <table>
                 <thead>
                 <tr>
-                    <th>ID</th>
                     <th>Track Name</th>
                     <th>Layout</th>
                 </tr>
@@ -57,9 +55,8 @@ function Tracks() {
                 <tbody>
                 {tracks.map(track => (
                     <tr key={track.id}>
-                        <td>{track.id}</td>
                         <td>{track.name}</td>
-                        <td><img src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" /></td>
+                        <td><img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" /></td>
                     </tr>
                 ))}
                 </tbody>

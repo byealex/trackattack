@@ -1,26 +1,36 @@
 const apiUrl = import.meta.env.VITE_API_URL;
 
-export const getUser = async(id) => {
+export const login = async (username, password) => {
     try {
-        const response = await fetch(`${apiUrl}/users/${id}`, {
+        const response = await fetch(`${apiUrl}/login`, {
+            method: 'POST',
             headers: {
-                // 'Authorization': `Bearer ${token}`
+                'Content-Type': 'application/json',
             },
-            method: 'GET' //GET is optional since it's the default method
+            body: JSON.stringify({
+                username,
+                password
+            })
         });
 
-        return await response.json();
+        if(!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Login failed')
+        }
+
+        const data = await response.json();
+        localStorage.setItem('token', data.token);
+
     } catch (error) {
-        console.log('Fetch error message: ', error.message);
-        throw new Error('Failed to fetch user');
+        console.error('Login error message: ', error.message);
     }
 }
 
-export const getTracks = async() => {
+export const getProfile = async(token) => {
     try {
-        const response = await fetch(`${apiUrl}/tracks`, {
+        const response = await fetch(`${apiUrl}/users/profile`, {
             headers: {
-                // 'Authorization': `Bearer ${token}`
+                'Authorization': `Bearer ${token}`
             },
             method: 'GET' //GET is optional since it's the default method
         });
@@ -28,6 +38,22 @@ export const getTracks = async() => {
         return await response.json();
     } catch (error) {
         console.log('Fetch error message: ', error.message);
-        throw new Error('Failed to fetch user');
+        throw new Error('Failed to profile');
+    }
+}
+
+export const getTracks = async(token) => {
+    try {
+        const response = await fetch(`${apiUrl}/tracks`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            method: 'GET' //GET is optional since it's the default method
+        });
+
+        return await response.json();
+    } catch (error) {
+        console.log('Fetch error message: ', error.message);
+        throw new Error('Failed to fetch tracks');
     }
 }

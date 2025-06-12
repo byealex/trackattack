@@ -18,9 +18,9 @@ function HomePage() {
     return (
         <div id="home-div">
             <div id="hero-section">
+                <img id="f1-hero-img" src="/f1-hero-cropped.png" alt="generic black and yellow f1 car"/>
                 <h1>Push your limits. Share your best laps. Join the race.</h1>
-                <img src="../../public/f1-hero.png" alt="generic black and yellow f1 car"/>
-                <Link id='hero-btn-post-lap' to='/login'>Post your lap</Link>
+                <Link id='hero-btn-post-lap' to='/laps/newLap'>Post your lap</Link>
             </div>
 
             <div>

@@ -11,6 +11,12 @@ function handleLogin(req, res, next) {
         })
 }
 
+function getProfile(req, res, next) {
+    userModel.getUser(req.user.id)
+        .then(user => res.json(user))
+        .catch(e => res.sendStatus(500))
+}
+
 function getUsers(req, res, next) {
     userModel.getUsers()
         .then(users => res.json(users))
@@ -68,6 +74,7 @@ function deleteUser(req, res, next) {
 
 module.exports = {
     handleLogin,
+    getProfile,
     getUsers,
     getUser,
     createUser,
