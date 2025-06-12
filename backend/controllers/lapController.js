@@ -13,7 +13,38 @@ function getLapDetails(req, res, next) {
         .catch(err => res.sendStatus(500))
 }
 
+function createLap(req, res, next) {
+    const lapData = req.body;
+    lapModel.createLap(lapData)
+        .then(result => {
+            res.status(201).json({ message: 'Lap created successfully' });
+        })
+        .catch(err => res.sendStatus(500));
+}
+
+function updateLap(req, res, next) {
+    const lapId = req.params.id;
+    const lapData = req.body;
+    lapModel.updateLap(lapId, lapData)
+        .then(result => {
+            res.json({ message: 'Lap updated successfully' });
+        })
+        .catch(e => res.sendStatus(500));
+}
+
+function deleteLap(req, res, next) {
+    const lapId = req.params.id;
+    lapModel.deleteLap(lapId)
+        .then(result => {
+            res.json({ message: 'Lap deleted successfully' });
+        })
+        .catch(e => res.sendStatus(500));
+}
+
 module.exports = {
     getLaps,
-    getLapDetails
+    getLapDetails,
+    createLap,
+    updateLap,
+    deleteLap
 }

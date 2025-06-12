@@ -36,17 +36,17 @@ let createUser = (userData) => new Promise((resolve, reject) => {
         if(err) {
             reject(err)
         } else {
-            resolve(result);
+            resolve({id: result.insertId});
         }
     })
 })
 
-let updateUser = (userData) => new Promise((resolve, reject) => {
+let updateUser = (id, userData) => new Promise((resolve, reject) => {
     let sql = `UPDATE user SET` +
         'username = ' + db.escape(userData.username) + ", " +
         'email = ' + db.escape(userData.email) + ", " +
         'password = ' + db.escape(userData.password) +
-        'WHERE id = ' + db.escape(parseInt(userData.id));
+        'WHERE id = ' + db.escape(id);
 
     console.log(sql);
 
@@ -60,7 +60,7 @@ let updateUser = (userData) => new Promise((resolve, reject) => {
 })
 
 let deleteUser = (id) => new Promise((resolve, reject) => {
-    let sql = `DELETE FROM user WHERE id = ${db.escape(parseInt(id))}`;
+    let sql = `DELETE FROM user WHERE id = ${db.escape(id)}`;
 
     db.query(sql, function(err, result, fields) {
         if(err) {
