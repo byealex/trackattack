@@ -5,10 +5,9 @@ import PostLapForm from './components/PostLapForm.jsx';
 import Profile from './components/Profile.jsx';
 import LoginPage from "./components/Login.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
+import LapDetail from "./components/LapDetail.jsx";
 
 function App() {
-    // const token = localStorage.getItem('token')
-
     return (
         <Router>
             <nav>
@@ -38,6 +37,11 @@ function App() {
                 <Route path='/users/profile' element={
                     <ProtectedRoute>
                         <Profile/>
+                    </ProtectedRoute>
+                }/>
+                <Route path='/laps/:id' element={
+                    <ProtectedRoute>
+                        <LapDetail/>
                     </ProtectedRoute>
                 }/>
             </Routes>

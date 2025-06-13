@@ -1,17 +1,29 @@
 const commentModel = require ('../models/commentModel')
+const socket = require("../services/socket");
 
 function getComments(req, res, next) {
-    commentModel.getComments()
+    const lapId = req.params.lapId;
+    commentModel.getComments(lapId)
         .then(comments => res.json(comments))
         .catch(err => res.sendStatus(500))
 }
 
 function createComment(req, res, next) {
     const lapId = req.params.lapId;
+    const userId = req.user.id;
     const commentData = req.body;
-    commentModel.createComment(lapId, commentData)
+    commentModel.createComment(lapId, userId, commentData)
         .then(result => {
-            res.status(201).json({ message: 'Comment created successfully' });
+            const newComment = {
+                id: result.insertId,
+                username: req.user.username,
+                ...commentData,
+                lap_id: lapId
+            }
+            console.log(commentData)
+            console.log('🔁 Emitting newComment:', newComment);
+            socket.getIO().emit('newComment', newComment)
+            res.status(201).json(newComment);
         })
         .catch(err => res.sendStatus(500));
 }
@@ -21,7 +33,12 @@ function updateComment(req, res, next) {
     const commentData = req.body;
     commentModel.updateComment(commentId, commentData)
         .then(result => {
-            res.json({ message: 'Comment updated successfully' });
+            const updatedComment = {
+                id: commentId,
+                ...commentData
+            }
+            socket.getIO().emit('updateComment', updatedComment)
+            res.json(updatedComment);
         })
         .catch(e => res.sendStatus(500));
 }
@@ -30,7 +47,8 @@ function deleteComment(req, res, next) {
     const commentId = req.params.id;
     commentModel.deleteComment(commentId)
         .then(result => {
-            res.json({ message: 'Comment deleted successfully' });
+            socket.getIO().emit('deleteComment', commentId);
+            res.json(result);
         })
         .catch(e => res.sendStatus(500));
 }

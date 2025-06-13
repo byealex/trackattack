@@ -20,7 +20,7 @@ let getUser = (id) => new Promise((resolve, reject) => {
         if(err) {
             reject(err)
         } else {
-            resolve(result);
+            resolve(result[0]);
         }
     })
 })

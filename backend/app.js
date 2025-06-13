@@ -1,6 +1,9 @@
 const express = require('express');
-const cors = require('cors');
 const app = express();
+const http = require('http');
+const server = http.createServer(app);
+const socket = require('./services/socket');
+const io = socket.init(server); // initializes and attaches socket.io
 const port = 3000;
 
 const db = require('./services/database');
@@ -11,6 +14,7 @@ const path = require("path");
 // app.set("views", path.join(__dirname, "views"));
 // app.set("view engine", "ejs");
 
+const cors = require('cors');
 app.use(cors({
     origin: 'http://localhost:5173',
     credentials: true
@@ -47,6 +51,10 @@ app.use("/", commentRouter);
 
 // app.use(errorHandler);
 
-app.listen(port, () => {
+// app.listen(port, () => {
+//     console.log(`Example app listening at http://localhost:${port}`);
+// });
+
+server.listen(port, () => {
     console.log(`Example app listening at http://localhost:${port}`);
 });

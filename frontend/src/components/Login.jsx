@@ -1,5 +1,5 @@
 import {useState} from "react";
-import {useNavigate} from "react-router-dom";
+import {useLocation, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
 // import './LoginPage.css'
 
@@ -10,6 +10,8 @@ function LoginPage() {
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
+    const location = useLocation();
+    const from = location.state?.from?.pathname || '/';
 
     // handles login submission by calling the API and navigating to users if successful
     const handleLogin = async(event) => {
@@ -18,7 +20,7 @@ function LoginPage() {
 
         try {
             await apiService.login(username, password);
-            navigate('/');
+            navigate(from, { replace: true });
         } catch (error) {
             setError(error.message);
             console.error('Login error message: ', error.message);

@@ -57,3 +57,58 @@ export const getTracks = async(token) => {
         throw new Error('Failed to fetch tracks');
     }
 }
+
+export const getLapDetail = async(token, id) => {
+    try {
+        const response = await fetch(`${apiUrl}/laps/${id}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            method: 'GET'
+        });
+        return await response.json();
+    } catch (error) {
+        console.log(error.message)
+        throw new Error('Failed to fetch lap detail')
+    }
+}
+
+export const getComments = async(token, id) => {
+    try {
+        const response = await fetch(`http://localhost:3000/laps/${id}/comments`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            method: 'GET'
+        });
+        return await response.json();
+    } catch (error) {
+        console.log(error.message)
+        throw new Error('Failed to fetch lap detail')
+    }
+}
+
+export const postComment = async (token, lapId, commentInput) => {
+    try {
+        const response = await fetch(`http://localhost:3000/laps/${lapId}/comments`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                lap_id: lapId,
+                content: commentInput
+            })
+        });
+
+        if(!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Login failed')
+        }
+        return await response.json();
+
+    } catch (error) {
+        console.error('Login error message: ', error.message);
+    }
+}

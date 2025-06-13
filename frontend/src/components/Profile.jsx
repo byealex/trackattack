@@ -4,7 +4,7 @@ import {useNavigate} from "react-router-dom";
 
 function Profile() {
     // const { id } = useParams();
-    const [user, setUser] = useState([]);
+    const [user, setUser] = useState('');
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const navigate = useNavigate();
@@ -49,12 +49,10 @@ function Profile() {
     return(
         <div>
             <h1>Profile</h1>
-            {user.map(user => (
                 <div key={user.id}>
                     <p>{user.username}</p>
                     <p>{user.email}</p>
                 </div>
-            ))}
             <button onClick={handleLogout}>Logout</button>
         </div>
     )

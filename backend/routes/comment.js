@@ -5,7 +5,8 @@ const authenticationService = require("../services/authentication");
 
 router.use(authenticationService.authenticateJWT);
 
-router.get('/comments', commentController.getComments);
+// router.get('/comments', commentController.getComments);
+router.get('/laps/:lapId/comments', commentController.getComments);
 
 router.post('/laps/:lapId/comments', commentController.createComment);
 router.post('/comments/:id/edit', commentController.updateComment);

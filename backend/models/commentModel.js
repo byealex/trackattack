@@ -1,9 +1,10 @@
 const db = require("../services/database").config;
 
-let getComments = () => new Promise((resolve, reject) => {
+let getComments = (id) => new Promise((resolve, reject) => {
     let sql = 'SELECT comment.*, user.username ' +
         'FROM comment ' +
-        'JOIN user ON comment.user_Id = user.id';
+        'JOIN user ON comment.user_Id = user.id ' +
+        `WHERE lap_id = ${db.escape(id)}`;
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -14,10 +15,10 @@ let getComments = () => new Promise((resolve, reject) => {
     })
 })
 
-let createComment = (lapId, commentData) => new Promise((resolve, reject) => {
+let createComment = (lapId, userId, commentData) => new Promise((resolve, reject) => {
     let sql = `INSERT INTO comment (content, user_id, lap_id) VALUES (` +
         db.escape(commentData.content) + ", " +
-        db.escape(commentData.user_id) + ", " +
+        db.escape(userId) + ", " +
         db.escape(lapId) + ')';
 
     console.log(sql);
@@ -26,7 +27,7 @@ let createComment = (lapId, commentData) => new Promise((resolve, reject) => {
         if(err) {
             reject(err)
         } else {
-            resolve({id: result.insertId});
+            resolve(result);
         }
     })
 })
