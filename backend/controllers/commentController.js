@@ -18,6 +18,7 @@ function createComment(req, res, next) {
                 id: result.insertId,
                 username: req.user.username,
                 ...commentData,
+                user_id: userId,
                 lap_id: lapId
             }
             console.log(commentData)
@@ -31,7 +32,8 @@ function createComment(req, res, next) {
 function updateComment(req, res, next) {
     const commentId = req.params.id;
     const commentData = req.body;
-    commentModel.updateComment(commentId, commentData)
+    const userId = req.user.id;
+    commentModel.updateComment(commentId, userId, commentData)
         .then(result => {
             const updatedComment = {
                 id: commentId,

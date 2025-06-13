@@ -16,6 +16,8 @@ function LapDetail() {
     // comments
     const [comments, setComments] = useState([])
     const [commentInput, setCommentInput] = useState('');
+    const [editInput, setEditInput] = useState('');
+    const [editingCommentId, setEditingCommentId] = useState(null);
 
     async function fetchLapDetails() {
         try {
@@ -33,7 +35,7 @@ function LapDetail() {
         }
     }
 
-    // fetches the profile of the logged in user so they can comment
+    // fetches the profile of the logged-in user so they can comment
     async function fetchUser() {
         setIsLoading(true);
         setError('');
@@ -62,9 +64,35 @@ function LapDetail() {
     const handleSendComment = async () => {
         if (!commentInput.trim()) return;
 
+        console.log(commentInput);
+
         const token = localStorage.getItem('token');
         const newComment = await apiService.postComment(token, id, commentInput);
         setComments(prev => [...prev, newComment]);
+        setCommentInput('');
+    };
+
+    const handleUpdateComment = async (id) => {
+        if (!editInput.trim()) return;
+
+        console.log(editInput);
+
+        const token = localStorage.getItem('token');
+        const editedComment = await apiService.updateComment(token, id, editInput);
+        setComments(prev =>
+            prev.map(comment =>
+                comment.id === id ? { ...comment, ...editedComment } : comment
+            )
+        );
+
+        setEditInput('');
+        setEditingCommentId(null);
+    };
+
+    const handleDeleteComment = async (id) => {
+        const token = localStorage.getItem('token');
+        await apiService.deleteComment(token, id);
+        setComments(prev => prev.filter(comment => comment.id !== id));
         setCommentInput('');
     };
 
@@ -107,8 +135,13 @@ function LapDetail() {
             <p>{lap.track_name}</p>
             <h2>lap type</h2>
             <p>{lap.type}</p>
-            <h2>Driver</h2>
+            <h2>Driver of this lap</h2>
             <p>{lap.username}</p>
+            <h2>Logged in user</h2>
+            <p>{user.username}</p>
+            <h2>Verified?</h2>
+            <h2>{lap.verified}</h2>
+            <p>{lap.verified ? 'verified' : 'not verified'}</p>
 
             <div id="comment-section">
                 <h2>Comments</h2>
@@ -124,14 +157,40 @@ function LapDetail() {
                     <button onClick={handleSendComment}>Post</button>
                 </div>
                 <div>
-                    <p>Chase Speed</p>
-                    <p>Amazing work mate!</p>
-                </div>
-                <div>
                     {comments.map(c => (
                         <div key={c.id}>
-                            <p><strong>{c.username}</strong></p>
-                            <p>{c.content}</p>
+                            <p><strong>{c.username}</strong> {c.created_at}</p>
+
+                            {editingCommentId === c.id ? (
+                                // show input + save/cancel
+                                <>
+                                    <input
+                                        value={editInput}
+                                        onChange={(e) => setEditInput(e.target.value)}
+                                        onKeyDown={(e) => {
+                                            if (e.key === 'Enter') handleUpdateComment(c.id);
+                                            if (e.key === 'Escape') setEditingCommentId(null);
+                                        }}
+                                    />
+                                    <button onClick={() => handleUpdateComment(c.id)}>Save</button>
+                                    <button onClick={() => setEditingCommentId(null)}>Cancel</button>
+                                </>
+                            ) : (
+                                // show static content + edit/delete
+                                <>
+                                    <p>{c.content}</p>
+                                    {c.user_id === user.id && (
+                                        <>
+                                            <button onClick={() => {
+                                                setEditingCommentId(c.id);
+                                                setEditInput(c.content);
+                                            }}>Edit</button>
+                                            <button onClick={() => handleDeleteComment(c.id)}>Delete</button>
+                                        </>
+                                    )}
+                                </>
+                            )}
+                            <br/>
                         </div>
                     ))}
                 </div>

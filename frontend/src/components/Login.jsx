@@ -1,9 +1,9 @@
 import {useState} from "react";
-import {useLocation, useNavigate} from "react-router-dom";
+import {Link, useLocation, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
 // import './LoginPage.css'
 
-function LoginPage() {
+function Login() {
     // default credentials for testing/demo purposes
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
@@ -54,10 +54,11 @@ function LoginPage() {
                         required
                     />
                 </div>
+                <p>Don't have an account? <Link to={'/register'}>Register</Link></p>
                 <button className='btn btn-primary' type='submit'>Login</button>
             </form>
         </div>
     )
 }
 
-export default LoginPage
+export default Login

@@ -1,5 +1,30 @@
 const apiUrl = import.meta.env.VITE_API_URL;
 
+export const register = async (username, email, password) => {
+    try {
+        const response = await fetch(`${apiUrl}/register`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                username,
+                email,
+                password
+            })
+        });
+
+        if(!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Login failed')
+        }
+
+        // return await response.json();
+    } catch (error) {
+        console.error('Login error message: ', error.message);
+    }
+}
+
 export const login = async (username, password) => {
     try {
         const response = await fetch(`${apiUrl}/login`, {
@@ -102,13 +127,59 @@ export const postComment = async (token, lapId, commentInput) => {
             })
         });
 
-        if(!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.error || 'Login failed')
-        }
+        // if(!response.ok) {
+        //     const errorData = await response.json();
+        //     throw new Error(errorData.error || 'Login failed')
+        // }
+        return await response.json();
+
+    } catch (error) {
+        console.error('Post comment error message: ', error.message);
+    }
+}
+
+export const updateComment = async (token, lapId, commentInput) => {
+    try {
+        const response = await fetch(`http://localhost:3000/comments/${lapId}/edit`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify({
+                content: commentInput
+            })
+        });
+
+        // if(!response.ok) {
+        //     const errorData = await response.json();
+        //     throw new Error(errorData.error || 'Login failed')
+        // }
+        return await response.json();
+
+    } catch (error) {
+        console.error('Update comment error message: ', error.message);
+    }
+}
+
+export const deleteComment = async (token, id) => {
+    try {
+        const response = await fetch(`http://localhost:3000/comments/${id}/delete`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            }
+        });
+
+        // if(!response.ok) {
+        //     const errorData = await response.json();
+        //     throw new Error(errorData.error || 'Login failed')
+        // }
         return await response.json();
 
     } catch (error) {
         console.error('Login error message: ', error.message);
+        throw new Error('Failed to delete user');
     }
 }

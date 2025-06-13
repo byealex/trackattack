@@ -6,6 +6,7 @@ import Profile from './components/Profile.jsx';
 import LoginPage from "./components/Login.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LapDetail from "./components/LapDetail.jsx";
+import Register from "./components/Register.jsx";
 
 function App() {
     return (
@@ -23,6 +24,7 @@ function App() {
             <Routes>
                 <Route path='/' element={<Homepage/>}/>
                 <Route path='/login' element={<LoginPage/>}/>
+                <Route path='/register' element={<Register/>}/>
 
                 <Route path='/tracks' element={
                     <ProtectedRoute>
