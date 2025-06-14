@@ -20,7 +20,7 @@ function Tracks() {
 
         try {
             const token = localStorage.getItem('token');
-            const data = await apiService.getTracks(token);
+            const data = await apiService.getTracks();
             console.log('Fetched tracks:', data);
             setTracks(data);
         } catch (error) {

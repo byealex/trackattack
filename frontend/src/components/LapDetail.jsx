@@ -1,7 +1,9 @@
 import {useEffect, useState} from "react";
 import * as apiService from '../services/apiService.js';
-import {useNavigate, useParams} from "react-router-dom";
+import {Link, useNavigate, useParams} from "react-router-dom";
 import io from "socket.io-client";
+import ReactPlayer from 'react-player';
+import PostLapForm from "./PostLapForm.jsx";
 
 const socket = io("http://localhost:3000");
 
@@ -19,10 +21,10 @@ function LapDetail() {
     const [editInput, setEditInput] = useState('');
     const [editingCommentId, setEditingCommentId] = useState(null);
 
-    async function fetchLapDetails() {
+    const fetchLapDetails = async () => {
         try {
             const token = localStorage.getItem('token');
-            const lapDetails = await apiService.getLapDetail(token, id);
+            const lapDetails = await apiService.getLapDetails(token, id);
             console.log(lapDetails);
             setLap(lapDetails);
         } catch (error) {
@@ -36,7 +38,7 @@ function LapDetail() {
     }
 
     // fetches the profile of the logged-in user so they can comment
-    async function fetchUser() {
+     const fetchUser = async () => {
         setIsLoading(true);
         setError('');
 
@@ -55,7 +57,7 @@ function LapDetail() {
         }
     }
 
-    async function fetchComments() {
+     const fetchComments = async () => {
         const token = localStorage.getItem('token');
         const data = await apiService.getComments(token, id)
         setComments(data);
@@ -67,24 +69,16 @@ function LapDetail() {
         console.log(commentInput);
 
         const token = localStorage.getItem('token');
-        const newComment = await apiService.postComment(token, id, commentInput);
-        setComments(prev => [...prev, newComment]);
+        await apiService.postComment(token, id, commentInput);
+        // setComments(prev => [...prev, newComment]);
         setCommentInput('');
     };
 
     const handleUpdateComment = async (id) => {
         if (!editInput.trim()) return;
 
-        console.log(editInput);
-
         const token = localStorage.getItem('token');
-        const editedComment = await apiService.updateComment(token, id, editInput);
-        setComments(prev =>
-            prev.map(comment =>
-                comment.id === id ? { ...comment, ...editedComment } : comment
-            )
-        );
-
+        await apiService.updateComment(token, id, editInput);
         setEditInput('');
         setEditingCommentId(null);
     };
@@ -92,8 +86,7 @@ function LapDetail() {
     const handleDeleteComment = async (id) => {
         const token = localStorage.getItem('token');
         await apiService.deleteComment(token, id);
-        setComments(prev => prev.filter(comment => comment.id !== id));
-        setCommentInput('');
+        // setComments(prev => prev.filter(comment => comment.id !== id));
     };
 
     useEffect(() => {
@@ -103,16 +96,35 @@ function LapDetail() {
     }, []);
 
     useEffect(() => {
-        socket.on('newComment', (comment) =>  {
-            if(comment.lap_id === lap.id) {
-                setComments(prev => [...prev, comment]);
+        // NEW comment
+        socket.on('newComment', (comment) => {
+            if (comment.lap_id === lap.id) {
+                setComments(prev => [comment, ...prev]);
             }
         });
 
+        // UPDATED comment
+        socket.on('updateComment', (updatedComment) => {
+            setComments(prev =>
+                prev.map(c =>
+                    c.id === updatedComment.id ? { ...c, ...updatedComment } : c
+                )
+            );
+        });
+
+        // DELETED comment
+        socket.on('deleteComment', (commentId) => {
+            setComments(prev => prev.filter(c => c.id !== commentId));
+        });
+
+        // Cleanup on unmount or lap change
         return () => {
             socket.off('newComment');
+            socket.off('updateComment');
+            socket.off('deleteComment');
         };
     }, [lap.id]);
+
 
     // comments debugging purposes
     useEffect(() => {
@@ -127,8 +139,13 @@ function LapDetail() {
     return (
         <div>
             <h1>Lap Detail Page</h1>
+            <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>
             <h2>lap id</h2>
             <p>{lap.id}</p>
+            <h2>car</h2>
+            <p>{lap.car}</p>
+            <h2>game</h2>
+            <p>{lap.game_name}</p>
             <h2>lap time</h2>
             <p>{lap.lap_time}</p>
             <h2>track name</h2>
@@ -139,9 +156,23 @@ function LapDetail() {
             <p>{lap.username}</p>
             <h2>Logged in user</h2>
             <p>{user.username}</p>
+            <h2>URL</h2>
+            <p>{lap.media_url}</p>
             <h2>Verified?</h2>
             <h2>{lap.verified}</h2>
-            <p>{lap.verified ? 'verified' : 'not verified'}</p>
+            <p>{lap.media_url ? 'verified' : 'not verified'}</p>
+
+            <div id="media-section">
+                <ReactPlayer
+                    url={lap.media_url}
+                    width="420px"
+                    height="315px"
+                    controls
+                    playing={false}
+                    onPlay={() => console.log("Video started!")}
+                    onError={(e) => console.error("Error loading video", e)}
+                />
+            </div>
 
             <div id="comment-section">
                 <h2>Comments</h2>

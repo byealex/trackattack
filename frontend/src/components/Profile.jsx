@@ -9,7 +9,7 @@ function Profile() {
     const [error, setError] = useState('');
     const navigate = useNavigate();
 
-    async function fetchUser() {
+    const fetchUser = async () => {
         setIsLoading(true);
         setError('');
 

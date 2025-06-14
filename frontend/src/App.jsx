@@ -25,12 +25,8 @@ function App() {
                 <Route path='/' element={<Homepage/>}/>
                 <Route path='/login' element={<LoginPage/>}/>
                 <Route path='/register' element={<Register/>}/>
+                <Route path='/tracks' element={<Tracks/>}/>
 
-                <Route path='/tracks' element={
-                    <ProtectedRoute>
-                        <Tracks/>
-                    </ProtectedRoute>
-                }/>
                 <Route path='/laps/newLap' element={
                     <ProtectedRoute>
                         <PostLapForm/>
@@ -44,6 +40,11 @@ function App() {
                 <Route path='/laps/:id' element={
                     <ProtectedRoute>
                         <LapDetail/>
+                    </ProtectedRoute>
+                }/>
+                <Route path='/laps/:id/edit' element={
+                    <ProtectedRoute>
+                        <PostLapForm/>
                     </ProtectedRoute>
                 }/>
             </Routes>

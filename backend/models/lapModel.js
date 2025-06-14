@@ -77,7 +77,9 @@ let updateLap = (id, lapData) => new Promise((resolve, reject) => {
         if(err) {
             reject(err)
         } else {
-            resolve(result);
+            console.log('result[0]: ', result[0])
+            console.log('result', result)
+            resolve(id);
         }
     })
 })

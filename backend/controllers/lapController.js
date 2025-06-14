@@ -17,7 +17,10 @@ function createLap(req, res, next) {
     const lapData = req.body;
     lapModel.createLap(lapData)
         .then(result => {
-            res.status(201).json({ message: 'Lap created successfully' });
+            res.status(201).json({
+                message: 'Lap created successfully',
+                id: result.id
+            });
         })
         .catch(err => res.sendStatus(500));
 }
@@ -27,7 +30,10 @@ function updateLap(req, res, next) {
     const lapData = req.body;
     lapModel.updateLap(lapId, lapData)
         .then(result => {
-            res.json({ message: 'Lap updated successfully' });
+            res.json({
+                message: 'Lap updated successfully',
+                id: result
+            });
         })
         .catch(e => res.sendStatus(500));
 }

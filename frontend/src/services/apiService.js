@@ -16,12 +16,12 @@ export const register = async (username, email, password) => {
 
         if(!response.ok) {
             const errorData = await response.json();
-            throw new Error(errorData.error || 'Login failed')
+            throw new Error(errorData.error || 'Registration failed')
         }
 
         // return await response.json();
     } catch (error) {
-        console.error('Login error message: ', error.message);
+        console.error('Register error message: ', error.message);
     }
 }
 
@@ -38,16 +38,12 @@ export const login = async (username, password) => {
             })
         });
 
-        if(!response.ok) {
-            const errorData = await response.json();
-            throw new Error(errorData.error || 'Login failed')
-        }
-
         const data = await response.json();
         localStorage.setItem('token', data.token);
 
     } catch (error) {
         console.error('Login error message: ', error.message);
+        throw new Error(error.error || 'Login failed')
     }
 }
 
@@ -67,11 +63,21 @@ export const getProfile = async(token) => {
     }
 }
 
-export const getTracks = async(token) => {
+export const getTracks = async() => {
     try {
-        const response = await fetch(`${apiUrl}/tracks`, {
+        const response = await fetch(`${apiUrl}/tracks`);
+        return await response.json();
+    } catch (error) {
+        console.log('Fetch error message: ', error.message);
+        throw new Error('Failed to fetch tracks');
+    }
+}
+
+export const getGames = async() => {
+    try {
+        const response = await fetch(`${apiUrl}/games`, {
             headers: {
-                'Authorization': `Bearer ${token}`
+                // 'Authorization': `Bearer ${token}`
             },
             method: 'GET' //GET is optional since it's the default method
         });
@@ -83,7 +89,45 @@ export const getTracks = async(token) => {
     }
 }
 
-export const getLapDetail = async(token, id) => {
+export const postLap = async (token, lapData) => {
+    try {
+        const response = await fetch(`http://localhost:3000/laps/newLap`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(lapData)
+        });
+
+        return await response.json();
+
+    } catch (error) {
+        console.error('Post lap error message: ', error.message);
+        throw new Error(error.error || 'Lap post failed')
+    }
+}
+
+export const updateLap = async (token, lapData) => {
+    try {
+        const response = await fetch(`http://localhost:3000/laps/${lapData.id}/edit`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(lapData)
+        });
+
+        return await response.json();
+
+    } catch (error) {
+        console.error('Post lap error message: ', error.message);
+        throw new Error(error.error || 'Lap post failed')
+    }
+}
+
+export const getLapDetails = async(token, id) => {
     try {
         const response = await fetch(`${apiUrl}/laps/${id}`, {
             headers: {
@@ -109,7 +153,7 @@ export const getComments = async(token, id) => {
         return await response.json();
     } catch (error) {
         console.log(error.message)
-        throw new Error('Failed to fetch lap detail')
+        throw new Error('Failed to fetch comments')
     }
 }
 
@@ -127,14 +171,11 @@ export const postComment = async (token, lapId, commentInput) => {
             })
         });
 
-        // if(!response.ok) {
-        //     const errorData = await response.json();
-        //     throw new Error(errorData.error || 'Login failed')
-        // }
         return await response.json();
 
     } catch (error) {
         console.error('Post comment error message: ', error.message);
+        throw new Error(error.error || 'Comment post failed')
     }
 }
 
@@ -151,14 +192,11 @@ export const updateComment = async (token, lapId, commentInput) => {
             })
         });
 
-        // if(!response.ok) {
-        //     const errorData = await response.json();
-        //     throw new Error(errorData.error || 'Login failed')
-        // }
         return await response.json();
 
     } catch (error) {
         console.error('Update comment error message: ', error.message);
+        throw new Error(error.error || 'Comment update failed')
     }
 }
 
@@ -172,14 +210,10 @@ export const deleteComment = async (token, id) => {
             }
         });
 
-        // if(!response.ok) {
-        //     const errorData = await response.json();
-        //     throw new Error(errorData.error || 'Login failed')
-        // }
         return await response.json();
 
     } catch (error) {
-        console.error('Login error message: ', error.message);
-        throw new Error('Failed to delete user');
+        console.error('Delete comment error message: ', error.message);
+        throw new Error(error.error || 'Comment delete failed')
     }
 }

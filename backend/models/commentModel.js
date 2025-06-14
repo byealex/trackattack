@@ -1,16 +1,32 @@
 const db = require("../services/database").config;
 
-let getComments = (id) => new Promise((resolve, reject) => {
+let getComments = (lapId) => new Promise((resolve, reject) => {
     let sql = 'SELECT comment.*, user.username ' +
         'FROM comment ' +
         'JOIN user ON comment.user_Id = user.id ' +
-        `WHERE lap_id = ${db.escape(id)}`;
+        `WHERE lap_id = ${db.escape(lapId)} ` +
+        'ORDER BY created_at DESC';
 
     db.query(sql, function(err, result, fields) {
         if(err) {
             reject(err)
         } else {
             resolve(result)
+        }
+    })
+})
+
+let getCommentById = (id) => new Promise((resolve, reject) => {
+    let sql = 'SELECT comment.*, user.username ' +
+        'FROM comment ' +
+        'JOIN user ON comment.user_Id = user.id ' +
+        `WHERE comment.id = ${db.escape(id)}`;
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result[0])
         }
     })
 })
@@ -65,6 +81,7 @@ let deleteComment = (id) => new Promise((resolve, reject) => {
 
 module.exports = {
     getComments,
+    getCommentById,
     createComment,
     updateComment,
     deleteComment
