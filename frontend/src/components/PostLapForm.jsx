@@ -1,8 +1,9 @@
 import * as apiService from "../services/apiService.js";
-import {replace, useNavigate, useParams} from "react-router-dom";
+import {Link, useNavigate, useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import { LAP_TYPES } from "../constants/lapTypes.js";
-import {getLapDetails} from "../services/apiService.js";
+
+import './PostLapForm.css'
 
 function PostLapForm() {
     const { id } = useParams();
@@ -11,11 +12,11 @@ function PostLapForm() {
         game_id: 1,
         track_id: 1,
         lap_time: '',
-        type: '',
+        type: 'Hotlap',
         car: '',
+        setup_type: 'default',
         setup_notes: '',
-        media_url: '',
-        verified: false
+        media_url: ''
     });
     const [games, setGames] = useState([]);
     const [tracks, setTracks] = useState([]);
@@ -60,7 +61,6 @@ function PostLapForm() {
         setError('');
 
         try {
-            const token = localStorage.getItem('token');
             const data = await apiService.getTracks();
             setTracks(data);
         } catch (error) {
@@ -85,10 +85,12 @@ function PostLapForm() {
         }
     }
 
-    const handleLapPost = async (e) => {
+    const handleLapSubmit = async (e) => {
         e.preventDefault();
         setIsLoading(true);
         setError('');
+
+        console.log('Submitting lapData:', lapData);
 
         try {
             const token = localStorage.getItem('token');
@@ -106,10 +108,30 @@ function PostLapForm() {
         }
     }
 
+    const handleLapDelete = async () => {
+        const confirmed = confirm('Are you sure you want to delete this lap?');
+        if(!confirmed) return;
+
+        setIsLoading(true);
+        setError('');
+
+        try {
+            const token = localStorage.getItem('token');
+            await apiService.deleteLap(token, lapData);
+            navigate('/');
+        } catch (error) {
+            setError(error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
     useEffect(() => {
         getProfile();
         getTracks();
         getGames();
+
+        //load lap details into the form so it can be edited
         if(isEdit) {
             getLapDetails();
         }
@@ -136,8 +158,9 @@ function PostLapForm() {
     return(
         <div>
             <h1>{isEdit ? 'Edit Form' : 'PostLapForm'}</h1>
+            {isEdit && <button onClick={handleLapDelete}>Delete</button>}
             <div id='userForm-container'>
-                <form id='userForm' onSubmit={handleLapPost}>
+                <form id='userForm' key={lapData.id} onSubmit={handleLapSubmit}>
                     <div>
                         <select
                             name="games"
@@ -207,11 +230,20 @@ function PostLapForm() {
                             onChange={(e) => setLapData(prev => ({...prev, media_url: e.target.value}))}
                         />
                     </div>
-                    {/*<div>*/}
-                    {/*    <label htmlFor="custom-setup">Custom Setup</label>*/}
-                    {/*    <button>Yes</button>*/}
-                    {/*    <button>No</button>*/}
-                    {/*</div>*/}
+                    <div>
+                        <label htmlFor="custom-setup">Custom Setup</label>
+                        <button
+                            type="button"
+                            className={lapData.setup_type === 'custom' ? 'active-btn' : ''}
+                            onClick={() => setLapData(prev => ({...prev, setup_type: 'custom'}))}
+                        >Yes</button>
+                        <button
+                            type="button"
+                            className={lapData.setup_type === 'default' ? 'active-btn' : ''}
+                            onClick={() => setLapData(prev => ({...prev, setup_type: 'default'}))}>No</button>
+                        <p>Setup type: {lapData.setup_type}
+                        </p>
+                    </div>
                     <div className='input-section'>
                         <label htmlFor="setupSpecs">Setup Specs (optional)</label>
                         <input

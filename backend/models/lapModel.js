@@ -30,14 +30,55 @@ let getLapDetails = (id) => new Promise((resolve, reject) => {
     })
 })
 
+let getRecentLapsByTrack = (trackId, limit=3) => new Promise((resolve, reject) => {
+    let sql = 'SELECT lap.*, user.username, game.name AS game_name ' +
+        'FROM lap ' +
+        'JOIN user ON lap.user_id = user.id ' +
+        'JOIN game ON lap.game_id = game.id ' +
+        'WHERE lap.track_id = ' + db.escape(parseInt(trackId)) +
+        ' ORDER BY lap.created_at DESC ' +
+        'LIMIT ' + db.escape(limit);
+
+    console.log('RECENT LAPS: ' + sql)
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result)
+        }
+    })
+})
+
+let getLeaderboardByTrack = (trackId, limit=3) => new Promise((resolve, reject) => {
+    let sql = 'SELECT lap.*, user.username, game.name AS game_name ' +
+        'FROM lap ' +
+        'JOIN user ON lap.user_id = user.id ' +
+        'JOIN game ON lap.game_id = game.id ' +
+        'WHERE lap.track_id = ' + db.escape(parseInt(trackId)) +
+        ' ORDER BY lap.lap_time ASC ' +
+        'LIMIT ' + db.escape(limit);
+
+    console.log('FASTEST LAPS/LEADERBOARD: ' + sql)
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result)
+        }
+    })
+})
+
 let createLap = (lapData) => new Promise((resolve, reject) => {
     const verified = lapData.media_url ? 1 : 0;
 
-    let sql = 'INSERT INTO lap (lap_time, type, car, setup_notes, media_url, verified, user_id, game_id, track_id) ' +
+    let sql = 'INSERT INTO lap (lap_time, type, car, setup_type, setup_notes, media_url, verified, user_id, game_id, track_id) ' +
         'VALUES (' +
         db.escape(lapData.lap_time) + ", " +
         db.escape(lapData.type) + ", " +
         (lapData.car ? db.escape(lapData.car) : 'NULL') + ", " +
+        db.escape(lapData.setup_type) + ", " +
         (lapData.setup_notes ? db.escape(lapData.setup_notes) : 'NULL') + ", " +
         (lapData.media_url ? db.escape(lapData.media_url) : 'NULL') + ", " +
         db.escape(verified) + ", " +
@@ -63,6 +104,7 @@ let updateLap = (id, lapData) => new Promise((resolve, reject) => {
         'lap_time = ' + db.escape(lapData.lap_time) + ', ' +
         'type = ' + db.escape(lapData.type) + ', ' +
         'car = ' + (lapData.car ? db.escape(lapData.car) : 'NULL') + ', ' +
+        'setup_type = ' + db.escape(lapData.setup_type) + ', ' +
         'setup_notes = ' + (lapData.setup_notes ? db.escape(lapData.setup_notes) : 'NULL') + ', ' +
         'media_url = ' + (lapData.media_url ? db.escape(lapData.media_url) : 'NULL') + ', ' +
         'verified = ' + db.escape(verified) + ', ' +
@@ -99,6 +141,8 @@ let deleteLap = (id) => new Promise((resolve, reject) => {
 module.exports = {
     getLaps,
     getLapDetails,
+    getRecentLapsByTrack,
+    getLeaderboardByTrack,
     createLap,
     updateLap,
     deleteLap

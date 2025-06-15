@@ -3,7 +3,8 @@ import * as apiService from '../services/apiService.js';
 import {Link, useNavigate, useParams} from "react-router-dom";
 import io from "socket.io-client";
 import ReactPlayer from 'react-player';
-import PostLapForm from "./PostLapForm.jsx";
+import { formatDistanceToNow } from 'date-fns';
+
 
 const socket = io("http://localhost:3000");
 
@@ -58,35 +59,66 @@ function LapDetail() {
     }
 
      const fetchComments = async () => {
-        const token = localStorage.getItem('token');
-        const data = await apiService.getComments(token, id)
-        setComments(data);
+        try {
+            const token = localStorage.getItem('token');
+            const data = await apiService.getComments(token, id)
+            setComments(data);
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/');
+            }
+        } finally {
+            setIsLoading(false);
+        }
     }
 
     const handleSendComment = async () => {
-        if (!commentInput.trim()) return;
-
-        console.log(commentInput);
-
-        const token = localStorage.getItem('token');
-        await apiService.postComment(token, id, commentInput);
-        // setComments(prev => [...prev, newComment]);
-        setCommentInput('');
+        try {
+            if (!commentInput.trim()) return;
+            const token = localStorage.getItem('token');
+            await apiService.postComment(token, id, commentInput);
+            setCommentInput('');
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/');
+            }
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const handleUpdateComment = async (id) => {
-        if (!editInput.trim()) return;
-
-        const token = localStorage.getItem('token');
-        await apiService.updateComment(token, id, editInput);
-        setEditInput('');
-        setEditingCommentId(null);
+        try {
+            if (!editInput.trim()) return;
+            const token = localStorage.getItem('token');
+            await apiService.updateComment(token, id, editInput);
+            setEditInput('');
+            setEditingCommentId(null);
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/');
+            }
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     const handleDeleteComment = async (id) => {
-        const token = localStorage.getItem('token');
-        await apiService.deleteComment(token, id);
-        // setComments(prev => prev.filter(comment => comment.id !== id));
+        try {
+            const token = localStorage.getItem('token');
+            await apiService.deleteComment(token, id);
+            // setComments(prev => prev.filter(comment => comment.id !== id));
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/');
+            }
+        } finally {
+            setIsLoading(false);
+        }
     };
 
     useEffect(() => {
@@ -131,7 +163,6 @@ function LapDetail() {
         console.log("COMMENTS:", comments);
     }, [comments]);
 
-
     if(isLoading) return <div>Loading tracks...</div>;
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
@@ -140,10 +171,13 @@ function LapDetail() {
         <div>
             <h1>Lap Detail Page</h1>
             <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>
+            <p>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
             <h2>lap id</h2>
             <p>{lap.id}</p>
             <h2>car</h2>
             <p>{lap.car}</p>
+            <h2>setup type</h2>
+            <p>{lap.setup_type}</p>
             <h2>game</h2>
             <p>{lap.game_name}</p>
             <h2>lap time</h2>
@@ -190,7 +224,7 @@ function LapDetail() {
                 <div>
                     {comments.map(c => (
                         <div key={c.id}>
-                            <p><strong>{c.username}</strong> {c.created_at}</p>
+                            <p><strong>{c.username}</strong> {formatDistanceToNow(c.created_at, { addSuffix: true })}</p>
 
                             {editingCommentId === c.id ? (
                                 // show input + save/cancel

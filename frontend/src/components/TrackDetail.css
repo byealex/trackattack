@@ -1,0 +1,39 @@
+#track-detail-title {
+    font-size: 48px;
+    font-weight: 400;
+}
+
+#top-row, #bottom-row {
+    display: flex;
+    align-items: start;
+    justify-content: space-between;
+}
+
+#track-stats {
+    display: flex;
+    gap: 24px;
+}
+
+.flag {
+    width: 100px;
+    height: 50px;
+    border-radius: 1000px;
+}
+
+.track-layout {
+    background: #181818;
+    width: 570px;
+    height: 250px;
+    border-radius: 16px;
+    padding: 2rem 0px;
+}
+
+.game-availibility {
+    display: flex;
+    gap: .75rem;
+    align-items: center;
+}
+
+.game-cover {
+    width: 40px;
+}

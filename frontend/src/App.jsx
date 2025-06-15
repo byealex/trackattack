@@ -7,6 +7,7 @@ import LoginPage from "./components/Login.jsx";
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LapDetail from "./components/LapDetail.jsx";
 import Register from "./components/Register.jsx";
+import TrackDetail from "./components/TrackDetail.jsx";
 
 function App() {
     return (
@@ -27,6 +28,11 @@ function App() {
                 <Route path='/register' element={<Register/>}/>
                 <Route path='/tracks' element={<Tracks/>}/>
 
+                <Route path='/tracks/:id' element={
+                    <ProtectedRoute>
+                        <TrackDetail/>
+                    </ProtectedRoute>
+                }/>
                 <Route path='/laps/newLap' element={
                     <ProtectedRoute>
                         <PostLapForm/>

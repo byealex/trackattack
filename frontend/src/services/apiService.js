@@ -73,14 +73,23 @@ export const getTracks = async() => {
     }
 }
 
+export const getTrack = async(token, id) => {
+    try {
+        const response = await fetch(`${apiUrl}/tracks/${id}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            }
+        });
+        return await response.json();
+    } catch (error) {
+        console.log('Fetch error message: ', error.message);
+        throw new Error('Failed to fetch tracks');
+    }
+}
+
 export const getGames = async() => {
     try {
-        const response = await fetch(`${apiUrl}/games`, {
-            headers: {
-                // 'Authorization': `Bearer ${token}`
-            },
-            method: 'GET' //GET is optional since it's the default method
-        });
+        const response = await fetch(`${apiUrl}/games`);
 
         return await response.json();
     } catch (error) {
@@ -122,8 +131,25 @@ export const updateLap = async (token, lapData) => {
         return await response.json();
 
     } catch (error) {
-        console.error('Post lap error message: ', error.message);
-        throw new Error(error.error || 'Lap post failed')
+        console.error('Update lap error message: ', error.message);
+        throw new Error(error.error || 'Lap update failed')
+    }
+}
+
+export const deleteLap = async (token, lapData) => {
+    try {
+        const response = await fetch(`http://localhost:3000/laps/${lapData.id}/delete`, {
+            method: 'POST',
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+        });
+
+        return await response.json();
+
+    } catch (error) {
+        console.error('Delete lap error message: ', error.message);
+        throw new Error(error.error || 'Lap delete failed')
     }
 }
 
