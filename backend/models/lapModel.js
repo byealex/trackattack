@@ -30,6 +30,47 @@ let getLapDetails = (id) => new Promise((resolve, reject) => {
     })
 })
 
+let getRecentLaps = (limit) => new Promise((resolve, reject) => {
+    let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name ' +
+        'FROM lap ' +
+        'JOIN user ON lap.user_id = user.id ' +
+        'JOIN game ON lap.game_id = game.id ' +
+        'JOIN track ON lap.track_id = track.id ' +
+        ' ORDER BY lap.created_at DESC ' +
+        'LIMIT ' + db.escape(limit);
+
+    console.log('RECENT LAPS: ' + sql)
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result)
+        }
+    })
+})
+
+let getRecentLapsByUser = (userId, limit) => new Promise((resolve, reject) => {
+    let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name ' +
+        'FROM lap ' +
+        'JOIN user ON lap.user_id = user.id ' +
+        'JOIN game ON lap.game_id = game.id ' +
+        'JOIN track ON lap.track_id = track.id ' +
+        'WHERE user.id = ' + db.escape(userId) +
+        ' ORDER BY lap.created_at DESC ' +
+        'LIMIT ' + db.escape(limit);
+
+    console.log('RECENT LAPS: ' + sql)
+
+    db.query(sql, function(err, result, fields) {
+        if(err) {
+            reject(err)
+        } else {
+            resolve(result)
+        }
+    })
+})
+
 let getRecentLapsByTrack = (trackId, limit=3) => new Promise((resolve, reject) => {
     let sql = 'SELECT lap.*, user.username, game.name AS game_name ' +
         'FROM lap ' +
@@ -111,7 +152,7 @@ let updateLap = (id, lapData) => new Promise((resolve, reject) => {
         'user_id = ' + db.escape(lapData.user_id) + ', ' +
         'game_id = ' + db.escape(lapData.game_id) + ', ' +
         'track_id = ' + db.escape(lapData.track_id) + ' ' +
-        'WHERE id = ' + db.escape(id);
+        'WHERE id = ' + db.escape(parseInt(id));
 
     console.log(sql);
 
@@ -141,6 +182,8 @@ let deleteLap = (id) => new Promise((resolve, reject) => {
 module.exports = {
     getLaps,
     getLapDetails,
+    getRecentLaps,
+    getRecentLapsByUser,
     getRecentLapsByTrack,
     getLeaderboardByTrack,
     createLap,

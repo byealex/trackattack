@@ -5,7 +5,7 @@ const authenticationService = require("../services/authentication");
 
 router.use(authenticationService.authenticateJWT);
 
-router.get('/', lapController.getLaps);
+router.get('/', lapController.getHomePageFeed);
 router.get('/:id', lapController.getLapDetails);
 
 router.post('/newLap', lapController.createLap);

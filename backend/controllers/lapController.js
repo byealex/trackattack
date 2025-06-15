@@ -1,5 +1,11 @@
 const lapModel = require ('../models/lapModel')
 
+function getHomePageFeed(req, res, next) {
+    lapModel.getRecentLaps(10)
+        .then(laps => res.json(laps))
+        .catch(e => res.sendStatus(500))
+}
+
 function getLaps(req, res, next) {
     lapModel.getLaps()
         .then(laps => res.json(laps))
@@ -48,6 +54,7 @@ function deleteLap(req, res, next) {
 }
 
 module.exports = {
+    getHomePageFeed,
     getLaps,
     getLapDetails,
     createLap,

@@ -1,5 +1,16 @@
 const apiUrl = import.meta.env.VITE_API_URL;
 
+export const getHomeFeed = async() => {
+    try {
+        const response = await fetch(`${apiUrl}/`);
+
+        return await response.json();
+    } catch (error) {
+        console.log('Fetch error message: ', error.message);
+        throw new Error('Failed to profile');
+    }
+}
+
 export const register = async (username, email, password) => {
     try {
         const response = await fetch(`${apiUrl}/register`, {

@@ -4,8 +4,6 @@ const lapModel = require("../models/lapModel");
 function getTracks(req, res, next) {
     trackModel.getTracks()
         .then(tracks => {
-            lapModel.getLeaderboardByTrack()
-            lapModel.getRecentLapsByTrack()
             res.send(tracks)
         })
         .catch(err => res.sendStatus(500))

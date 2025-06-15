@@ -24,7 +24,7 @@ function TrackDetail () {
         try {
             const token = localStorage.getItem('token');
             const data = await apiService.getTrack(token, id);
-            console.log(data)
+            console.trace("TrackDetail is mounting");
             setTrack(data);
         } catch (error) {
             setError(error.message);
@@ -79,6 +79,8 @@ function TrackDetail () {
         // fetchRecentLaps();
         // fetchLeaderboard();
     }, []);
+
+    let rank=1;
 
     if(isLoading) return <div>Loading track...</div>;
 
@@ -150,13 +152,27 @@ function TrackDetail () {
                     <div className="leaderboard">
                         <h2>Leaderboard</h2>
                         {track.leaderboard?.map(lap => (
-                            <p key={lap.id}>{lap.lap_time}</p>
+                            <div key={lap.id}>
+                                <p>{rank++}</p>
+                                <p>{lap.username}</p>
+                                <p>{lap.game_name}</p>
+                                <p>{lap.lap_time}</p>
+                                <p>{lap.type}</p>
+                                <p>{lap.verified ? 'verified' : 'not verified'}</p>
+                            </div>
                         ))}
                     </div>
                     <div className="recent-submissions">
                         <h2>Recent Submissions</h2>
                         {track.recentLaps?.map(lap => (
-                            <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
+                            <div key={lap.id}>
+                                <p>{lap.username}</p>
+                                <p>{lap.lap_time}</p>
+                                <p>{lap.game}</p>
+                                <p>{lap.type}</p>
+                                <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
+                                <p>{lap.verified ? 'verified' : 'not verified'}</p>
+                            </div>
                         ))}
                     </div>
                 </div>

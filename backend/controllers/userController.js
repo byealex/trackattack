@@ -1,5 +1,7 @@
 const userModel = require("../models/userModel");
 const authenticationService = require("../services/authentication");
+const trackModel = require("../models/trackModel");
+const lapModel = require("../models/lapModel");
 
 function handleLogin(req, res, next) {
     userModel.getUsers()
@@ -11,10 +13,19 @@ function handleLogin(req, res, next) {
         })
 }
 
-function getProfile(req, res, next) {
-    userModel.getUser(req.user.id)
-        .then(user => res.json(user))
-        .catch(e => res.sendStatus(500))
+async function getProfile(req, res, next) {
+    const id = req.user.id;
+    try {
+        const user = await userModel.getUser(id);
+
+        // Fetch related data in sequence
+        user.laps = await lapModel.getRecentLapsByUser(id, 10);
+
+        res.send(user);
+    } catch (err) {
+        console.error('Error in getUser:', err);
+        res.sendStatus(500);
+    }
 }
 
 function getUsers(req, res, next) {

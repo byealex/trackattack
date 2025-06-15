@@ -10,7 +10,7 @@ const socket = io("http://localhost:3000");
 
 function LapDetail() {
     const { id } = useParams();
-    const [lap, setLap] = useState('');
+    const [lap, setLap] = useState({});
     const [user, setUser] = useState('')
     const [error, setError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
@@ -171,7 +171,9 @@ function LapDetail() {
         <div>
             <h1>Lap Detail Page</h1>
             <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>
-            <p>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
+            <p>{lap.created_at}</p>
+            <p>{console.log(typeof lap.created_at)}</p>
+            {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
             <h2>lap id</h2>
             <p>{lap.id}</p>
             <h2>car</h2>

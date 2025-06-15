@@ -1,6 +1,7 @@
 import {useEffect, useState} from "react";
 import * as apiService from "../services/apiService.js";
 import {useNavigate} from "react-router-dom";
+import {formatDistanceToNow} from "date-fns";
 
 function Profile() {
     // const { id } = useParams();
@@ -53,6 +54,20 @@ function Profile() {
                     <p>{user.username}</p>
                     <p>{user.email}</p>
                 </div>
+            <div>
+                {user.laps?.map(lap => (
+                    <div key={lap.id}>
+                        <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
+                        <p>{lap.track_name}</p>
+                        <p>{lap.track_name}</p>
+                        <p>{lap.lap_time}</p>
+                        <p>{lap.game_name}</p>
+                        <p>{lap.type}</p>
+                        <p>{lap.car}</p>
+                        <p>{lap.verified ? 'verified' : 'not verified'}</p>
+                    </div>
+                ))}
+            </div>
             <button onClick={handleLogout}>Logout</button>
         </div>
     )
