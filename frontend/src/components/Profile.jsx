@@ -1,6 +1,6 @@
 import {useEffect, useState} from "react";
 import * as apiService from "../services/apiService.js";
-import {useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import {formatDistanceToNow} from "date-fns";
 
 function Profile() {
@@ -50,25 +50,37 @@ function Profile() {
     return(
         <div>
             <h1>Profile</h1>
+            <button onClick={handleLogout}>Logout</button>
+            <Link to={`/users/${user.id}/edit`}>Edit</Link>
                 <div key={user.id}>
                     <p>{user.username}</p>
                     <p>{user.email}</p>
                 </div>
-            <div>
-                {user.laps?.map(lap => (
-                    <div key={lap.id}>
-                        <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
-                        <p>{lap.track_name}</p>
-                        <p>{lap.track_name}</p>
-                        <p>{lap.lap_time}</p>
-                        <p>{lap.game_name}</p>
-                        <p>{lap.type}</p>
-                        <p>{lap.car}</p>
-                        <p>{lap.verified ? 'verified' : 'not verified'}</p>
-                    </div>
-                ))}
-            </div>
-            <button onClick={handleLogout}>Logout</button>
+                <table>
+                    <thead>
+                    <tr>
+                        <th>Posted</th>
+                        <th>Track Name</th>
+                        <th>Time</th>
+                        <th>Game</th>
+                        <th>Type</th>
+                        <th>Car</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    {user.laps?.map(lap => (
+                        <tr key={lap.id}>
+                            <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
+                            <td>{lap.track_name}</td>
+                            <td>{lap.lap_time}</td>
+                            <td>{lap.game_name}</td>
+                            <td>{lap.type}</td>
+                            <td>{lap.car}</td>
+                            <td>{lap.verified ? 'verified' : 'not verified'}</td>
+                        </tr>
+                    ))}
+                    </tbody>
+                </table>
         </div>
     )
 }

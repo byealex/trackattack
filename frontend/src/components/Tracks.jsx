@@ -33,6 +33,23 @@ function Tracks() {
         }
     }
 
+    const handleClick = async (trackId) => {
+        setIsLoading(true);
+        setError('');
+
+
+        try {
+            navigate(`/tracks/${trackId}`)
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/tracks');
+            }
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
     // triggers every time the id changes
     useEffect(() => {
         fetchTrack();
@@ -45,22 +62,30 @@ function Tracks() {
     return (
         <div id='intro-container'>
             <h1>Track List</h1>
-            <table>
-                <thead>
-                <tr>
-                    <th>Track Name</th>
-                    <th>Layout</th>
-                </tr>
-                </thead>
-                <tbody>
+            <div className="tracks-overview">
                 {tracks.map(track => (
-                    <tr key={track.id}>
-                        <td>{track.name}</td>
-                        <td><img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" /></td>
-                    </tr>
+                        <div onClick={() => handleClick(track.id)} key={track.id}>
+                            <img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" />
+                            <p>{track.name}</p>
+                        </div>
                 ))}
-                </tbody>
-            </table>
+            </div>
+            {/*<table>*/}
+            {/*    <thead>*/}
+            {/*    <tr>*/}
+            {/*        <th>Track Name</th>*/}
+            {/*        <th>Layout</th>*/}
+            {/*    </tr>*/}
+            {/*    </thead>*/}
+            {/*    <tbody>*/}
+            {/*    {tracks.map(track => (*/}
+            {/*        <tr key={track.id}>*/}
+            {/*            <td>{track.name}</td>*/}
+            {/*            <td><img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" /></td>*/}
+            {/*        </tr>*/}
+            {/*    ))}*/}
+            {/*    </tbody>*/}
+            {/*</table>*/}
         </div>
     );
 }

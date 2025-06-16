@@ -74,6 +74,41 @@ export const getProfile = async(token) => {
     }
 }
 
+export const editProfile = async(token, userId, userData) => {
+    try {
+        const response = await fetch(`${apiUrl}/users/${userId}/edit`, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+            body: JSON.stringify(userData)
+        });
+
+        return await response.json();
+    } catch (error) {
+        console.log('Fetch error message: ', error.message);
+        throw new Error('Failed to update profile');
+    }
+}
+
+export const deleteProfile = async(token, userId) => {
+    try {
+        const response = await fetch(`${apiUrl}/users/${userId}`, {
+            method: 'DELETE',
+            headers: {
+                // 'Content-Type': 'application/json',
+                'Authorization': `Bearer ${token}`
+            },
+        });
+
+        return await response.json();
+    } catch (error) {
+        console.log('Delete profile error message: ', error.message);
+        throw new Error('Failed to delete profile');
+    }
+}
+
 export const getTracks = async() => {
     try {
         const response = await fetch(`${apiUrl}/tracks`);

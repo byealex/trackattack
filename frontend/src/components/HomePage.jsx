@@ -54,15 +54,32 @@ function HomePage() {
 
             <div>
                 <h2>Recent Submissions</h2>
-                {data.map(lap => (
-                    <div key={lap.id}>
-                        <p>{lap.track_name}</p>
-                        <p>{lap.game_name}</p>
-                        <p>{lap.username}</p>
-                        <p>{lap.type}</p>
-                        <p>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
-                    </div>
-                ))}
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Track Name</th>
+                                <th>Time</th>
+                                <th>Game</th>
+                                <th>Type</th>
+                                <th>Car</th>
+                                <th>Posted</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {data.map(lap => (
+                            <tr key={lap.id}>
+                                <td>{lap.username}</td>
+                                <td>{lap.track_name}</td>
+                                <td>{lap.lap_time}</td>
+                                <td>{lap.game_name}</td>
+                                <td>{lap.type}</td>
+                                <td>{lap.car}</td>
+                                <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
+                            </tr>
+                            ))}
+                        </tbody>
+                    </table>
             </div>
         </div>
     );

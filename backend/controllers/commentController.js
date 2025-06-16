@@ -52,9 +52,9 @@ function updateComment(req, res, next) {
 function deleteComment(req, res, next) {
     const commentId = req.params.id;
     commentModel.deleteComment(commentId)
-        .then(() => {
+        .then((result) => {
             socket.getIO().emit('deleteComment', parseInt(commentId));
-            // res.json(result);
+            res.json(result);
         })
         .catch(e => res.sendStatus(500));
 }

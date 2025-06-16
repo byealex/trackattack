@@ -138,7 +138,7 @@ let createLap = (lapData) => new Promise((resolve, reject) => {
     })
 })
 
-let updateLap = (id, lapData) => new Promise((resolve, reject) => {
+let updateLap = (lapId, lapData) => new Promise((resolve, reject) => {
     const verified = lapData.media_url ? 1 : 0;
 
     const sql = 'UPDATE lap SET ' +
@@ -152,7 +152,7 @@ let updateLap = (id, lapData) => new Promise((resolve, reject) => {
         'user_id = ' + db.escape(lapData.user_id) + ', ' +
         'game_id = ' + db.escape(lapData.game_id) + ', ' +
         'track_id = ' + db.escape(lapData.track_id) + ' ' +
-        'WHERE id = ' + db.escape(parseInt(id));
+        'WHERE id = ' + db.escape(parseInt(lapId));
 
     console.log(sql);
 

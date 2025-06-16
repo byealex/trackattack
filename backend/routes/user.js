@@ -10,6 +10,6 @@ router.get('/profile', userController.getProfile);
 router.get("/:id", userController.getUser);
 
 router.post('/:id/edit', userController.updateUser);
-router.post('/:id/delete', userController.deleteUser);
+router.delete('/:id', userController.deleteUser);
 
 module.exports = router;

@@ -36,6 +36,22 @@ function TrackDetail () {
         }
     }
 
+    const handleClick = async (lapId) => {
+        setIsLoading(true);
+        setError('');
+
+        try {
+            navigate(`/laps/${lapId}`)
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/tracks');
+            }
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
     // const fetchRecentLaps = async () => {
     //     setIsLoading(true);
     //     setError('');
@@ -150,30 +166,79 @@ function TrackDetail () {
                 {/*bottom row*/}
                 <div id="bottom-row">
                     <div className="leaderboard">
-                        <h2>Leaderboard</h2>
-                        {track.leaderboard?.map(lap => (
-                            <div key={lap.id}>
-                                <p>{rank++}</p>
-                                <p>{lap.username}</p>
-                                <p>{lap.game_name}</p>
-                                <p>{lap.lap_time}</p>
-                                <p>{lap.type}</p>
-                                <p>{lap.verified ? 'verified' : 'not verified'}</p>
-                            </div>
-                        ))}
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>User</th>
+                                    <th>Game</th>
+                                    <th>Time</th>
+                                    <th>Type</th>
+                                    <th>Car</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                            {track.leaderboard?.map(lap => (
+                                <tr onClick={() => handleClick(lap.id)} key={lap.id}>
+                                    <td>{rank++}</td>
+                                    <td>{lap.username}</td>
+                                    <td>{lap.game_name}</td>
+                                    <td>{lap.lap_time}</td>
+                                    <td>{lap.type}</td>
+                                    <td>{lap.verified? 'verified' : 'not verified'}</td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                        {/*<h2>Leaderboard</h2>*/}
+                        {/*{track.leaderboard?.map(lap => (*/}
+                        {/*    <div key={lap.id}>*/}
+                        {/*        <p>{rank++}</p>*/}
+                        {/*        <p>{lap.username}</p>*/}
+                        {/*        <p>{lap.game_name}</p>*/}
+                        {/*        <p>{lap.lap_time}</p>*/}
+                        {/*        <p>{lap.type}</p>*/}
+                        {/*        <p>{lap.verified ? 'verified' : 'not verified'}</p>*/}
+                        {/*    </div>*/}
+                        {/*))}*/}
                     </div>
                     <div className="recent-submissions">
                         <h2>Recent Submissions</h2>
-                        {track.recentLaps?.map(lap => (
-                            <div key={lap.id}>
-                                <p>{lap.username}</p>
-                                <p>{lap.lap_time}</p>
-                                <p>{lap.game}</p>
-                                <p>{lap.type}</p>
-                                <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>
-                                <p>{lap.verified ? 'verified' : 'not verified'}</p>
-                            </div>
-                        ))}
+                        <table>
+                            <thead>
+                            <tr>
+                                <th>User</th>
+                                <th>Time</th>
+                                <th>Game</th>
+                                <th>Type</th>
+                                <th>Posted</th>
+                                <th></th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            {track.recentLaps?.map(lap => (
+                                <tr key={lap.id}>
+                                    <td>{lap.username}</td>
+                                    <td>{lap.lap_time}</td>
+                                    <td>{lap.game}</td>
+                                    <td>{lap.type}</td>
+                                    <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
+                                    <td>{lap.verified ? 'verified' : 'not verified'}</td>
+                                </tr>
+                            ))}
+                            </tbody>
+                        </table>
+                        {/*{track.recentLaps?.map(lap => (*/}
+                        {/*    <div key={lap.id}>*/}
+                        {/*        <p>{lap.username}</p>*/}
+                        {/*        <p>{lap.lap_time}</p>*/}
+                        {/*        <p>{lap.game}</p>*/}
+                        {/*        <p>{lap.type}</p>*/}
+                        {/*        <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>*/}
+                        {/*        <p>{lap.verified ? 'verified' : 'not verified'}</p>*/}
+                        {/*    </div>*/}
+                        {/*))}*/}
                     </div>
                 </div>
             </div>

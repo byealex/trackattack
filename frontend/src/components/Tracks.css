@@ -1,3 +1,9 @@
 .track-layout {
     width: 190px;
 }
+
+.tracks-overview {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}

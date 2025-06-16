@@ -8,13 +8,16 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 import LapDetail from "./components/LapDetail.jsx";
 import Register from "./components/Register.jsx";
 import TrackDetail from "./components/TrackDetail.jsx";
+import ProfileEditForm from "./components/ProfileEditForm.jsx";
 
 function App() {
     return (
         <Router>
             <nav>
                 <div>
-                    <Link to="/">Logo</Link>
+                    <Link to="/">
+                        <img src="/ta-logo.png" alt="Logo"/>
+                    </Link>
                 </div>
                 <div className="main-nav">
                     <Link to="/tracks">Tracks</Link>
@@ -51,6 +54,11 @@ function App() {
                 <Route path='/laps/:id/edit' element={
                     <ProtectedRoute>
                         <PostLapForm/>
+                    </ProtectedRoute>
+                }/>
+                <Route path='/users/:id/edit' element={
+                    <ProtectedRoute>
+                        <ProfileEditForm/>
                     </ProtectedRoute>
                 }/>
             </Routes>

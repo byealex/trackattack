@@ -7,6 +7,7 @@ import './PostLapForm.css'
 
 function PostLapForm() {
     const { id } = useParams();
+    const [currentUser, setCurrentUser] = useState('')
     const [lapData, setLapData] = useState({
         user_id: '',
         game_id: 1,
@@ -33,7 +34,8 @@ function PostLapForm() {
         try {
             const token = localStorage.getItem('token');
             const data = await apiService.getProfile(token);
-            setLapData(prev => ({...prev, user_id: data.id}));
+            setCurrentUser(data); // needed for redirecting if un-authorized user tries to edit
+            setLapData(prev => ({...prev, user_id: data.id})); // needed for lap creating
         } catch (error) {
             setError(error.message);
         } finally {
@@ -136,6 +138,16 @@ function PostLapForm() {
             getLapDetails();
         }
     }, [])
+
+    useEffect(() => {
+        if (isEdit && currentUser && lapData?.user_id) {
+            if (lapData.user_id !== currentUser.id) {
+                console.log(lapData.user_id)
+                console.log(currentUser.id)
+                navigate(`/laps/${id}`); // redirect to lap detail if not owner
+            }
+        }
+    }, [isEdit, currentUser, lapData, id, navigate]);
 
     if(isLoading) return <div>Posting lap...</div>;
 

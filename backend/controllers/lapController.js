@@ -31,17 +31,37 @@ function createLap(req, res, next) {
         .catch(err => res.sendStatus(500));
 }
 
-function updateLap(req, res, next) {
+async function updateLap(req, res, next) {
     const lapId = req.params.id;
     const lapData = req.body;
-    lapModel.updateLap(lapId, lapData)
-        .then(result => {
-            res.json({
-                message: 'Lap updated successfully',
-                id: result
-            });
-        })
-        .catch(e => res.sendStatus(500));
+    const userId = req.user.id;
+
+    try {
+        const lap = await lapModel.getLapDetails(lapId);
+
+        console.log(lap.user_id)
+        console.log(userId)
+        if(lap.user_id === userId) {
+            await lapModel.updateLap(lapId, lapData);
+        }
+
+        res.json({
+            message: 'Lap updated successfully',
+            id: lapId
+        });
+    } catch (e) {
+        console.error('Update lap error:', e);
+        res.sendStatus(500);
+    }
+
+    // lapModel.updateLap(lapId, lapData)
+    //     .then(result => {
+    //         res.json({
+    //             message: 'Lap updated successfully',
+    //             id: result
+    //         });
+    //     })
+    //     .catch(e => res.sendStatus(500));
 }
 
 function deleteLap(req, res, next) {

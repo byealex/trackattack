@@ -5,6 +5,8 @@ import io from "socket.io-client";
 import ReactPlayer from 'react-player';
 import { formatDistanceToNow } from 'date-fns';
 
+import './LapDetail.css'
+
 
 const socket = io("http://localhost:3000");
 
@@ -59,6 +61,9 @@ function LapDetail() {
     }
 
      const fetchComments = async () => {
+        setIsLoading(true);
+        setError('');
+
         try {
             const token = localStorage.getItem('token');
             const data = await apiService.getComments(token, id)
@@ -74,6 +79,9 @@ function LapDetail() {
     }
 
     const handleSendComment = async () => {
+        setIsLoading(true);
+        setError('');
+
         try {
             if (!commentInput.trim()) return;
             const token = localStorage.getItem('token');
@@ -90,6 +98,9 @@ function LapDetail() {
     };
 
     const handleUpdateComment = async (id) => {
+        setIsLoading(true);
+        setError('');
+
         try {
             if (!editInput.trim()) return;
             const token = localStorage.getItem('token');
@@ -107,16 +118,22 @@ function LapDetail() {
     };
 
     const handleDeleteComment = async (id) => {
+        const confirmed = confirm('Delete this comment?');
+        if(!confirmed) return;
+
+        setIsLoading(true);
+        setError('');
+
         try {
             const token = localStorage.getItem('token');
             await apiService.deleteComment(token, id);
-            // setComments(prev => prev.filter(comment => comment.id !== id));
         } catch (error) {
             setError(error.message);
             if(error.status === 401 || error.status === 403) {
                 navigate('/');
             }
         } finally {
+            console.log('Inside finally')
             setIsLoading(false);
         }
     };
@@ -163,42 +180,19 @@ function LapDetail() {
         console.log("COMMENTS:", comments);
     }, [comments]);
 
-    if(isLoading) return <div>Loading tracks...</div>;
+    if(isLoading) return <div>Loading lap details...</div>;
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
     return (
         <div>
-            <h1>Lap Detail Page</h1>
-            <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>
-            <p>{lap.created_at}</p>
-            <p>{console.log(typeof lap.created_at)}</p>
-            {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
-            <h2>lap id</h2>
-            <p>{lap.id}</p>
-            <h2>car</h2>
-            <p>{lap.car}</p>
-            <h2>setup type</h2>
-            <p>{lap.setup_type}</p>
-            <h2>game</h2>
-            <p>{lap.game_name}</p>
-            <h2>lap time</h2>
-            <p>{lap.lap_time}</p>
-            <h2>track name</h2>
-            <p>{lap.track_name}</p>
-            <h2>lap type</h2>
-            <p>{lap.type}</p>
-            <h2>Driver of this lap</h2>
-            <p>{lap.username}</p>
-            <h2>Logged in user</h2>
-            <p>{user.username}</p>
-            <h2>URL</h2>
-            <p>{lap.media_url}</p>
-            <h2>Verified?</h2>
-            <h2>{lap.verified}</h2>
-            <p>{lap.media_url ? 'verified' : 'not verified'}</p>
+            <h1>Lap Details</h1>
+            {lap.user_id === user.id && <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>}
 
-            <div id="media-section">
+            {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
+
+            {lap.media_url && (
+                <div id="media-section" className="media-wrapper">
                 <ReactPlayer
                     url={lap.media_url}
                     width="420px"
@@ -208,7 +202,25 @@ function LapDetail() {
                     onPlay={() => console.log("Video started!")}
                     onError={(e) => console.error("Error loading video", e)}
                 />
+                </div>)
+            }
+
+            <div className="lap-stats">
+                <p className='highlight'>{lap.lap_time}</p>
+                <p>{lap.track_name}</p>
+                <p>{lap.type}</p>
+                <p>{lap.game_name}</p>
+                <p>{lap.media_url ? 'verified' : 'not verified'}</p>
             </div>
+            <br/>
+            <p>{lap.setup_type}</p>
+            <p>{lap.car}</p>
+            <h2>Driver of this lap</h2>
+            <p>{lap.username}</p>
+            <h2>Logged in user</h2>
+            <p>{user.username}</p>
+            <h2>URL</h2>
+            <p>{lap.media_url}</p>
 
             <div id="comment-section">
                 <h2>Comments</h2>
