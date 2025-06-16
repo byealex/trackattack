@@ -3,3 +3,26 @@
     /*background-color: #FDD814;*/
     /*color: #181818;*/
 }
+
+#games-row {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.game-select {
+    display: flex;
+    flex-direction: column;
+    background-color: #181818;
+    padding: 1.5rem 2rem;
+    border-radius: 12px;
+}
+
+.game-select p {
+    text-align: center;
+    margin: 0;
+}
+
+.game-select-cover {
+    width: 100px;
+}

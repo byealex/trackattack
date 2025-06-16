@@ -5,6 +5,13 @@
   /*text-align: center;*/
 }
 
+.content {
+  display: flex;
+  flex-direction: column;
+  justify-content: start;
+  margin: 0 2rem;
+}
+
 .recent-submissions {
   border-collapse: collapse;
   text-align: start;
@@ -14,7 +21,7 @@
 .recent-submissions th {
   text-align: start; /* or 'start' */
   padding: 12px;
-  font-weight: 500;
+  font-weight: 700;
 }
 
 .recent-submissions tr td:first-child {

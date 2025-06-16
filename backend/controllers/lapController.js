@@ -3,7 +3,7 @@ const lapModel = require ('../models/lapModel')
 async function getHomePageFeed(req, res, next) {
     try {
         const recentLaps = await lapModel.getRecentLaps(10);
-        const leaderBoardLaps = await lapModel.getLeaderboardByTrack(2, 1);
+        const leaderBoardLaps = await lapModel.getLeaderboardByTrack(8, 1);
 
         res.json({recentLaps, leaderBoardLaps});
     } catch (e) {

@@ -8,7 +8,8 @@
     display: flex;
     flex-direction: column;
     justify-content: start;
-    gap: 5rem;
+    gap: 3rem;
+    margin: 0 2rem;
     /*width: 100%;*/
     /*height: 100vh;*/
 }
@@ -27,8 +28,17 @@
     padding: 2rem;
     background-color: #181818;
     border-radius: 1rem;
-    /*width: 40%;*/
+    width: 800px;
     height: 217px;
+    gap: 2rem;
+    font-size: 24px;
+}
+
+.featured-lap-right {
+    display: flex;
+    flex-direction: column;
+    height: 264px;
+    justify-content: space-between;
 }
 
 .center {
@@ -38,13 +48,14 @@
 }
 
 #home-div h1 {
-    width: 70%;
+    width: 50%;
 }
 
 #f1-hero-img {
-    width: 40%;
+    height: 20%;
+    /*width: 40%;*/
     position: absolute;
-    /*top: 10rem;*/
+    top: 10rem;
     right: 2rem;
 }
 

@@ -5,6 +5,7 @@ import {useEffect, useState} from "react";
 import {Link} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import {formatDistanceToNow} from "date-fns";
+import ReactPlayer from "react-player";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 function HomePage() {
@@ -63,7 +64,7 @@ function HomePage() {
     const featuredLap = data.leaderBoardLaps?.[0];
 
     return (
-        <div id="home-div">
+        <div className="content" id="home-div">
             <div id="hero-section">
                 <img id="f1-hero-img" src="/f1-hero.png" alt="generic black and yellow f1 car"/>
                 <h1>Push your limits. Share your best laps. Join the race.</h1>
@@ -74,25 +75,38 @@ function HomePage() {
                 <div id="featured-track">
                     <h2>Featured Track</h2>
                     <div className="featured-card">
-                        <img src={`${apiUrl}${tracks[2]?.layout_url}`} alt=""/>
-                        <p>{tracks[2]?.name}</p>
+                        <img src={`${apiUrl}${tracks[8]?.layout_url}`} alt=""/>
+                        <p>{tracks[8]?.name}</p>
                     </div>
                 </div>
                 <div>
                     <h2>Featured Driver/Lap</h2>
                     {featuredLap && (
-                        <div className="featured-card">
+                        <div className="featured-card" id='featured-lap'>
+                            {featuredLap.media_url && (
+                                <div id="media-section">
+                                    <ReactPlayer
+                                        url={featuredLap.media_url}
+                                        width="420px"
+                                        height="240px"
+                                        controls
+                                        playing={false}
+                                        onPlay={() => console.log("Video started!")}
+                                        onError={(e) => console.error("Error loading video", e)}
+                                    />
+                                </div>)
+                            }
                             <div>
+                                <p className='highlight'>{featuredLap.lap_time}</p>
                                 <p>{featuredLap.username}</p>
-                                <p>{featuredLap.game_name}</p>
-                            </div>
-                            <div>
-                                <p>{featuredLap.lap_time}</p>
                                 <p>{featuredLap.type}</p>
+                                <p>{featuredLap.game_name}</p>
+                                <p>{featuredLap.track_name}</p>
                             </div>
-                            <div>
-                                <p>{featuredLap.posted}</p>
-                                <p>{featuredLap.verified ? 'verified' : 'not verified'}</p>
+                            <div className='featured-lap-right'>
+                                <div>
+                                    <p>{featuredLap.verified ? 'verified' : 'not verified'}</p>
+                                </div>
                             </div>
                         </div>
                     )}

@@ -1,9 +1,33 @@
-.track-layout {
-    width: 190px;
-}
-
 .tracks-overview {
     display: flex;
     flex-wrap: wrap;
-    gap: 1rem;
+    gap: 2rem;
+    justify-content: space-between;
+}
+
+.track-card {
+    display: flex;
+    flex-direction: column;
+    border: 1px solid #C7C7C7;
+    border-radius: 12px;
+}
+
+.track-card:hover {
+    cursor: pointer;
+}
+
+.track-card img {
+    border-radius: 16px 16px 0 0;
+    background: #181818;
+    width: 520px;
+    height: 200px;
+    padding: 2rem;
+}
+
+.track-card p {
+    padding: 1rem;
+    font-size: 24px;
+    text-align: center;
+    margin: 0;
+    /*background-color: #181818;*/
 }

@@ -5,6 +5,8 @@ import { LAP_TYPES } from "../constants/lapTypes.js";
 
 import './PostLapForm.css'
 
+const apiUrl = import.meta.env.VITE_API_URL;
+
 function PostLapForm() {
     const { id } = useParams();
     const [currentUser, setCurrentUser] = useState('')
@@ -168,12 +170,20 @@ function PostLapForm() {
     // ];
 
     return(
-        <div>
+        <div className='content'>
             <h1>{isEdit ? 'Edit Form' : 'PostLapForm'}</h1>
             {isEdit && <button onClick={handleLapDelete}>Delete</button>}
             <div id='userForm-container'>
                 <form id='userForm' key={lapData.id} onSubmit={handleLapSubmit}>
                     <div>
+                        <div id='games-row'>
+                            {games.map(game => (
+                                <div className="game-select" key={game.id}>
+                                    <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
+                                    <p>{game.name}</p>
+                                </div>
+                            ))}
+                        </div>
                         <select
                             name="games"
                             id="games"

@@ -60,12 +60,12 @@ function Tracks() {
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
     return (
-        <div id='intro-container'>
+        <div className="content">
             <h1>Track List</h1>
             <div className="tracks-overview">
                 {tracks.map(track => (
-                        <div onClick={() => handleClick(track.id)} key={track.id}>
-                            <img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" />
+                        <div className='track-card' onClick={() => handleClick(track.id)} key={track.id}>
+                            <img src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" />
                             <p>{track.name}</p>
                         </div>
                 ))}
