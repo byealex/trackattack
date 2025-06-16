@@ -13,14 +13,38 @@
     /*height: 100vh;*/
 }
 
+#feature-row {
+    display: flex;
+    justify-content: space-between;
+}
+
+#featured-track {}
+
+.featured-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 2rem;
+    background-color: #181818;
+    border-radius: 1rem;
+    /*width: 40%;*/
+    height: 217px;
+}
+
+.center {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
 #home-div h1 {
     width: 70%;
 }
 
 #f1-hero-img {
-    width: 50%;
+    width: 40%;
     position: absolute;
-    top: 10rem;
+    /*top: 10rem;*/
     right: 2rem;
 }
 

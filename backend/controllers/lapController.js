@@ -1,9 +1,18 @@
 const lapModel = require ('../models/lapModel')
 
-function getHomePageFeed(req, res, next) {
-    lapModel.getRecentLaps(10)
-        .then(laps => res.json(laps))
-        .catch(e => res.sendStatus(500))
+async function getHomePageFeed(req, res, next) {
+    try {
+        const recentLaps = await lapModel.getRecentLaps(10);
+        const leaderBoardLaps = await lapModel.getLeaderboardByTrack(2, 1);
+
+        res.json({recentLaps, leaderBoardLaps});
+    } catch (e) {
+        console.error('Update lap error:', e);
+        res.sendStatus(500);
+    }
+    // lapModel.getRecentLaps(10)
+    //     .then(laps => res.json(laps))
+    //     .catch(e => res.sendStatus(500))
 }
 
 function getLaps(req, res, next) {

@@ -1,15 +1,18 @@
+import '../App.css'
 import './style.css';
 import './HomePage.css';
 import {useEffect, useState} from "react";
-import {Link, useNavigate} from "react-router-dom";
+import {Link} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import {formatDistanceToNow} from "date-fns";
+const apiUrl = import.meta.env.VITE_API_URL;
 
 function HomePage() {
     const [data, setData] = useState([]);
+    const [tracks, setTracks] = useState([]);
+    // const [fastestLaps, setFastestLaps] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
-    const navigate = useNavigate();
 
     const fetchData = async () => {
         setIsLoading(true);
@@ -18,6 +21,8 @@ function HomePage() {
         try {
             const data = await apiService.getHomeFeed();
             setData(data);
+            const tracks = await apiService.getTracks();
+            setTracks(tracks);
             console.log(data);
         } catch (error) {
             setError(error.message);
@@ -26,8 +31,24 @@ function HomePage() {
         }
     }
 
+    // const fetchTracks = async () => {
+    //     setIsLoading(true);
+    //     setError('');
+    //
+    //     try {
+    //         const data = await apiService.getTracks();
+    //         setTracks(data);
+    //         console.log(data);
+    //     } catch (error) {
+    //         setError(error.message);
+    //     } finally {
+    //         setIsLoading(false);
+    //     }
+    // }
+
     useEffect(() => {
         fetchData();
+        // fetchTracks();
     }, [])
 
 
@@ -39,6 +60,8 @@ function HomePage() {
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
+    const featuredLap = data.leaderBoardLaps?.[0];
+
     return (
         <div id="home-div">
             <div id="hero-section">
@@ -47,14 +70,39 @@ function HomePage() {
                 <Link id='hero-btn-post-lap' to='/laps/newLap'>Post your lap</Link>
             </div>
 
-            <div>
-                <div>Featured Track</div>
-                <div>Featured Driver/Lap</div>
+            <div id="feature-row">
+                <div id="featured-track">
+                    <h2>Featured Track</h2>
+                    <div className="featured-card">
+                        <img src={`${apiUrl}${tracks[2]?.layout_url}`} alt=""/>
+                        <p>{tracks[2]?.name}</p>
+                    </div>
+                </div>
+                <div>
+                    <h2>Featured Driver/Lap</h2>
+                    {featuredLap && (
+                        <div className="featured-card">
+                            <div>
+                                <p>{featuredLap.username}</p>
+                                <p>{featuredLap.game_name}</p>
+                            </div>
+                            <div>
+                                <p>{featuredLap.lap_time}</p>
+                                <p>{featuredLap.type}</p>
+                            </div>
+                            <div>
+                                <p>{featuredLap.posted}</p>
+                                <p>{featuredLap.verified ? 'verified' : 'not verified'}</p>
+                            </div>
+                        </div>
+                    )}
+                </div>
             </div>
 
             <div>
                 <h2>Recent Submissions</h2>
-                    <table>
+                {/*<div className="center">*/}
+                    <table className="recent-submissions">
                         <thead>
                             <tr>
                                 <th>User</th>
@@ -67,7 +115,7 @@ function HomePage() {
                             </tr>
                         </thead>
                         <tbody>
-                            {data.map(lap => (
+                            {data.recentLaps?.map(lap => (
                             <tr key={lap.id}>
                                 <td>{lap.username}</td>
                                 <td>{lap.track_name}</td>
@@ -80,6 +128,7 @@ function HomePage() {
                             ))}
                         </tbody>
                     </table>
+                {/*</div>*/}
             </div>
         </div>
     );

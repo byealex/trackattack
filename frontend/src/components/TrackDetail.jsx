@@ -2,6 +2,7 @@ import {useEffect, useState} from "react";
 import {useNavigate, useParams} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import './TrackDetail.css'
+import '../App.css'
 import {LAP_TYPES} from "../constants/lapTypes.js";
 import {formatDistanceToNow} from "date-fns";
 
@@ -166,6 +167,7 @@ function TrackDetail () {
                 {/*bottom row*/}
                 <div id="bottom-row">
                     <div className="leaderboard">
+                        <h2>Leaderboard</h2>
                         <table>
                             <thead>
                                 <tr>
@@ -203,9 +205,9 @@ function TrackDetail () {
                         {/*    </div>*/}
                         {/*))}*/}
                     </div>
-                    <div className="recent-submissions">
+                    <div>
                         <h2>Recent Submissions</h2>
-                        <table>
+                        <table className="recent-submissions">
                             <thead>
                             <tr>
                                 <th>User</th>

@@ -14,7 +14,7 @@ let getLaps = () => new Promise((resolve, reject) => {
 })
 
 let getLapDetails = (id) => new Promise((resolve, reject) => {
-    let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name ' +
+    let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name, track.layout_url AS track_layout ' +
         'FROM lap ' +
         'JOIN user ON lap.user_id = user.id ' +
         'JOIN game ON lap.game_id = game.id ' +
@@ -30,8 +30,27 @@ let getLapDetails = (id) => new Promise((resolve, reject) => {
     })
 })
 
+// let getFastestLapsByTrackId = (trackId, limit=1) => new Promise((resolve, reject) => {
+//     let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name, track.layout_url AS track_layout ' +
+//         'FROM lap ' +
+//         'JOIN user ON lap.user_id = user.id ' +
+//         'JOIN game ON lap.game_id = game.id ' +
+//         'JOIN track ON lap.track_id = track.id ' +
+//         'WHERE track.id = ' + db.escape(parseInt(trackId)) + ' ' +
+//         'ORDER BY lap.lap_time ASC ' +
+//         `LIMIT ${db.escape(parseInt(limit))}`;
+//
+//     db.query(sql, function(err, result, fields) {
+//         if(err) {
+//             reject(err)
+//         } else {
+//             resolve(result[0])
+//         }
+//     })
+// })
+
 let getRecentLaps = (limit) => new Promise((resolve, reject) => {
-    let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name ' +
+    let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name, track.layout_url AS track_layout ' +
         'FROM lap ' +
         'JOIN user ON lap.user_id = user.id ' +
         'JOIN game ON lap.game_id = game.id ' +

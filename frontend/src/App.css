@@ -1,8 +1,42 @@
 #root {
-  max-width: 1280px;
-  margin: 0 auto;
-  padding: 4rem;
-  text-align: center;
+  /*max-width: 1280px;*/
+  /*margin: 0 auto;*/
+  /*padding: 4rem;*/
+  /*text-align: center;*/
+}
+
+.recent-submissions {
+  border-collapse: collapse;
+  text-align: start;
+  width: 100%;
+}
+
+.recent-submissions th {
+  text-align: start; /* or 'start' */
+  padding: 12px;
+  font-weight: 500;
+}
+
+.recent-submissions tr td:first-child {
+  border-top-left-radius: 12px;
+  border-bottom-left-radius: 12px;
+}
+
+.recent-submissions tr td:last-child {
+  border-top-right-radius: 12px;
+  border-bottom-right-radius: 12px;
+}
+
+.recent-submissions tr:nth-child(odd) {
+  background-color: #181818;
+}
+
+.recent-submissions th {
+  background-color: #252525;
+}
+
+.recent-submissions td {
+  padding: 12px 1rem;
 }
 
 .logo {
