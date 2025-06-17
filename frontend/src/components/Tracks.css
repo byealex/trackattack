@@ -2,7 +2,7 @@
     display: flex;
     flex-wrap: wrap;
     gap: 2rem;
-    justify-content: space-between;
+    /*justify-content: space-between;*/
 }
 
 .track-card {
@@ -10,6 +10,7 @@
     flex-direction: column;
     border: 1px solid #C7C7C7;
     border-radius: 12px;
+    padding: 0;
 }
 
 .track-card:hover {

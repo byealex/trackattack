@@ -67,6 +67,14 @@ function createUser(req, res, next) {
 function updateUser(req, res, next) {
     const userId = req.params.id;
     const userData = req.body;
+
+    console.log('Incoming body:', req.body);
+    console.log('FILE:', req.file);
+
+    if (req.file) {
+        userData.profile_image_url = `/uploads/${req.file.filename}`;
+    }
+
     userModel.updateUser(userId, userData)
         .then(result => {
             res.json({ message: 'User updated successfully' });

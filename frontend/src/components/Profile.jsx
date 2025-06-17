@@ -2,10 +2,14 @@ import {useEffect, useState} from "react";
 import * as apiService from "../services/apiService.js";
 import {Link, useNavigate} from "react-router-dom";
 import {formatDistanceToNow} from "date-fns";
+import './Profile.css'
+
+const apiUrl = import.meta.env.VITE_API_URL;
 
 function Profile() {
-    // const { id } = useParams();
     const [user, setUser] = useState('');
+    const [showAllLaps, setShowAllLaps] = useState(false);
+
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const navigate = useNavigate();
@@ -36,51 +40,79 @@ function Profile() {
 
     useEffect(() => {
         fetchUser();
-        // if(localStorage.getItem('token')){
-        //     fetchUser();
-        // } else {
-        //     navigate('/login');
-        // }
     }, []);
+
+    const visibleLaps = showAllLaps ? user.laps : user.laps?.slice(0, 5);
 
     if(isLoading) return <div>Loading tracks...</div>;
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
     return(
-        <div>
+        <div className='content'>
             <h1>Profile</h1>
             <button onClick={handleLogout}>Logout</button>
             <Link to={`/users/${user.id}/edit`}>Edit</Link>
-                <div key={user.id}>
-                    <p>{user.username}</p>
+            {user.profile_image_url && (
+            <div className='profile-container' key={user.id}>
+                <img className="profile-user-pic" src={`${apiUrl}${user.profile_image_url}`} alt="Profile" />
+                <div>
+                    <h1>{user.username}</h1>
                     <p>{user.email}</p>
                 </div>
-                <table>
-                    <thead>
-                    <tr>
-                        <th>Posted</th>
-                        <th>Track Name</th>
-                        <th>Time</th>
-                        <th>Game</th>
-                        <th>Type</th>
-                        <th>Car</th>
+            </div>
+            )}
+            <h2>Recent Submissions</h2>
+            <table className="recent-submissions">
+                <colgroup><col /><col /><col /><col /><col /><col /><col style={{ width: "160px" }} /></colgroup>
+                <thead>
+                <tr>
+                    <th>Posted</th>
+                    <th>Track Name</th>
+                    <th>Time</th>
+                    <th>Game</th>
+                    <th>Type</th>
+                    <th>Car</th>
+                    <th>Status</th>
+                </tr>
+                </thead>
+                <tbody>
+                {visibleLaps?.map((lap) => (
+                    <tr
+                        key={lap.id}
+                        onClick={() => navigate(`/laps/${lap.id}`)}
+                        onKeyDown={(e) => {
+                            if (e.key === 'Enter') {
+                                navigate(`/laps/${lap.id}`);
+                            }
+                        }}
+                        tabIndex={0} // optional: allows keyboard navigation
+                    >
+                        <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
+                        <td>{lap.track_name}</td>
+                        <td>{lap.lap_time}</td>
+                        <td>{lap.game_name}</td>
+                        <td>{lap.type}</td>
+                        <td>{lap.car}</td>
+                        <td>
+                            {lap.verified ? (
+                                <div className="verified" aria-label="Verified lap">
+                                    Verified
+                                    <img src="/public/verified.svg" alt="" aria-hidden="true" />
+                                </div>
+                            ) : (
+                                <span className="unverified">Not verified</span>
+                            )}
+                        </td>
                     </tr>
-                    </thead>
-                    <tbody>
-                    {user.laps?.map(lap => (
-                        <tr key={lap.id}>
-                            <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
-                            <td>{lap.track_name}</td>
-                            <td>{lap.lap_time}</td>
-                            <td>{lap.game_name}</td>
-                            <td>{lap.type}</td>
-                            <td>{lap.car}</td>
-                            <td>{lap.verified ? 'verified' : 'not verified'}</td>
-                        </tr>
-                    ))}
-                    </tbody>
-                </table>
+                ))}
+                </tbody>
+            </table>
+            {user.laps?.length > 5 && (
+                <button onClick={() => setShowAllLaps(prev => !prev)}>
+                    {showAllLaps ? 'Show Less' : 'See All'}
+                </button>
+            )}
         </div>
     )
 }

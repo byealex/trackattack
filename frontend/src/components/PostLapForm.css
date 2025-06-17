@@ -1,11 +1,28 @@
-.active-btn {
+.active {
     border-color: #FDD814;
     /*background-color: #FDD814;*/
     /*color: #181818;*/
 }
 
+#setupSpecs {
+    height: 5rem;
+}
+
+#userForm-container {
+    display: flex;
+    justify-content: center;
+    /*width: 100%;*/
+}
+
+#postForm {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
 #games-row {
     display: flex;
+    /*align-items: center;*/
     justify-content: center;
     gap: 1rem;
 }
@@ -13,16 +30,48 @@
 .game-select {
     display: flex;
     flex-direction: column;
+    align-items: center;
     background-color: #181818;
     padding: 1.5rem 2rem;
     border-radius: 12px;
+    border: 2px solid #181818;
+    transition: border 0.2s ease;
+    width: 12.5rem;
+}
+
+.game-select:hover {
+    cursor: pointer;
+    border: 2px solid #FDD814;
+}
+
+.game-select.active {
+    border-color: #FDD814;
 }
 
 .game-select p {
     text-align: center;
     margin: 0;
+    padding-top: .5rem;
 }
 
 .game-select-cover {
     width: 100px;
+}
+
+#custom-setup-container {
+    display: flex;
+    flex-direction: column;
+    gap: .5rem;
+}
+
+.btn-row {
+    display: flex;
+    gap: .75rem;
+}
+
+#post-btn {
+    color: #181818;
+    font-size: 20px;
+    font-weight: 700;
+    background-color: #FDD814;
 }

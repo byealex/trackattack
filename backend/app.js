@@ -22,6 +22,8 @@ app.use(cors({
 
 
 app.use(express.static(path.join(__dirname, "public")));
+app.use('/uploads', express.static(path.join(__dirname, 'uploads')));
+
 // app.use(express.static('public'));
 // app.use('/images', express.static('public/images'));
 
@@ -31,7 +33,6 @@ app.use(cookieParser());
 const bodyParser = require('body-parser');
 app.use(bodyParser.json());
 app.use(bodyParser.urlencoded({extended: true}));
-
 
 const indexRouter = require("./routes/index");
 const userRouter = require("./routes/user");

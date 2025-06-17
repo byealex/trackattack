@@ -29,7 +29,11 @@ async function authenticateUser({username, password}, users, res) {
 }
 
 function authenticateJWT(req, res, next) {
-    console.log('Checking auth middleware')
+    // Skip auth for static files
+    if (req.path.startsWith('/uploads')) {
+        return next();
+    }
+
     const authHeader = req.headers['authorization'];
     const token = authHeader && authHeader.split(' ')[1];
 

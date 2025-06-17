@@ -62,6 +62,9 @@ function App() {
                     </ProtectedRoute>
                 }/>
             </Routes>
+            <footer>
+                <p>&copy; 2025</p>
+            </footer>
         </Router>
     )
 }

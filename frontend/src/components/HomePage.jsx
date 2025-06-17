@@ -11,7 +11,8 @@ const apiUrl = import.meta.env.VITE_API_URL;
 function HomePage() {
     const [data, setData] = useState([]);
     const [tracks, setTracks] = useState([]);
-    // const [fastestLaps, setFastestLaps] = useState([]);
+    const [showAllLaps, setShowAllLaps] = useState(false);
+
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
 
@@ -56,6 +57,8 @@ function HomePage() {
     // triggers every time the id changes
     // useEffect(() => {
     // }, []);
+
+    const visibleLaps = showAllLaps ? data.recentLaps : data.recentLaps?.slice(0,5);
 
     if(isLoading) return <div>Loading tracks...</div>;
 
@@ -113,37 +116,39 @@ function HomePage() {
                 </div>
             </div>
 
-            <div>
-                <h2>Recent Submissions</h2>
-                {/*<div className="center">*/}
-                    <table className="recent-submissions">
-                        <thead>
-                            <tr>
-                                <th>User</th>
-                                <th>Track Name</th>
-                                <th>Time</th>
-                                <th>Game</th>
-                                <th>Type</th>
-                                <th>Car</th>
-                                <th>Posted</th>
-                            </tr>
-                        </thead>
-                        <tbody>
-                            {data.recentLaps?.map(lap => (
-                            <tr key={lap.id}>
-                                <td>{lap.username}</td>
-                                <td>{lap.track_name}</td>
-                                <td>{lap.lap_time}</td>
-                                <td>{lap.game_name}</td>
-                                <td>{lap.type}</td>
-                                <td>{lap.car}</td>
-                                <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
-                            </tr>
-                            ))}
-                        </tbody>
-                    </table>
-                {/*</div>*/}
-            </div>
+            <h2>Recent Submissions</h2>
+            {/*<div className="center">*/}
+            <table className="recent-submissions">
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Track Name</th>
+                        <th>Time</th>
+                        <th>Game</th>
+                        <th>Type</th>
+                        <th>Car</th>
+                        <th>Posted</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {visibleLaps?.map(lap => (
+                    <tr key={lap.id}>
+                        <td>{lap.username}</td>
+                        <td>{lap.track_name}</td>
+                        <td>{lap.lap_time}</td>
+                        <td>{lap.game_name}</td>
+                        <td>{lap.type}</td>
+                        <td>{lap.car}</td>
+                        <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
+                    </tr>
+                    ))}
+                </tbody>
+            </table>
+            { data.recentLaps?.length > 5 && (
+                <button onClick={() => setShowAllLaps(prev => !prev)}>
+                    {showAllLaps ? 'Show less' : 'See more'}
+                </button>
+            )}
         </div>
     );
 }

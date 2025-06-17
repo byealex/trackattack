@@ -11,8 +11,9 @@ const apiUrl = import.meta.env.VITE_API_URL;
 function TrackDetail () {
     const { id } = useParams();
     const [track, setTrack] = useState({});
-    // const [recentLaps, setRecentLaps] = useState([]);
-    // const [Leaderboard, setLeaderboard] = useState([]);
+    const [games, setGames] = useState([]);
+    const [gameFilter, setGameFilter] = useState('');
+    const [typeFilter, setTypeFilter] = useState('');
 
     const [error, setError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
@@ -26,7 +27,26 @@ function TrackDetail () {
             const token = localStorage.getItem('token');
             const data = await apiService.getTrack(token, id);
             console.trace("TrackDetail is mounting");
+            console.log(data)
             setTrack(data);
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) {
+                navigate('/tracks');
+            }
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
+    const fetchGames = async () => {
+        setIsLoading(true);
+        setError('');
+
+        try {
+            const data = await apiService.getGames();
+            console.log(data)
+            setGames(data);
         } catch (error) {
             setError(error.message);
             if(error.status === 401 || error.status === 403) {
@@ -53,49 +73,22 @@ function TrackDetail () {
         }
     }
 
-    // const fetchRecentLaps = async () => {
-    //     setIsLoading(true);
-    //     setError('');
-    //
-    //     try {
-    //         const token = localStorage.getItem('token');
-    //         const data = await apiService.getRecentlaps(token, id, 3);
-    //         console.log(data)
-    //         setRecentLaps(data);
-    //     } catch (error) {
-    //         setError(error.message);
-    //         if(error.status === 401 || error.status === 403) {
-    //             navigate('/tracks');
-    //         }
-    //     } finally {
-    //         setIsLoading(false);
-    //     }
-    // }
-    //
-    // const fetchLeaderboard = async () => {
-    //     setIsLoading(true);
-    //     setError('');
-    //
-    //     try {
-    //         const token = localStorage.getItem('token');
-    //         const data = await apiService.getLeaderboard(token, id, 3);
-    //         console.log(data)
-    //         setLeaderboard(data);
-    //     } catch (error) {
-    //         setError(error.message);
-    //         if(error.status === 401 || error.status === 403) {
-    //             navigate('/tracks');
-    //         }
-    //     } finally {
-    //         setIsLoading(false);
-    //     }
-    // }
-
     useEffect(() => {
         fetchTrack();
-        // fetchRecentLaps();
-        // fetchLeaderboard();
+        fetchGames();
     }, []);
+
+    const filteredLeaderboardLaps = track.leaderboard?.filter(lap => {
+        const matchesGame = !gameFilter || lap.game_name === gameFilter;
+        const matchesType = !typeFilter || lap.type === typeFilter;
+        return matchesGame && matchesType;
+    })
+
+    const filteredRecentLaps = track.recentLaps?.filter(lap => {
+        const matchesGame = !gameFilter || lap.game_name === gameFilter;
+        const matchesType = !typeFilter || lap.type === typeFilter;
+        return matchesGame && matchesType;
+    })
 
     let rank=1;
 
@@ -105,7 +98,7 @@ function TrackDetail () {
 
     return(
         <>
-            <div>
+            <div className='content'>
                 {/*top row*/}
                 <div id="top-row">
                     {/*left half*/}
@@ -134,22 +127,19 @@ function TrackDetail () {
                         </div>
                         <div className="filter">
                             <select
-                                name="gameFilter"
                                 id="gameFilter"
-                                // value={track.name}
-                                // onChange={(e) => setLapData(prev => ({...prev, track_id: parseInt(e.target.value)}))}
-                                required
+                                value={gameFilter}
+                                onChange={(e) => setGameFilter(e.target.value)}
                             >
                                 <option value="">All Games</option>
-                                {track.games?.map(game => (
-                                    <option key={game.id} value={game.id}>{game.name}</option>
+                                {games.map(game => (
+                                    <option key={game.id} value={game.name}>{game.name}</option>
                                 ))}
                             </select>
                             <select
-                                name="types"
-                                id="types"
-                                // value={lap.type}
-                                // onChange={(e) => setLap(prev => ({...prev, type: e.target.value}))}
+                                id="typeFilter"
+                                value={typeFilter}
+                                onChange={(e) => setTypeFilter(e.target.value)}
                             >
                                 <option value="">All Types</option>
                                 {LAP_TYPES.map(type => (
@@ -159,9 +149,7 @@ function TrackDetail () {
                         </div>
                     </div>
                     {/*right half/track*/}
-                    {/*<div>*/}
                     <img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt="layout of the track"/>
-                    {/*</div>*/}
                 </div>
 
                 {/*bottom row*/}
@@ -181,7 +169,7 @@ function TrackDetail () {
                                 </tr>
                             </thead>
                             <tbody>
-                            {track.leaderboard?.map(lap => (
+                            {filteredLeaderboardLaps?.map(lap => (
                                 <tr onClick={() => handleClick(lap.id)} key={lap.id}>
                                     <td>{rank++}</td>
                                     <td>{lap.username}</td>
@@ -219,11 +207,11 @@ function TrackDetail () {
                             </tr>
                             </thead>
                             <tbody>
-                            {track.recentLaps?.map(lap => (
+                            {filteredRecentLaps?.map(lap => (
                                 <tr key={lap.id}>
                                     <td>{lap.username}</td>
                                     <td>{lap.lap_time}</td>
-                                    <td>{lap.game}</td>
+                                    <td>{lap.game_name}</td>
                                     <td>{lap.type}</td>
                                     <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
                                     <td>{lap.verified ? 'verified' : 'not verified'}</td>

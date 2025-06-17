@@ -10,10 +10,7 @@ function Register() {
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
-    // const location = useLocation();
-    // const from = location.state?.from?.pathname || '/';
 
-    // handles login submission by calling the API and navigating to users if successful
     const handleRegister = async(event) => {
         event.preventDefault();
         setError('');

@@ -74,15 +74,14 @@ export const getProfile = async(token) => {
     }
 }
 
-export const editProfile = async(token, userId, userData) => {
+export const editProfile = async(token, userId, formData) => {
     try {
         const response = await fetch(`${apiUrl}/users/${userId}/edit`, {
             method: 'POST',
             headers: {
-                'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
-            body: JSON.stringify(userData)
+            body: formData
         });
 
         return await response.json();

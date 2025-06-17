@@ -43,8 +43,26 @@ h1 {
   line-height: 1.1;
 }
 
+h2 {
+  color: #FDD814;
+}
+
 .highlight {
   color: #FDD814;
+}
+
+.verified {
+  color: #10B981;
+  background-color: #2F2F33;
+  padding: .25rem .75rem;
+  border-radius: 300px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.unverified {
+  color: #969696;
 }
 
 button {

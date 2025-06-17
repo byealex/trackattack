@@ -2,14 +2,18 @@
 // import './HomePage.css';
 import './Tracks.css'
 
-import {useEffect, useState} from "react";
+import {use, useEffect, useState} from "react";
 import {useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
+import {LAP_TYPES} from "../constants/lapTypes.js";
 const apiUrl = import.meta.env.VITE_API_URL;
 
 function Tracks() {
-    // const {id} = useParams();
     const [tracks, setTracks] = useState([]);
+    const [filterText, setFilterText] = useState('');
+    const [nameSort, setNameSort] = useState('');
+    const [lengthSort, setLengthSort] = useState('');
+
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
     const navigate = useNavigate();
@@ -55,6 +59,28 @@ function Tracks() {
         fetchTrack();
     }, []);
 
+    const filteredTracks = [...tracks]
+        .filter((track) =>
+            track.name.toLowerCase().includes(filterText.toLowerCase())
+        )
+        .sort((a, b) => {
+            if (nameSort === "asc") {
+                return a.name.localeCompare(b.name);
+            } else if (nameSort === "desc") {
+                return b.name.localeCompare(a.name);
+            }
+            return 0;
+        })
+        .sort((a, b) => {
+            if (lengthSort === "short") {
+                return a.length_km - b.length_km;
+            } else if (lengthSort === "long") {
+                return b.length_km - a.length_km;
+            }
+            return 0;
+        });
+
+
     if(isLoading) return <div>Loading tracks...</div>;
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
@@ -62,30 +88,46 @@ function Tracks() {
     return (
         <div className="content">
             <h1>Track List</h1>
+
+            <div className="filter">
+                <label htmlFor="nameSort">Filter by Name</label>
+                <select
+                    id="nameSort"
+                    value={nameSort}
+                    onChange={(e) => setNameSort(e.target.value)}
+                >
+                    <option value="">-- Choose --</option>
+                    <option value="asc">A-Z</option>
+                    <option value="desc">Z-A</option>
+                </select>
+                <label htmlFor="lengthSort">Filter by Name</label>
+                <select
+                    id="lengthSort"
+                    value={lengthSort}
+                    onChange={(e) => setLengthSort(e.target.value)}
+                >
+                    <option value="">-- Choose --</option>
+                    <option value="short">Short-Long</option>
+                    <option value="long">Long-Short</option>
+                </select>
+            </div>
+
+            <input
+                type="text"
+                placeholder="Search tracks..."
+                value={filterText}
+                onChange={(e) => setFilterText(e.target.value)}
+                className="search-bar"
+            />
+
             <div className="tracks-overview">
-                {tracks.map(track => (
-                        <div className='track-card' onClick={() => handleClick(track.id)} key={track.id}>
+                {filteredTracks.map(track => (
+                        <button className='track-card' onClick={() => navigate(`/tracks/${track.id}`)} key={track.id}>
                             <img src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" />
                             <p>{track.name}</p>
-                        </div>
+                        </button>
                 ))}
             </div>
-            {/*<table>*/}
-            {/*    <thead>*/}
-            {/*    <tr>*/}
-            {/*        <th>Track Name</th>*/}
-            {/*        <th>Layout</th>*/}
-            {/*    </tr>*/}
-            {/*    </thead>*/}
-            {/*    <tbody>*/}
-            {/*    {tracks.map(track => (*/}
-            {/*        <tr key={track.id}>*/}
-            {/*            <td>{track.name}</td>*/}
-            {/*            <td><img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" /></td>*/}
-            {/*        </tr>*/}
-            {/*    ))}*/}
-            {/*    </tbody>*/}
-            {/*</table>*/}
         </div>
     );
 }

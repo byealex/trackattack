@@ -149,6 +149,7 @@ function PostLapForm() {
                 navigate(`/laps/${id}`); // redirect to lap detail if not owner
             }
         }
+        console.log("Updated game_id:", lapData.game_id);
     }, [isEdit, currentUser, lapData, id, navigate]);
 
     if(isLoading) return <div>Posting lap...</div>;
@@ -169,78 +170,83 @@ function PostLapForm() {
     //     { id: 10, name: "Spa" },
     // ];
 
+    // useEffect(() => {
+    //     console.log("Updated game_id:", lapData.game_id);
+    // }, []);
+
+
     return(
         <div className='content'>
-            <h1>{isEdit ? 'Edit Form' : 'PostLapForm'}</h1>
             {isEdit && <button onClick={handleLapDelete}>Delete</button>}
             <div id='userForm-container'>
-                <form id='userForm' key={lapData.id} onSubmit={handleLapSubmit}>
-                    <div>
-                        <div id='games-row'>
-                            {games.map(game => (
-                                <div className="game-select" key={game.id}>
-                                    <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
-                                    <p>{game.name}</p>
-                                </div>
-                            ))}
-                        </div>
-                        <select
-                            name="games"
-                            id="games"
-                            value={lapData.game_id}
-                            onChange={(e) => setLapData(prev => ({...prev, game_id: parseInt(e.target.value)}))}
-                            required
-                        >
-                            {games.map(game => (
-                                <option key={game.id} value={game.id}>{game.name}</option>
-                            ))}
-                        </select>
-                    </div>
-                    <div>
-                        <select
-                            name="tracks"
-                            id="tracks"
-                            value={lapData.track_id}
-                            onChange={(e) => setLapData(prev => ({...prev, track_id: parseInt(e.target.value)}))}
-                            required
-                        >
-                            {tracks.map(track => (
-                                <option key={track.id} value={track.id}>{track.name}</option>
-                            ))}
-                        </select>
-                    </div>
-                    <div className='input-section'>
-                        <label htmlFor="lapTime">Lap Time</label>
-                        <input
-                            id="lapTime"
-                            type="text"
-                            value={lapData.lap_time}
-                            placeholder='mm:ss.fff'
-                            onChange={(e) => setLapData(prev => ({...prev, lap_time: e.target.value}))}
-                            required
-                        />
-                    </div>
-                    <select
-                        name="types"
-                        id="types"
-                        value={lapData.type}
-                        onChange={(e) => setLapData(prev => ({...prev, type: e.target.value}))}
-                        required
-                    >
-                        {LAP_TYPES.map(type => (
-                            <option key={type.value} value={type.value}>{type.value}</option>
+                <form id='postForm' key={lapData.id} onSubmit={handleLapSubmit}>
+                    <h1>{isEdit ? 'Edit Form' : 'Post a Lap'}</h1>
+                    <div id='games-row'>
+                        {games.map(game => (
+                            <button
+                                type="button"
+                                className={lapData.game_id === game.id ? 'game-select active' : 'game-select'}
+                                key={game.id}
+                                onClick={(e) => setLapData(prev => ({...prev, game_id: game.id}))}
+                            >
+                                <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
+                                <p>{game.name}</p>
+                            </button>
                         ))}
-                    </select>
-                    <div className='input-section'>
-                        <label htmlFor="car">Car (optional)</label>
-                        <input
-                            id="car"
-                            type="text"
-                            // cant take null values, therefore must be converted to '' if null
-                            value={lapData.car || ''}
-                            placeholder='Car'
-                            onChange={(e) => setLapData(prev => ({...prev, car: e.target.value}))}
-                        />
+                    </div>
+                    <div className='input-row'>
+                        <div className="input-section">
+                            <label htmlFor="tracks">Select Track</label>
+                            <select
+                                name="tracks"
+                                id="tracks"
+                                value={lapData.track_id}
+                                onChange={(e) => setLapData(prev => ({...prev, track_id: parseInt(e.target.value)}))}
+                                required
+                            >
+                                {tracks.map(track => (
+                                    <option key={track.id} value={track.id}>{track.name}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className='input-section'>
+                            <label htmlFor="lapTime">Lap Time</label>
+                            <input
+                                id="lapTime"
+                                type="text"
+                                value={lapData.lap_time}
+                                placeholder='mm:ss.fff'
+                                onChange={(e) => setLapData(prev => ({...prev, lap_time: e.target.value}))}
+                                required
+                            />
+                        </div>
+                    </div>
+                    <div className="input-row">
+                        <div className="input-section">
+                            <label htmlFor="types">Select Type</label>
+                            <select
+                                name="types"
+                                id="types"
+                                value={lapData.type}
+                                onChange={(e) => setLapData(prev => ({...prev, type: e.target.value}))}
+                                required
+                            >
+                                {LAP_TYPES.map(type => (
+                                    <option key={type.value} value={type.value}>{type.value}</option>
+                                ))}
+                            </select>
+                        </div>
+                        <div className='input-section'>
+                            <label htmlFor="car">Car (optional)</label>
+                            <input
+                                id="car"
+                                type="text"
+                                // cant take null values, therefore must be converted to '' if null
+                                value={lapData.car || ''}
+                                placeholder='Car'
+                                onChange={(e) => setLapData(prev => ({...prev, car: e.target.value}))}
+                            />
+                        </div>
                     </div>
                     <div className='input-section'>
                         <label htmlFor="url">Url (optional)</label>
@@ -252,31 +258,33 @@ function PostLapForm() {
                             onChange={(e) => setLapData(prev => ({...prev, media_url: e.target.value}))}
                         />
                     </div>
-                    <div>
-                        <label htmlFor="custom-setup">Custom Setup</label>
-                        <button
-                            type="button"
-                            className={lapData.setup_type === 'custom' ? 'active-btn' : ''}
-                            onClick={() => setLapData(prev => ({...prev, setup_type: 'custom'}))}
-                        >Yes</button>
-                        <button
-                            type="button"
-                            className={lapData.setup_type === 'default' ? 'active-btn' : ''}
-                            onClick={() => setLapData(prev => ({...prev, setup_type: 'default'}))}>No</button>
-                        <p>Setup type: {lapData.setup_type}
-                        </p>
+                    <div className="input-row">
+                        <div id='custom-setup-container'>
+                            <label htmlFor="setup-options">Custom Setup</label>
+                            <div className='btn-row'>
+                                <button
+                                    id='setup-options'
+                                    type="button"
+                                    className={lapData.setup_type === 'custom' ? 'active' : ''}
+                                    onClick={() => setLapData(prev => ({...prev, setup_type: 'custom'}))}
+                                >Yes</button>
+                                <button
+                                    type="button"
+                                    className={lapData.setup_type === 'default' ? 'active' : ''}
+                                    onClick={() => setLapData(prev => ({...prev, setup_type: 'default'}))}>No</button>
+                            </div>
+                        </div>
+                        <div className='input-section'>
+                            <label htmlFor="setupSpecs">Setup Specs (optional)</label>
+                            <textarea
+                                id="setupSpecs"
+                                value={lapData.setup_notes || ''}
+                                placeholder='- Brake bias: 55%...'
+                                onChange={(e) => setLapData(prev => ({...prev, setup_notes: e.target.value}))}
+                            />
+                        </div>
                     </div>
-                    <div className='input-section'>
-                        <label htmlFor="setupSpecs">Setup Specs (optional)</label>
-                        <input
-                            id="setupSpecs"
-                            value={lapData.setup_notes || ''}
-                            type="text"
-                            placeholder='- Brake bias: 55%...'
-                            onChange={(e) => setLapData(prev => ({...prev, setup_notes: e.target.value}))}
-                        />
-                    </div>
-                    <button className='btn btn-primary' type='submit'>Post</button>
+                    <button id='post-btn' type='submit'>Post</button>
                 </form>
             </div>
         </div>

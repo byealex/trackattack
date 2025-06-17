@@ -1,125 +1,173 @@
-import {useEffect, useState} from "react";
-import {Link, useNavigate} from "react-router-dom";
-import * as apiService from '../services/apiService.js'
-// import './LoginPage.css'
+import { useEffect, useState } from "react";
+import { useNavigate } from "react-router-dom";
+import * as apiService from "../services/apiService.js";
 
 function ProfileEditForm() {
     const [user, setUser] = useState({
-        username: '',
-        email: '',
-        password: ''
+        username: "",
+        email: "",
+        profile_image_url: ""
     });
-    const [error, setError] = useState('');
-    const [isLoading, setIsLoading] = useState('');
+
+    const [password, setPassword] = useState(""); // separate password state
+    const [file, setFile] = useState(null);
+    const [error, setError] = useState("");
+    const [isLoading, setIsLoading] = useState(false);
 
     const navigate = useNavigate();
 
+    const handleFile = (e) => {
+        setFile(e.target.files[0]);
+    };
+
     const fetchUser = async () => {
         setIsLoading(true);
-        setError('');
+        setError("");
 
         try {
-            const token = localStorage.getItem('token');
+            const token = localStorage.getItem("token");
             const data = await apiService.getProfile(token);
-            console.log('Fetched user by id:', data);
             setUser(data);
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
+            if (error.status === 401 || error.status === 403) {
+                navigate("/");
             }
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
-    const handleEdit = async () => {
+    const handleEdit = async (e) => {
+        e.preventDefault();
         setIsLoading(true);
-        setError('');
+        setError("");
 
         try {
-            const token = localStorage.getItem('token');
-            const data = await apiService.editProfile(token, user.id, user);
+            const token = localStorage.getItem("token");
+            const formData = new FormData();
+
+            formData.append("username", user.username || "");
+            formData.append("email", user.email || "");
+            formData.append("password", password || "");
+
+            if (file) {
+                formData.append("profile_image", file);
+            }
+
+            const data = await apiService.editProfile(token, user.id, formData);
             setUser(data);
+            setPassword(""); // clear password field after save
+            navigate("/users/profile")
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
+            if (error.status === 401 || error.status === 403) {
+                navigate("/");
             }
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
     const handleDelete = async () => {
-        const confirmed = confirm('Are you sure you want to delete your profile?');
-        if(!confirmed) return;
+        const confirmed = confirm("Are you sure you want to delete your profile?");
+        if (!confirmed) return;
 
         setIsLoading(true);
-        setError('');
+        setError("");
 
         try {
-            const token = localStorage.getItem('token');
-            console.log('Trying to delete this user: ', user.id)
+            const token = localStorage.getItem("token");
             await apiService.deleteProfile(token, user.id);
-            alert('Profile successfully deleted')
-            localStorage.removeItem(token);
-            navigate('/');
+            alert("Profile successfully deleted");
+            localStorage.removeItem("token");
+            navigate("/");
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
+            if (error.status === 401 || error.status === 403) {
+                navigate("/");
             }
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
     useEffect(() => {
-        fetchUser()
-    }, [])
+        fetchUser();
+    }, []);
 
-    return(
-        <div id='login'>
-            <h2>Register</h2>
+    return (
+        <div id="login">
+            <h2>Edit Profile</h2>
 
-            {error && <p style={{color: 'red'}}>{error}</p>}
+            {error && <p style={{ color: "red" }}>{error}</p>}
 
-            <form id='login-form' onSubmit={handleEdit}>
-                <div className='input-section'>
-                    <label htmlFor='username'>Username: </label>
+            <form id="login-form" onSubmit={handleEdit}>
+                <h2>Add Image:</h2>
+                <input
+                    type="file"
+                    name="profile_image"
+                    onChange={handleFile}
+                />
+
+                {/* Preview uploaded file */}
+                {file && <img src={URL.createObjectURL(file)} alt="Uploaded preview" />}
+
+                {/* Show current profile image */}
+                {user.profile_image_url && !file && (
+                    <img
+                        src={`${import.meta.env.VITE_API_URL}${user.profile_image_url}`}
+                        alt="Current profile"
+                        style={{ maxHeight: "150px", marginTop: "1rem" }}
+                    />
+                )}
+
+                <div className="input-section">
+                    <label htmlFor="username">Username: </label>
                     <input
-                        type='text'
-                        id='username'
-                        value={user.username}
-                        onChange={(event) => setUser(prev => ({...prev, username: event.target.value}))}
+                        type="text"
+                        id="username"
+                        value={user.username || ""}
+                        onChange={(event) =>
+                            setUser((prev) => ({ ...prev, username: event.target.value }))
+                        }
                         required
                     />
                 </div>
-                <div className='input-section'>
-                    <label htmlFor='username'>Email: </label>
+
+                <div className="input-section">
+                    <label htmlFor="email">Email: </label>
                     <input
-                        type='text'
-                        id='email'
-                        value={user.email}
-                        onChange={(event) => setUser(prev => ({...prev, email: event.target.value}))}
+                        type="text"
+                        id="email"
+                        value={user.email || ""}
+                        onChange={(event) =>
+                            setUser((prev) => ({ ...prev, email: event.target.value }))
+                        }
                         required
                     />
                 </div>
-                <div className='input-section'>
-                    <label htmlFor='password'>Password: </label>
+
+                <div className="input-section">
+                    <label htmlFor="password">Password: </label>
                     <input
-                        type='password'
-                        id='password'
-                        onChange={(event) => setUser(prev => ({...prev, password: event.target.value}))}
+                        type="password"
+                        id="password"
+                        value={password || ""}
+                        onChange={(event) => setPassword(event.target.value)}
                         required
                     />
                 </div>
-                <button className='btn btn-primary' type='submit'>Save</button>
-                <button onClick={handleDelete} type='button'>Delete Profile</button>
+
+                <button className="btn btn-primary" type="submit" disabled={isLoading}>
+                    {isLoading ? "Saving..." : "Save"}
+                </button>
+                <button onClick={handleDelete} type="button" disabled={isLoading}>
+                    Delete Profile
+                </button>
             </form>
         </div>
-    )
+    );
 }
 
-export default ProfileEditForm
+export default ProfileEditForm;

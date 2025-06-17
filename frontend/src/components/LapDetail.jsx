@@ -7,6 +7,7 @@ import { formatDistanceToNow } from 'date-fns';
 
 import './LapDetail.css'
 
+const apiUrl = import.meta.env.VITE_API_URL;
 
 const socket = io("http://localhost:3000");
 
@@ -191,18 +192,22 @@ function LapDetail() {
 
             {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
 
-            {lap.media_url && (
+            {lap.media_url ? (
                 <div id="media-section" className="media-wrapper">
-                <ReactPlayer
-                    url={lap.media_url}
-                    width="420px"
-                    height="315px"
-                    controls
-                    playing={false}
-                    onPlay={() => console.log("Video started!")}
-                    onError={(e) => console.error("Error loading video", e)}
-                />
-                </div>)
+                    <ReactPlayer
+                        url={lap.media_url}
+                        width="420px"
+                        height="315px"
+                        controls
+                        playing={false}
+                        onPlay={() => console.log("Video started!")}
+                        onError={(e) => console.error("Error loading video", e)}
+                    />
+                </div>) : (
+                    <div>
+                        <img className="track-layout" src={`${apiUrl}${lap.track_layout}`} alt="layout of the track"/>
+                    </div>
+                )
             }
 
             <div className="lap-stats">

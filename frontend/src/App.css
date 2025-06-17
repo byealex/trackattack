@@ -1,9 +1,41 @@
 #root {
-  /*max-width: 1280px;*/
+  display: flex;
+  flex-direction: column;
+  /*flex: 1;*/
+  /*max-widt  h: 1280px;*/
   /*margin: 0 auto;*/
   /*padding: 4rem;*/
   /*text-align: center;*/
 }
+
+.input-section {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 0.5rem;
+}
+
+.input-row {
+  display: flex;
+  align-items: start;
+  gap: 1rem;
+}
+
+input, textarea, select {
+  background-color: #181818;
+  border: none;
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  resize: none;
+  /*width: 100%;*/
+  /*min-width: 20rem;*/
+}
+
+/*#lapTime {*/
+/*  height: 17px;*/
+/*}*/
+
+/*select*/
 
 .content {
   display: flex;
@@ -16,6 +48,11 @@
   border-collapse: collapse;
   text-align: start;
   width: 100%;
+}
+
+.recent-submissions tbody tr:hover {
+  cursor: pointer;
+  background-color: rgb(30, 30, 30);
 }
 
 .recent-submissions th {
