@@ -189,6 +189,9 @@ function PostLapForm() {
                                 key={game.id}
                                 onClick={(e) => setLapData(prev => ({...prev, game_id: game.id}))}
                             >
+                                { lapData.game_id === game.id && (
+                                    <img id='selected-check' src="../../public/selected_check.svg" alt=""/>
+                                )}
                                 <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
                                 <p>{game.name}</p>
                             </button>

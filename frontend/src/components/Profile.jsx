@@ -109,9 +109,15 @@ function Profile() {
                 </tbody>
             </table>
             {user.laps?.length > 5 && (
-                <button onClick={() => setShowAllLaps(prev => !prev)}>
-                    {showAllLaps ? 'Show Less' : 'See All'}
-                </button>
+                <div className='show-more-container'>
+                    <button className='show-more' onClick={() => setShowAllLaps(prev => !prev)}>
+                        {showAllLaps ? 'Show less' : 'Show more'}
+                        <img
+                            src={`../../public/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
+                            alt=""
+                        />
+                    </button>
+                </div>
             )}
         </div>
     )

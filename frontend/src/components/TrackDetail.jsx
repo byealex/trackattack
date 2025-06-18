@@ -1,5 +1,5 @@
 import {useEffect, useState} from "react";
-import {useNavigate, useParams} from "react-router-dom";
+import {Link, useNavigate, useParams} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import './TrackDetail.css'
 import '../App.css'
@@ -99,6 +99,9 @@ function TrackDetail () {
     return(
         <>
             <div className='content'>
+                <Link to={'/tracks'}>
+                    <img id="return-arrow" src="/../../public/back_arrow.svg" alt=""/>
+                </Link>
                 {/*top row*/}
                 <div id="top-row">
                     {/*left half*/}
@@ -154,44 +157,56 @@ function TrackDetail () {
 
                 {/*bottom row*/}
                 <div id="bottom-row">
-                    <div className="leaderboard">
+                    <div>
                         <h2>Leaderboard</h2>
-                        <table>
+                        {/*<div className='leaderboard'>*/}
+                        {/*    /!*<button>*!/*/}
+                        {/*        <div>*/}
+                        {/*            <p>Username</p>*/}
+                        {/*            <p>Game</p>*/}
+                        {/*        </div>*/}
+                        {/*        <div>*/}
+                        {/*            <p>Username</p>*/}
+                        {/*            <p>Game</p>*/}
+                        {/*        </div>*/}
+                        {/*        <div>*/}
+                        {/*            <p>Username</p>*/}
+                        {/*            <p>Game</p>*/}
+                        {/*        </div>*/}
+                        {/*    /!*</button>*!/*/}
+                        {/*</div>*/}
+                        <table className='leaderboard'>
                             <thead>
                                 <tr>
-                                    <th></th>
+                                    {/*<th></th>*/}
                                     <th>User</th>
                                     <th>Game</th>
                                     <th>Time</th>
                                     <th>Type</th>
-                                    <th>Car</th>
                                     <th></th>
                                 </tr>
                             </thead>
                             <tbody>
                             {filteredLeaderboardLaps?.map(lap => (
                                 <tr onClick={() => handleClick(lap.id)} key={lap.id}>
-                                    <td>{rank++}</td>
+                                    {/*<td>{rank++}</td>*/}
                                     <td>{lap.username}</td>
                                     <td>{lap.game_name}</td>
                                     <td>{lap.lap_time}</td>
                                     <td>{lap.type}</td>
-                                    <td>{lap.verified? 'verified' : 'not verified'}</td>
+                                    <td>
+                                        {lap.verified ? (
+                                            <div className="verified" aria-label="Verified lap">
+                                                Verified
+                                                <img src="/public/verified.svg" alt="" aria-hidden="true" />
+                                            </div>
+                                        ) : (
+                                            <span className="unverified">Not verified</span>
+                                        )}</td>
                                 </tr>
                             ))}
                             </tbody>
                         </table>
-                        {/*<h2>Leaderboard</h2>*/}
-                        {/*{track.leaderboard?.map(lap => (*/}
-                        {/*    <div key={lap.id}>*/}
-                        {/*        <p>{rank++}</p>*/}
-                        {/*        <p>{lap.username}</p>*/}
-                        {/*        <p>{lap.game_name}</p>*/}
-                        {/*        <p>{lap.lap_time}</p>*/}
-                        {/*        <p>{lap.type}</p>*/}
-                        {/*        <p>{lap.verified ? 'verified' : 'not verified'}</p>*/}
-                        {/*    </div>*/}
-                        {/*))}*/}
                     </div>
                     <div>
                         <h2>Recent Submissions</h2>
@@ -214,21 +229,19 @@ function TrackDetail () {
                                     <td>{lap.game_name}</td>
                                     <td>{lap.type}</td>
                                     <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
-                                    <td>{lap.verified ? 'verified' : 'not verified'}</td>
+                                    <td>
+                                        {lap.verified ? (
+                                            <div className="verified" aria-label="Verified lap">
+                                                Verified
+                                                <img src="/public/verified.svg" alt="" aria-hidden="true" />
+                                            </div>
+                                        ) : (
+                                            <span className="unverified">Not verified</span>
+                                        )}</td>
                                 </tr>
                             ))}
                             </tbody>
                         </table>
-                        {/*{track.recentLaps?.map(lap => (*/}
-                        {/*    <div key={lap.id}>*/}
-                        {/*        <p>{lap.username}</p>*/}
-                        {/*        <p>{lap.lap_time}</p>*/}
-                        {/*        <p>{lap.game}</p>*/}
-                        {/*        <p>{lap.type}</p>*/}
-                        {/*        <p key={lap.id}>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</p>*/}
-                        {/*        <p>{lap.verified ? 'verified' : 'not verified'}</p>*/}
-                        {/*    </div>*/}
-                        {/*))}*/}
                     </div>
                 </div>
             </div>

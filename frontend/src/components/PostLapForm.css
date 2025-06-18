@@ -1,5 +1,6 @@
 .active {
     border-color: #FDD814;
+    position: relative;
     /*background-color: #FDD814;*/
     /*color: #181818;*/
 }
@@ -74,4 +75,10 @@
     font-size: 20px;
     font-weight: 700;
     background-color: #FDD814;
+}
+
+#selected-check {
+    position: absolute;
+    right: 0.5rem;
+    top: 0.5rem;
 }

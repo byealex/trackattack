@@ -186,7 +186,10 @@ function LapDetail() {
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
     return (
-        <div>
+        <div className='content'>
+            <Link>
+                <img id="return-arrow" src="/../../public/back_arrow.svg" alt=""/>
+            </Link>
             <h1>Lap Details</h1>
             {lap.user_id === user.id && <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>}
 

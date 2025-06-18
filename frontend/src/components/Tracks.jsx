@@ -3,7 +3,7 @@
 import './Tracks.css'
 
 import {use, useEffect, useState} from "react";
-import {useNavigate} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
 import {LAP_TYPES} from "../constants/lapTypes.js";
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -89,36 +89,45 @@ function Tracks() {
         <div className="content">
             <h1>Track List</h1>
 
-            <div className="filter">
-                <label htmlFor="nameSort">Filter by Name</label>
-                <select
-                    id="nameSort"
-                    value={nameSort}
-                    onChange={(e) => setNameSort(e.target.value)}
-                >
-                    <option value="">-- Choose --</option>
-                    <option value="asc">A-Z</option>
-                    <option value="desc">Z-A</option>
-                </select>
-                <label htmlFor="lengthSort">Filter by Name</label>
-                <select
-                    id="lengthSort"
-                    value={lengthSort}
-                    onChange={(e) => setLengthSort(e.target.value)}
-                >
-                    <option value="">-- Choose --</option>
-                    <option value="short">Short-Long</option>
-                    <option value="long">Long-Short</option>
-                </select>
-            </div>
+            <div className="filter-row">
+                <div className="filter">
+                    <div className="dropdown">
+                        <label htmlFor="nameSort">Sort by Name</label>
+                        <select
+                            id="nameSort"
+                            value={nameSort}
+                            onChange={(e) => setNameSort(e.target.value)}
+                        >
+                            <option value="">-- Choose --</option>
+                            <option value="asc">A-Z</option>
+                            <option value="desc">Z-A</option>
+                        </select>
+                    </div>
 
-            <input
-                type="text"
-                placeholder="Search tracks..."
-                value={filterText}
-                onChange={(e) => setFilterText(e.target.value)}
-                className="search-bar"
-            />
+                    <div className="dropdown">
+                        <label htmlFor="lengthSort">Sort by Length</label>
+                        <select
+                            id="lengthSort"
+                            value={lengthSort}
+                            onChange={(e) => setLengthSort(e.target.value)}
+                        >
+                            <option value="">-- Choose --</option>
+                            <option value="short">Short-Long</option>
+                            <option value="long">Long-Short</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div className="search-container">
+                    <input
+                        type="text"
+                        placeholder="Search tracks..."
+                        value={filterText}
+                        onChange={(e) => setFilterText(e.target.value)}
+                        className="search-bar"
+                    />
+                </div>
+            </div>
 
             <div className="tracks-overview">
                 {filteredTracks.map(track => (
