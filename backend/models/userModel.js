@@ -57,7 +57,7 @@ let updateUser = (id, userData) => new Promise(async(resolve, reject) => {
         sql += `, profile_image_url = ${db.escape(userData.profile_image_url)}`;
     }
 
-    sql += ` WHERE id = ${db.escape(id)}`;
+    sql += ` WHERE id = ${db.escape(parseInt(id))}`;
 
     console.log(sql);
 

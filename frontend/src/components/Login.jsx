@@ -29,7 +29,7 @@ function Login() {
 
     return(
         <div id='login'>
-            <h2>Login</h2>
+            <h1>Login</h1>
 
             {error && <p style={{color: 'red'}}>{error}</p>}
 

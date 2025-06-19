@@ -99,7 +99,7 @@ function ProfileEditForm() {
 
     return (
         <div id="user-edit">
-            <h2>Edit Profile</h2>
+            <h1>Edit Profile</h1>
 
             {error && <p style={{ color: "red" }}>{error}</p>}
 

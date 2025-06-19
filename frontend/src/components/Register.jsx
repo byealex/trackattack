@@ -26,7 +26,7 @@ function Register() {
 
     return(
         <div id='register'>
-            <h2>Register</h2>
+            <h1>Register</h1>
 
             {error && <p style={{color: 'red'}}>{error}</p>}
 
