@@ -51,17 +51,18 @@ function Profile() {
     return(
         <div className='content'>
             <h1>Profile</h1>
-            <button onClick={handleLogout}>Logout</button>
-            <Link to={`/users/${user.id}/edit`}>Edit</Link>
-            {user.profile_image_url && (
+            <div className="push-button-right-container">
+                <Link className="edit" to={`/users/${user.id}/edit`}>Edit</Link>
+            </div>
+
             <div className='profile-container' key={user.id}>
-                <img className="profile-user-pic" src={`${apiUrl}${user.profile_image_url}`} alt="Profile" />
+                <img className="profile-user-pic" src={ user.profile_image_url ? `${apiUrl}${user.profile_image_url}` : '/default-avatar.png'} alt="User avater" />
                 <div>
                     <h1>{user.username}</h1>
                     <p>{user.email}</p>
                 </div>
             </div>
-            )}
+
             <h2>Recent Submissions</h2>
             <table className="recent-submissions">
                 <colgroup><col /><col /><col /><col /><col /><col /><col style={{ width: "160px" }} /></colgroup>
@@ -98,7 +99,7 @@ function Profile() {
                             {lap.verified ? (
                                 <div className="verified" aria-label="Verified lap">
                                     Verified
-                                    <img src="/public/verified.svg" alt="" aria-hidden="true" />
+                                    <img src="/verified.svg" alt="" aria-hidden="true" />
                                 </div>
                             ) : (
                                 <span className="unverified">Not verified</span>
@@ -119,6 +120,9 @@ function Profile() {
                     </button>
                 </div>
             )}
+            <div className="push-button-center-container">
+                <button className="logout-btn" onClick={handleLogout}>Logout</button>
+            </div>
         </div>
     )
 }

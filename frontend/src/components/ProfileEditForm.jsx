@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import * as apiService from "../services/apiService.js";
+import "./ProfileEditForm.css"
 
 function ProfileEditForm() {
     const [user, setUser] = useState({
@@ -97,74 +98,87 @@ function ProfileEditForm() {
     }, []);
 
     return (
-        <div id="login">
+        <div id="user-edit">
             <h2>Edit Profile</h2>
 
             {error && <p style={{ color: "red" }}>{error}</p>}
 
-            <form id="login-form" onSubmit={handleEdit}>
-                <h2>Add Image:</h2>
-                <input
-                    type="file"
-                    name="profile_image"
-                    onChange={handleFile}
-                />
-
-                {/* Preview uploaded file */}
-                {file && <img src={URL.createObjectURL(file)} alt="Uploaded preview" />}
-
-                {/* Show current profile image */}
-                {user.profile_image_url && !file && (
-                    <img
-                        src={`${import.meta.env.VITE_API_URL}${user.profile_image_url}`}
-                        alt="Current profile"
-                        style={{ maxHeight: "150px", marginTop: "1rem" }}
-                    />
-                )}
-
-                <div className="input-section">
-                    <label htmlFor="username">Username: </label>
+            <form id="user-edit-form" onSubmit={handleEdit}>
+                <div className="form-input-fields">
+                    <label htmlFor="profile_image">Upload image:</label>
                     <input
-                        type="text"
-                        id="username"
-                        value={user.username || ""}
-                        onChange={(event) =>
-                            setUser((prev) => ({ ...prev, username: event.target.value }))
-                        }
-                        required
+                        type="file"
+                        name="profile_image"
+                        onChange={handleFile}
                     />
+
+                    {/* Preview uploaded file */}
+                    {file && (
+                        <div className="preview-container">
+                            {file && <img className="img-preview" src={URL.createObjectURL(file)} alt="Uploaded preview" />}
+                        </div>
+                    )}
+
+                    {/* Show current profile image */}
+                    {user.profile_image_url && !file && (
+                        <img
+                            src={`${import.meta.env.VITE_API_URL}${user.profile_image_url}`}
+                            alt="Current profile"
+                        />
+                    )}
+
+                    <div className="input-section">
+                        <label htmlFor="username">Username: </label>
+                        <input
+                            type="text"
+                            id="username"
+                            value={user.username || ""}
+                            onChange={(event) =>
+                                setUser((prev) => ({ ...prev, username: event.target.value }))
+                            }
+                            required
+                        />
+                    </div>
+
+                    <div className="input-section">
+                        <label htmlFor="email">Email: </label>
+                        <input
+                            type="text"
+                            id="email"
+                            value={user.email || ""}
+                            onChange={(event) =>
+                                setUser((prev) => ({ ...prev, email: event.target.value }))
+                            }
+                            required
+                        />
+                    </div>
+
+                    <div className="input-section">
+                        <label htmlFor="password">Password: </label>
+                        <input
+                            type="password"
+                            id="password"
+                            value={password || ""}
+                            onChange={(event) => setPassword(event.target.value)}
+                            required
+                        />
+                    </div>
                 </div>
 
-                <div className="input-section">
-                    <label htmlFor="email">Email: </label>
-                    <input
-                        type="text"
-                        id="email"
-                        value={user.email || ""}
-                        onChange={(event) =>
-                            setUser((prev) => ({ ...prev, email: event.target.value }))
-                        }
-                        required
-                    />
+                <div className="edit-options">
+                    <button onClick={() => navigate(-1)} type="button">
+                        Cancel
+                    </button>
+                    <button className="cta" type="submit" disabled={isLoading}>
+                        {isLoading ? "Saving..." : "Save"}
+                    </button>
                 </div>
 
-                <div className="input-section">
-                    <label htmlFor="password">Password: </label>
-                    <input
-                        type="password"
-                        id="password"
-                        value={password || ""}
-                        onChange={(event) => setPassword(event.target.value)}
-                        required
-                    />
+                <div className="push-button-center-container">
+                    <button className="delete-btn" onClick={handleDelete} type="button" disabled={isLoading}>
+                        Delete Profile
+                    </button>
                 </div>
-
-                <button className="btn btn-primary" type="submit" disabled={isLoading}>
-                    {isLoading ? "Saving..." : "Save"}
-                </button>
-                <button onClick={handleDelete} type="button" disabled={isLoading}>
-                    Delete Profile
-                </button>
             </form>
         </div>
     );

@@ -110,6 +110,28 @@ let getRecentLapsByTrack = (trackId, limit=3) => new Promise((resolve, reject) =
     })
 })
 
+// let getRecentLapsByUserAndTrack = (userId, trackId, limit=3) => new Promise((resolve, reject) => {
+//     let sql = 'SELECT lap.*, track.name AS track_name, game.name AS game_name ' +
+//         'FROM lap ' +
+//         'JOIN user ON lap.user_id = user.id ' +
+//         'JOIN track ON lap.track_id = track.id ' +
+//         'JOIN game ON lap.game_id = game.id ' +
+//         'WHERE ' +
+//         'user.id = ' + db.escape(parseInt(userId)) +
+//         ' AND track.id = ' + db.escape(parseInt(trackId)) +
+//         'ORDER BY `lap`.`track_id` DESC LIMIT 3;'
+//
+//     console.log('RECENT LAPS: ' + sql)
+//
+//     db.query(sql, function(err, result, fields) {
+//         if(err) {
+//             reject(err)
+//         } else {
+//             resolve(result)
+//         }
+//     })
+// })
+
 let getLeaderboardByTrack = (trackId, limit=3) => new Promise((resolve, reject) => {
     let sql = 'SELECT lap.*, user.username, game.name AS game_name ' +
         'FROM lap ' +
@@ -181,7 +203,7 @@ let updateLap = (lapId, lapData) => new Promise((resolve, reject) => {
         } else {
             console.log('result[0]: ', result[0])
             console.log('result', result)
-            resolve(id);
+            resolve({id: lapId});
         }
     })
 })
@@ -204,6 +226,7 @@ module.exports = {
     getRecentLaps,
     getRecentLapsByUser,
     getRecentLapsByTrack,
+    // getRecentLapsByUserAndTrack,
     getLeaderboardByTrack,
     createLap,
     updateLap,

@@ -53,7 +53,8 @@ function authenticateJWT(req, res, next) {
             next();
         })
     } else {
-        return res.status(401).json({ error: 'Unauthorized' });
+        res.status(401).json({ error: 'Unauthorized' });
+        res.redirect('/login')
     }
 }
 

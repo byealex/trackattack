@@ -74,6 +74,22 @@ export const getProfile = async(token) => {
     }
 }
 
+export const getUser = async(token, id) => {
+    try {
+        const response = await fetch(`${apiUrl}/users/${id}`, {
+            headers: {
+                'Authorization': `Bearer ${token}`
+            },
+            method: 'GET' //GET is optional since it's the default method
+        });
+
+        return await response.json();
+    } catch (error) {
+        console.log('Fetch error message: ', error.message);
+        throw new Error('Failed to profile');
+    }
+}
+
 export const editProfile = async(token, userId, formData) => {
     try {
         const response = await fetch(`${apiUrl}/users/${userId}/edit`, {

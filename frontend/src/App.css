@@ -1,24 +1,18 @@
 #root {
   display: flex;
   flex-direction: column;
-  /*flex: 1;*/
-  /*max-widt  h: 1280px;*/
-  /*margin: 0 auto;*/
-  /*padding: 4rem;*/
-  /*text-align: center;*/
+  min-height: 100vh;
 }
 
-/*.search-container {*/
-/*  display: flex;*/
-/*  justify-content: start;*/
-/*  padding: 2rem 8rem;*/
-/*}*/
-
-.filter-row {
+.push-button-right-container {
   display: flex;
-  justify-content: space-evenly;
-  padding-bottom: 2rem;
-  align-items: end;
+  justify-content: end;
+}
+
+.push-button-center-container {
+  display: flex;
+  justify-content: center;
+  padding-top: 2rem;
 }
 
 .filter {
@@ -38,6 +32,12 @@
   border-radius: 999px;
   width: 18.75rem;
   height: auto;
+}
+
+.form-input-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
 }
 
 .input-section {
@@ -63,22 +63,26 @@ input, textarea, select {
   /*min-width: 20rem;*/
 }
 
-/*#lapTime {*/
-/*  height: 17px;*/
-/*}*/
-
-/*select*/
-
 .content {
+  min-height: 100%;
   display: flex;
   flex-direction: column;
   justify-content: start;
-  margin: 0 2rem;
+  margin: 0 2rem 4rem 0;
+}
+
+#return-btn {
+  background-color: inherit;
+  padding: 0;
+  width: fit-content;
+  /*height: fit-content;*/
 }
 
 #return-arrow {
   width: 12px;
-  padding: 1rem;
+  padding:  1rem;
+  background-color: inherit;
+  border: none;
 }
 
 .show-more-container {
@@ -96,16 +100,26 @@ input, textarea, select {
 }
 
 .leaderboard {
-  /*display: flex;*/
   background-color: #181818;
   border-radius: 12px;
-  padding: 1rem;
+  padding: 0 1rem;
+}
+
+.leaderboard-row {
+  display: flex;
+  justify-content: space-between;
 }
 
 .recent-submissions {
   border-collapse: collapse;
   text-align: start;
   width: 100%;
+}
+
+/*make the last column shrink to hug the content (verified badge)*/
+td:last-child,
+th:last-child {
+  width: 6%;
 }
 
 .recent-submissions tbody tr:hover {

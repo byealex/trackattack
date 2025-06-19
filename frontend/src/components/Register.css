@@ -1,0 +1,12 @@
+#register {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+#register-form {
+    display: flex;
+    flex-direction: column;
+    min-width: 250px;
+}

@@ -2,7 +2,7 @@ import '../App.css'
 import './style.css';
 import './HomePage.css';
 import {useEffect, useState} from "react";
-import {Link} from "react-router-dom";
+import {Link, useNavigate} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import {formatDistanceToNow} from "date-fns";
 import ReactPlayer from "react-player";
@@ -15,6 +15,8 @@ function HomePage() {
 
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState('');
+
+    const navigate = useNavigate();
 
     const fetchData = async () => {
         setIsLoading(true);
@@ -87,7 +89,7 @@ function HomePage() {
                     {featuredLap && (
                         <div className="featured-card" id='featured-lap'>
                             {featuredLap.media_url && (
-                                <div id="media-section">
+                                <div id="media-section-home">
                                     <ReactPlayer
                                         url={featuredLap.media_url}
                                         width="420px"
@@ -107,54 +109,69 @@ function HomePage() {
                                 <p>{featuredLap.track_name}</p>
                             </div>
                             <div className='featured-lap-right'>
-                                <div>
-                                    <p>{featuredLap.verified ? 'verified' : 'not verified'}</p>
-                                </div>
+                                {featuredLap.verified ? (
+                                    <div className="verified" aria-label="Verified lap">
+                                        Verified
+                                        <img src="/verified.svg" alt="" aria-hidden="true" />
+                                    </div>
+                                ) : (
+                                    <p className="unverified">Not verified</p>
+                                )}
                             </div>
                         </div>
                     )}
                 </div>
             </div>
 
-            <h2>Recent Submissions</h2>
-            {/*<div className="center">*/}
-            <table className="recent-submissions">
-                <thead>
-                    <tr>
-                        <th>User</th>
-                        <th>Track Name</th>
-                        <th>Time</th>
-                        <th>Game</th>
-                        <th>Type</th>
-                        <th>Car</th>
-                        <th>Posted</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {visibleLaps?.map(lap => (
-                    <tr key={lap.id}>
-                        <td>{lap.username}</td>
-                        <td>{lap.track_name}</td>
-                        <td>{lap.lap_time}</td>
-                        <td>{lap.game_name}</td>
-                        <td>{lap.type}</td>
-                        <td>{lap.car}</td>
-                        <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
-                    </tr>
-                    ))}
-                </tbody>
-            </table>
-            { data.recentLaps?.length > 5 && (
-                <div className='show-more-container'>
-                    <button className='show-more' onClick={() => setShowAllLaps(prev => !prev)}>
-                        {showAllLaps ? 'Show less' : 'Show more'}
-                        <img
-                            src={`../../public/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
-                            alt=""
-                        />
-                    </button>
-                </div>
-            )}
+            <div>
+                <h2>Recent Submissions</h2>
+                <table className="recent-submissions">
+                    <thead>
+                        <tr>
+                            <th>User</th>
+                            <th>Track Name</th>
+                            <th>Time</th>
+                            <th>Game</th>
+                            <th>Type</th>
+                            <th>Car</th>
+                            <th>Posted</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {visibleLaps?.map(lap => (
+                        <tr
+                            onClick={() => navigate(`/laps/${lap.id}`)}
+                            onKeyDown={(e) => {
+                                if (e.key === 'Enter') {
+                                    navigate(`/laps/${lap.id}`);
+                                }
+                            }}
+                            tabIndex={0}
+                            key={lap.id}
+                        >
+                            <td>{lap.username}</td>
+                            <td>{lap.track_name}</td>
+                            <td>{lap.lap_time}</td>
+                            <td>{lap.game_name}</td>
+                            <td>{lap.type}</td>
+                            <td>{lap.car}</td>
+                            <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
+                        </tr>
+                        ))}
+                    </tbody>
+                </table>
+                { data.recentLaps?.length > 5 && (
+                    <div className='show-more-container'>
+                        <button className='show-more' onClick={() => setShowAllLaps(prev => !prev)}>
+                            {showAllLaps ? 'Show less' : 'Show more'}
+                            <img
+                                src={`../../public/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
+                                alt=""
+                            />
+                        </button>
+                    </div>
+                )}
+            </div>
         </div>
     );
 }

@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {Link, useLocation, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
-// import './LoginPage.css'
+import './Login.css'
 
 function Login() {
     // default credentials for testing/demo purposes
@@ -34,7 +34,8 @@ function Login() {
             {error && <p style={{color: 'red'}}>{error}</p>}
 
             <form id='login-form' onSubmit={handleLogin}>
-                <div className='input-section'>
+                <div className="form-input-fields">
+                    <div className='input-section'>
                     <label htmlFor='username'>Username: </label>
                     <input
                         type='text'
@@ -43,19 +44,20 @@ function Login() {
                         onChange={(event) => {setUsername(event.target.value)}}
                         required
                     />
+                    </div>
+                    <div className='input-section'>
+                        <label htmlFor='password'>Password: </label>
+                        <input
+                            type='password'
+                            id='password'
+                            value={password}
+                            onChange={(event) => {setPassword(event.target.value)}}
+                            required
+                        />
+                    </div>
                 </div>
-                <div className='input-section'>
-                    <label htmlFor='password'>Password: </label>
-                    <input
-                        type='password'
-                        id='password'
-                        value={password}
-                        onChange={(event) => {setPassword(event.target.value)}}
-                        required
-                    />
-                </div>
-                <p>Don't have an account? <Link to={'/register'}>Register</Link></p>
-                <button className='btn btn-primary' type='submit'>Login</button>
+                <p>Don't have an account? <Link className="cta" to={'/register'}>Register</Link></p>
+                <button className='cta-long' type='submit'>Login</button>
             </form>
         </div>
     )

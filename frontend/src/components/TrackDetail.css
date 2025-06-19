@@ -1,3 +1,54 @@
+/*#delete-lap-button {*/
+/*    width: fit-content;*/
+/*    background-color: inherit;*/
+/*    border: none;*/
+/*}*/
+
+/*#delete-lap-button:hover {*/
+/*    color: crimson;*/
+/*}*/
+
+.track-details-grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+        "back-button back-button"
+        "info layout"
+        "leader recent";
+}
+
+.grid-back-button {
+    grid-area: back-button;
+    width: fit-content;
+    /*height: fit-content;*/
+}
+
+.grid-track-info {
+    grid-area: info;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.grid-track-layout {
+    grid-area: layout;
+}
+
+.grid-leaderboard {
+    grid-area: leader;
+}
+
+.grid-recent-laps {
+    grid-area: recent;
+}
+
+.leaderboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+}
+
 #track-detail-title {
     font-size: 48px;
     font-weight: 400;
@@ -22,10 +73,12 @@
 
 .track-layout {
     background: #181818;
-    width: 570px;
-    height: 250px;
+    width: 100%;
+    height: 100%;
     border-radius: 16px;
-    padding: 2rem 0px;
+    object-fit: contain;
+    padding: 1rem;
+    box-sizing: border-box;
 }
 
 .game-availibility {
@@ -36,4 +89,70 @@
 
 .game-cover {
     width: 40px;
+}
+
+
+
+.leaderboard-entry:last-child {
+    border-bottom: none;
+}
+
+
+
+.leaderboard {
+    background-color: #181818;
+    border-radius: 12px;
+    padding: 1rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.leaderboard-row {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+    "user time"
+    "game type";
+    gap: 0.25rem 1rem;
+    padding: .5rem 0 1rem;
+    border-bottom: 1px solid #333;
+}
+
+.leaderboard-row:last-child {
+    border-bottom: none;
+}
+
+.leaderboard-row:hover {
+    cursor: pointer;
+}
+
+.username {
+    grid-area: user;
+    font-weight: 500;
+}
+
+.lap-time {
+    grid-area: time;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-weight: 600;
+}
+
+.game {
+    grid-area: game;
+    font-size: 0.95rem;
+    color: #bbb;
+}
+
+.lap-type {
+    grid-area: type;
+    font-size: 0.95rem;
+    text-align: right;
+    color: #bbb;
+}
+
+.highlight {
+    color: #FDD814;
 }

@@ -20,6 +20,7 @@ async function getProfile(req, res, next) {
 
         // Fetch related data in sequence
         user.laps = await lapModel.getRecentLapsByUser(id, 10);
+        // user.laps = await lapModel.getRecentLapsByUserAndTrack(id, 10);
 
         res.send(user);
     } catch (err) {
@@ -34,25 +35,22 @@ function getUsers(req, res, next) {
         .catch(e => res.sendStatus(500));
 }
 
-function getUser(req, res, next) {
-    const userId = parseInt(req.params.id);
-    // const loggedInUserId = req.user.id;
+async function getUser(req, res, next) {
+    const userId = req.params.id;
 
-    // console.log("Type of userId: " + typeof (userId));
-    // console.log("Type of loggedInUserId: " + typeof(loggedInUserId));
-    // potentially make a middleware out of this if
-    // if (loggedInUserId !== userId) {
-    //     return res.status(403).json({ message: "Forbidden: not your data." });
-    // }
+    try {
+        const user = await userModel.getUser(userId);
+        if (!user || user.length === 0) {
+            return res.status(404).json({ message: 'User not found' });
+        }
 
-    userModel.getUser(userId)
-        .then(user => {
-            if (!user || user.length === 0) {
-                return res.status(404).json({ message: 'User not found' });
-            }
-            res.json(user[0]);
-        })
-        .catch(e => res.sendStatus(500));
+        user.laps = await lapModel.getRecentLapsByUser(userId, 10);
+
+        res.json(user);
+    } catch (e) {
+        console.error("getUser error:", e);
+        res.sendStatus(500);
+    }
 }
 
 function createUser(req, res, next) {

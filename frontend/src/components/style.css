@@ -11,6 +11,7 @@ nav {
     align-items: center;
     justify-content: space-between;
     padding: 1rem;
+    margin-bottom: 1rem;
     font-size: 16px;
 }
 
@@ -28,20 +29,22 @@ nav a {
     display: flex;
     justify-content: start;
     align-items: center;
+    gap: 1.5rem;
 }
 
 #newPost {
     background-color: #252525;
-    padding: .75rem 1.5rem;
+    padding: .5rem 1.5rem;
     border-radius: 100px;
 }
 
 footer {
+    width: 100%;
     background-color: #181818;
-    padding: 1rem;
+    padding: 1rem 0;
     display: flex;
     justify-content: center;
-    margin-top: 4rem;
+    margin-top: auto;
 }
 
 footer p {

@@ -156,41 +156,24 @@ function PostLapForm() {
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
-    // const games = [
-    //     { id: 1, name: "F1 25" },
-    //     { id: 2, name: "iRacing" },
-    //     { id: 3, name: "Gran Turismo" },
-    //     { id: 4, name: "Assetto Corsa" },
-    // ];
-
-    // const tracks = [
-    //     { id: 1, name: "Monza" },
-    //     { id: 3, name: "Monaco" },
-    //     { id: 5, name: "Imola" },
-    //     { id: 10, name: "Spa" },
-    // ];
-
-    // useEffect(() => {
-    //     console.log("Updated game_id:", lapData.game_id);
-    // }, []);
-
-
     return(
         <div className='content'>
-            {isEdit && <button onClick={handleLapDelete}>Delete</button>}
             <div id='userForm-container'>
                 <form id='postForm' key={lapData.id} onSubmit={handleLapSubmit}>
                     <h1>{isEdit ? 'Edit Form' : 'Post a Lap'}</h1>
+                    <div className="push-button-right-container">
+                        {isEdit && <button className="delete-btn" type="button" onClick={handleLapDelete}>Delete</button>}
+                    </div>
                     <div id='games-row'>
                         {games.map(game => (
                             <button
                                 type="button"
                                 className={lapData.game_id === game.id ? 'game-select active' : 'game-select'}
                                 key={game.id}
-                                onClick={(e) => setLapData(prev => ({...prev, game_id: game.id}))}
+                                onClick={() => setLapData(prev => ({...prev, game_id: game.id}))}
                             >
                                 { lapData.game_id === game.id && (
-                                    <img id='selected-check' src="../../public/selected_check.svg" alt=""/>
+                                    <img id='selected-check' src="/selected_check.svg" alt=""/>
                                 )}
                                 <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
                                 <p>{game.name}</p>

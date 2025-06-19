@@ -5,22 +5,25 @@ import io from "socket.io-client";
 import ReactPlayer from 'react-player';
 import { formatDistanceToNow } from 'date-fns';
 
-import './LapDetail.css'
+import './LapDetail.css';
 
 const apiUrl = import.meta.env.VITE_API_URL;
-
 const socket = io("http://localhost:3000");
 
 function LapDetail() {
     const { id } = useParams();
     const [lap, setLap] = useState({});
-    const [user, setUser] = useState('')
+    const [user, setUser] = useState('');
+    const [lapOwner, setLapOwner] = useState({});
+    const [track, setTrack] = useState({});
+
+    const [showAllInfos, setShowAllInfos] = useState(false);
     const [error, setError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const navigate = useNavigate()
+    const navigate = useNavigate();
 
     // comments
-    const [comments, setComments] = useState([])
+    const [comments, setComments] = useState([]);
     const [commentInput, setCommentInput] = useState('');
     const [editInput, setEditInput] = useState('');
     const [editingCommentId, setEditingCommentId] = useState(null);
@@ -29,60 +32,76 @@ function LapDetail() {
         try {
             const token = localStorage.getItem('token');
             const lapDetails = await apiService.getLapDetails(token, id);
-            console.log(lapDetails);
             setLap(lapDetails);
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
-            }
+            if(error.status === 401 || error.status === 403) navigate('/');
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
-    // fetches the profile of the logged-in user so they can comment
-     const fetchUser = async () => {
+    const fetchUser = async () => {
         setIsLoading(true);
         setError('');
-
         try {
             const token = localStorage.getItem('token');
             const data = await apiService.getProfile(token);
-            console.log('Fetched user by id:', data);
             setUser(data);
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
-            }
+            if(error.status === 401 || error.status === 403) navigate('/');
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
-     const fetchComments = async () => {
+    const fetchLapOwner = async () => {
         setIsLoading(true);
         setError('');
-
         try {
             const token = localStorage.getItem('token');
-            const data = await apiService.getComments(token, id)
+            const data = await apiService.getUser(token, lap.user_id);
+            setLapOwner(data);
+        } catch (error) {
+            console.error('Failed to fetch lap owner:', error.message);
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const fetchTrack = async () => {
+        setIsLoading(true);
+        setError('');
+        try {
+            const token = localStorage.getItem('token');
+            const data = await apiService.getTrack(token, lap.track_id);
+            setTrack(data);
+        } catch (error) {
+            setError(error.message);
+            if(error.status === 401 || error.status === 403) navigate('/tracks');
+        } finally {
+            setIsLoading(false);
+        }
+    };
+
+    const fetchComments = async () => {
+        setIsLoading(true);
+        setError('');
+        try {
+            const token = localStorage.getItem('token');
+            const data = await apiService.getComments(token, id);
             setComments(data);
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
-            }
+            if(error.status === 401 || error.status === 403) navigate('/');
         } finally {
             setIsLoading(false);
         }
-    }
+    };
 
     const handleSendComment = async () => {
-        setIsLoading(true);
         setError('');
-
         try {
             if (!commentInput.trim()) return;
             const token = localStorage.getItem('token');
@@ -90,18 +109,12 @@ function LapDetail() {
             setCommentInput('');
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
-            }
-        } finally {
-            setIsLoading(false);
+            if(error.status === 401 || error.status === 403) navigate('/');
         }
     };
 
     const handleUpdateComment = async (id) => {
-        setIsLoading(true);
         setError('');
-
         try {
             if (!editInput.trim()) return;
             const token = localStorage.getItem('token');
@@ -110,32 +123,19 @@ function LapDetail() {
             setEditingCommentId(null);
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
-            }
-        } finally {
-            setIsLoading(false);
+            if(error.status === 401 || error.status === 403) navigate('/');
         }
     };
 
     const handleDeleteComment = async (id) => {
-        const confirmed = confirm('Delete this comment?');
-        if(!confirmed) return;
-
-        setIsLoading(true);
+        if (!confirm('Delete this comment?')) return;
         setError('');
-
         try {
             const token = localStorage.getItem('token');
             await apiService.deleteComment(token, id);
         } catch (error) {
             setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/');
-            }
-        } finally {
-            console.log('Inside finally')
-            setIsLoading(false);
+            if(error.status === 401 || error.status === 403) navigate('/');
         }
     };
 
@@ -143,17 +143,23 @@ function LapDetail() {
         fetchLapDetails();
         fetchUser();
         fetchComments();
-    }, []);
+    }, [id]);
 
     useEffect(() => {
-        // NEW comment
+        if (lap.user_id) fetchLapOwner();
+    }, [lap.user_id]);
+
+    useEffect(() => {
+        if (lap.track_id) fetchTrack();
+    }, [lap.track_id]);
+
+    useEffect(() => {
         socket.on('newComment', (comment) => {
             if (comment.lap_id === lap.id) {
                 setComments(prev => [comment, ...prev]);
             }
         });
 
-        // UPDATED comment
         socket.on('updateComment', (updatedComment) => {
             setComments(prev =>
                 prev.map(c =>
@@ -162,12 +168,10 @@ function LapDetail() {
             );
         });
 
-        // DELETED comment
         socket.on('deleteComment', (commentId) => {
             setComments(prev => prev.filter(c => c.id !== commentId));
         });
 
-        // Cleanup on unmount or lap change
         return () => {
             socket.off('newComment');
             socket.off('updateComment');
@@ -175,116 +179,228 @@ function LapDetail() {
         };
     }, [lap.id]);
 
+    const visibleLaps = lapOwner.laps?.slice(0, 5);
 
-    // comments debugging purposes
-    useEffect(() => {
-        console.log("COMMENTS:", comments);
-    }, [comments]);
-
-    if(isLoading) return <div>Loading lap details...</div>;
-
-    if(error) return <div style={{color: 'red'}}>{error}</div>
-
-    return (
-        <div className='content'>
-            <Link>
-                <img id="return-arrow" src="/../../public/back_arrow.svg" alt=""/>
-            </Link>
-            <h1>Lap Details</h1>
-            {lap.user_id === user.id && <Link to={'/laps/'+lap.id+'/edit'}>Edit</Link>}
-
-            {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
-
-            {lap.media_url ? (
-                <div id="media-section" className="media-wrapper">
-                    <ReactPlayer
-                        url={lap.media_url}
-                        width="420px"
-                        height="315px"
-                        controls
-                        playing={false}
-                        onPlay={() => console.log("Video started!")}
-                        onError={(e) => console.error("Error loading video", e)}
-                    />
-                </div>) : (
-                    <div>
-                        <img className="track-layout" src={`${apiUrl}${lap.track_layout}`} alt="layout of the track"/>
-                    </div>
-                )
-            }
-
-            <div className="lap-stats">
+    const visibleInfo = !showAllInfos ? (
+        <div className="lap-stats">
+            <div className="lap-stats-main-info">
                 <p className='highlight'>{lap.lap_time}</p>
                 <p>{lap.track_name}</p>
                 <p>{lap.type}</p>
                 <p>{lap.game_name}</p>
-                <p>{lap.media_url ? 'verified' : 'not verified'}</p>
             </div>
-            <br/>
-            <p>{lap.setup_type}</p>
-            <p>{lap.car}</p>
-            <h2>Driver of this lap</h2>
-            <p>{lap.username}</p>
-            <h2>Logged in user</h2>
-            <p>{user.username}</p>
-            <h2>URL</h2>
-            <p>{lap.media_url}</p>
-
-            <div id="comment-section">
-                <h2>Comments</h2>
-                <div>
-                    {user.username}
-                    <input
-                        type="text"
-                        placeholder="Write something..."
-                        value={commentInput}
-                        onChange={(e) => setCommentInput(e.target.value)}
-                        onKeyDown={(e) => e.key === 'Enter' && handleSendComment()}
-                    />
-                    <button onClick={handleSendComment}>Post</button>
+            {lap.verified ? (
+                <div className="verified" aria-label="Verified lap">
+                    Verified
+                    <img src="/verified.svg" alt="" aria-hidden="true" />
                 </div>
-                <div>
-                    {comments.map(c => (
-                        <div key={c.id}>
-                            <p><strong>{c.username}</strong> {formatDistanceToNow(c.created_at, { addSuffix: true })}</p>
+            ) : (
+                <p className="unverified">Not verified</p>
+            )}
+        </div>
+    ) : (
+        <div>
+            <div className="lap-stats">
+                <div className="lap-stats-main-info">
+                    <p className='highlight'>{lap.lap_time}</p>
+                    <p>{lap.track_name}</p>
+                    <p>{lap.type}</p>
+                    <p>{lap.game_name}</p>
+                </div>
+                {lap.verified ? (
+                    <div className="verified" aria-label="Verified lap">
+                        Verified
+                        <img src="/verified.svg" alt="" aria-hidden="true" />
+                    </div>
+                ) : (
+                    <p className="unverified">Not verified</p>
+                )}
+            </div>
+            <div className="lap-stats-additional-row">
+                <p>{track.location}</p>
+                <p>{lap.car}</p>
+            </div>
+            <p>{lap.setup_type} setup</p>
+            <p>{lap.setup_notes}</p>
+        </div>
+    );
 
-                            {editingCommentId === c.id ? (
-                                // show input + save/cancel
-                                <>
-                                    <input
-                                        value={editInput}
-                                        onChange={(e) => setEditInput(e.target.value)}
-                                        onKeyDown={(e) => {
-                                            if (e.key === 'Enter') handleUpdateComment(c.id);
-                                            if (e.key === 'Escape') setEditingCommentId(null);
-                                        }}
-                                    />
-                                    <button onClick={() => handleUpdateComment(c.id)}>Save</button>
-                                    <button onClick={() => setEditingCommentId(null)}>Cancel</button>
-                                </>
-                            ) : (
-                                // show static content + edit/delete
-                                <>
-                                    <p>{c.content}</p>
-                                    {c.user_id === user.id && (
-                                        <>
-                                            <button onClick={() => {
-                                                setEditingCommentId(c.id);
-                                                setEditInput(c.content);
-                                            }}>Edit</button>
-                                            <button onClick={() => handleDeleteComment(c.id)}>Delete</button>
-                                        </>
-                                    )}
-                                </>
-                            )}
-                            <br/>
+    if (isLoading) return <div>Loading lap details...</div>;
+    if (error) return <div style={{ color: 'red' }}>{error}</div>;
+
+    return (
+        <div className='content'>
+            <button id='return-btn' onClick={() => navigate(-1)}>
+                <img id="return-arrow" src="/back_arrow.svg" alt="" />
+            </button>
+            <h1>Lap Details</h1>
+
+            <div className="lap-detail-container">
+                <div className="lap-main">
+                    <div className="lap-main-header">
+                        {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
+                        {lap.user_id === user.id && <Link className="edit" to={`/laps/${lap.id}/edit`}>Edit</Link>}
+                    </div>
+
+                    {lap.media_url ? (
+                        <div className="media-wrapper">
+                            <ReactPlayer
+                                className="react-player"
+                                url={lap.media_url}
+                                width="100%"
+                                height="100%"
+                                controls
+                                playing={false}
+                            />
                         </div>
-                    ))}
+                    ) : (
+                        <div>
+                            <img
+                                className="fallback-track-layout-img"
+                                src={`${apiUrl}${lap.track_layout}`}
+                                alt="layout of the track"
+                            />
+                        </div>
+                    )}
+
+                    {visibleInfo}
+                    <div className='show-more-container'>
+                        <button className='show-more' onClick={() => setShowAllInfos(prev => !prev)}>
+                            {showAllInfos ? 'Show less' : 'Show more'}
+                            <img
+                                src={`/${showAllInfos ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
+                                alt=""
+                            />
+                        </button>
+                    </div>
+
+                    <div className="comment-section">
+                        <h2>Comments</h2>
+                        <div className="typing-section">
+                            <span id="user">{user.username}</span>
+                            <input
+                                type="text"
+                                placeholder="Write something..."
+                                value={commentInput}
+                                onChange={(e) => setCommentInput(e.target.value)}
+                                onKeyDown={(e) => e.key === 'Enter' && handleSendComment()}
+                            />
+                            <button id="send-btn" onClick={handleSendComment}>Post</button>
+                        </div>
+                        <div className="all-comments">
+                            {comments.length === 0 ? (
+                                <div className='empty-comments-state'>
+                                    <p>Be the first one to comment!</p>
+                                </div>
+                            ) : (
+                                comments.map(c => (
+                                    <div className='single-comment' key={c.id}>
+                                        <p className="comment-header"><strong>@{c.username}</strong> <span className="created-at">{formatDistanceToNow(c.created_at, { addSuffix: true })}</span></p>
+                                        {editingCommentId === c.id ? (
+                                            <div>
+                                                <input
+                                                    value={editInput}
+                                                    onChange={(e) => setEditInput(e.target.value)}
+                                                    onKeyDown={(e) => {
+                                                        if (e.key === 'Enter') handleUpdateComment(c.id);
+                                                        if (e.key === 'Escape') setEditingCommentId(null);
+                                                    }}
+                                                />
+                                                <button onClick={() => handleUpdateComment(c.id)}>Save</button>
+                                                <button onClick={() => setEditingCommentId(null)}>Cancel</button>
+                                            </div>
+                                        ) : (
+                                            <div className="comment-text">
+                                                <p>{c.content}</p>
+                                                {c.user_id === user.id && (
+                                                    <div className="options">
+                                                        <button id="edit-comment" onClick={() => {
+                                                            setEditingCommentId(c.id);
+                                                            setEditInput(c.content);
+                                                        }}>Edit</button>
+                                                        <button className="delete-btn" onClick={() => handleDeleteComment(c.id)}>Delete</button>
+                                                    </div>
+                                                )}
+                                            </div>
+                                        )}
+                                    </div>
+                                ))
+                            )}
+                        </div>
+                    </div>
                 </div>
 
+                <div className="lap-sidebar">
+                    <div className="user-card">
+                        <img
+                            className="profile-pic"
+                            src={lapOwner.profile_image_url ? `${apiUrl}${lapOwner.profile_image_url}` : '/default-avatar.png'}
+                            alt="User avatar"
+                        />
+                        <p className="highlight"><strong>{lapOwner.username}</strong></p>
+                    </div>
+
+                    <div className="lap-list">
+                        <h3>More From This User</h3>
+                        <div>
+                            {visibleLaps?.slice(0, 3).map((lap) => (
+                                <div
+                                    className="more-from-user"
+                                    key={lap.id}
+                                    tabIndex={0}
+                                    onClick={() => navigate(`/laps/${lap.id}`)}
+                                    onKeyDown={(e) => {
+                                        if (e.key === 'Enter') navigate(`/laps/${lap.id}`);
+                                    }}
+                                >
+                                    <div>
+                                        <p><strong>{lap.track_name}</strong></p>
+                                        <div className="more-from-user-times">
+                                            <p>{lap.lap_time}</p>
+                                            {lap.verified !== 0 && (
+                                                <div aria-label="Verified lap">
+                                                    <img src="/verified.svg" alt="" aria-hidden="true" />
+                                                </div>
+                                            )}
+                                        </div>
+                                    </div>
+                                    <div className='more-from-user-additional-infos'>
+                                        <p>{lap.game_name}</p>
+                                        <p>{lap.type}</p>
+                                    </div>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+
+                    <div className="lap-list">
+                        <h3>This Track's Leaderboard</h3>
+                        {track.leaderboard?.map((lap) => (
+                            <div
+                                className="leaderboard-row"
+                                key={lap.id}
+                                tabIndex={0}
+                                onClick={() => navigate(`/laps/${lap.id}`)}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') navigate(`/laps/${lap.id}`);
+                                }}
+                            >
+                                <div className="username">{lap.username}</div>
+                                <div className="lap-time">
+                                    {lap.verified === 1 && (
+                                        <img src="/verified.svg" alt="Verified" />
+                                    )}
+                                    <span className="highlight">{lap.lap_time}</span>
+                                </div>
+                                <div className="game">{lap.game_name}</div>
+                                <div className="lap-type">{lap.type}</div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
             </div>
         </div>
-    )
+    );
 }
 
-export default LapDetail
+export default LapDetail;

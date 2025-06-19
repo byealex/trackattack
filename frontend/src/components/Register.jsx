@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
-// import './LoginPage.css'
+import './Register.css'
 
 function Register() {
     const [username, setUsername] = useState('');
@@ -25,44 +25,46 @@ function Register() {
     }
 
     return(
-        <div id='login'>
+        <div id='register'>
             <h2>Register</h2>
 
             {error && <p style={{color: 'red'}}>{error}</p>}
 
-            <form id='login-form' onSubmit={handleRegister}>
-                <div className='input-section'>
-                    <label htmlFor='username'>Username: </label>
-                    <input
-                        type='text'
-                        id='username'
-                        value={username}
-                        onChange={(event) => {setUsername(event.target.value)}}
-                        required
-                    />
+            <form id='register-form' onSubmit={handleRegister}>
+                <div className="form-input-fields">
+                    <div className='input-section'>
+                        <label htmlFor='username'>Username: </label>
+                        <input
+                            type='text'
+                            id='username'
+                            value={username}
+                            onChange={(event) => {setUsername(event.target.value)}}
+                            required
+                        />
+                    </div>
+                    <div className='input-section'>
+                        <label htmlFor='email'>Email: </label>
+                        <input
+                            type='email'
+                            id='email'
+                            value={email}
+                            onChange={(event) => {setEmail(event.target.value)}}
+                            required
+                        />
+                    </div>
+                    <div className='input-section'>
+                        <label htmlFor='password'>Password: </label>
+                        <input
+                            type='password'
+                            id='password'
+                            value={password}
+                            onChange={(event) => {setPassword(event.target.value)}}
+                            required
+                        />
+                    </div>
                 </div>
-                <div className='input-section'>
-                    <label htmlFor='username'>Email: </label>
-                    <input
-                        type='text'
-                        id='email'
-                        value={email}
-                        onChange={(event) => {setEmail(event.target.value)}}
-                        required
-                    />
-                </div>
-                <div className='input-section'>
-                    <label htmlFor='password'>Password: </label>
-                    <input
-                        type='password'
-                        id='password'
-                        value={password}
-                        onChange={(event) => {setPassword(event.target.value)}}
-                        required
-                    />
-                </div>
-                <p>Already registered? <Link to={'/login'}>Log in</Link></p>
-                <button className='btn btn-primary' type='submit'>Register</button>
+                <p>Already registered? <Link className="cta" to={'/login'}>Log in</Link></p>
+                <button className='cta-long' type='submit'>Register</button>
             </form>
         </div>
     )

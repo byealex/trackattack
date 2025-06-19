@@ -10,3 +10,8 @@
     border-radius: 999px;
     object-fit: cover;
 }
+
+.logout-btn {
+    background-color: inherit;
+    color: #f0f0f0;
+}
