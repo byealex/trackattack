@@ -28,7 +28,8 @@
     background-color: #181818;
     border-radius: 1rem;
     /*width: 800px;*/
-    height: 217px;
+    min-width: 360px;
+    height: 226px;
     gap: 2rem;
     font-size: 24px;
 }
@@ -49,7 +50,7 @@
 }
 
 #home-div h1 {
-    width: 50%;
+    width: 60%;
 }
 
 #f1-hero-img {
@@ -57,13 +58,13 @@
     /*width: 40%;*/
     position: absolute;
     top: 8rem;
-    right: 8rem;
+    right: 2rem;
 }
 
 #hero-btn-post-lap {
     color: #181818;
     background-color: #FDD814;
-    padding: 1rem;
+    padding: .5rem 1rem;
     border-radius: 100px;
     font-size: 24px;
 }

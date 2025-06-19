@@ -33,7 +33,7 @@ function Login() {
 
             {error && <p style={{color: 'red'}}>{error}</p>}
 
-            <form id='login-form' onSubmit={handleLogin}>
+            <form className='content' id='login-form' onSubmit={handleLogin}>
                 <div className="form-input-fields">
                     <div className='input-section'>
                     <label htmlFor='username'>Username: </label>

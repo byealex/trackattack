@@ -119,7 +119,7 @@ input, textarea, select {
 /*make the last column shrink to hug the content (verified badge)*/
 td:last-child,
 th:last-child {
-  width: 6%;
+  width: 10%;
 }
 
 .recent-submissions tbody tr:hover {

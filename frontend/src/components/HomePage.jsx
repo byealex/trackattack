@@ -108,16 +108,16 @@ function HomePage() {
                                 <p>{featuredLap.game_name}</p>
                                 <p>{featuredLap.track_name}</p>
                             </div>
-                            <div className='featured-lap-right'>
-                                {featuredLap.verified ? (
-                                    <div className="verified" aria-label="Verified lap">
-                                        Verified
-                                        <img src="/verified.svg" alt="" aria-hidden="true" />
-                                    </div>
-                                ) : (
-                                    <p className="unverified">Not verified</p>
-                                )}
-                            </div>
+                            {/*<div className='featured-lap-right'>*/}
+                            {/*    {featuredLap.verified ? (*/}
+                            {/*        <div className="verified" aria-label="Verified lap">*/}
+                            {/*            Verified*/}
+                            {/*            <img src="/verified.svg" alt="" aria-hidden="true" />*/}
+                            {/*        </div>*/}
+                            {/*    ) : (*/}
+                            {/*        <p className="unverified">Not verified</p>*/}
+                            {/*    )}*/}
+                            {/*</div>*/}
                         </div>
                     )}
                 </div>
@@ -126,6 +126,7 @@ function HomePage() {
             <div>
                 <h2>Recent Submissions</h2>
                 <table className="recent-submissions">
+                    {/*<colgroup><col /><col style={{ width: "260px" }} /><col /><col /><col /><col style={{ width: "160px" }} /><col style={{ width: "160px" }} /></colgroup>*/}
                     <thead>
                         <tr>
                             <th>User</th>
@@ -133,7 +134,7 @@ function HomePage() {
                             <th>Time</th>
                             <th>Game</th>
                             <th>Type</th>
-                            <th>Car</th>
+                            {/*<th>Car</th>*/}
                             <th>Posted</th>
                         </tr>
                     </thead>
@@ -154,7 +155,7 @@ function HomePage() {
                             <td>{lap.lap_time}</td>
                             <td>{lap.game_name}</td>
                             <td>{lap.type}</td>
-                            <td>{lap.car}</td>
+                            {/*<td>{lap.car}</td>*/}
                             <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
                         </tr>
                         ))}
@@ -165,7 +166,7 @@ function HomePage() {
                         <button className='show-more' onClick={() => setShowAllLaps(prev => !prev)}>
                             {showAllLaps ? 'Show less' : 'Show more'}
                             <img
-                                src={`../../public/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
+                                src={`/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
                                 alt=""
                             />
                         </button>
