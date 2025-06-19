@@ -8,7 +8,7 @@ import { formatDistanceToNow } from 'date-fns';
 import './LapDetail.css';
 
 const apiUrl = import.meta.env.VITE_API_URL;
-const socket = io("http://localhost:3000");
+const socket = io("https://cc241018-10773.node.fhstp.cc");
 
 function LapDetail() {
     const { id } = useParams();

@@ -161,7 +161,7 @@ export const getGames = async() => {
 
 export const postLap = async (token, lapData) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/newLap`, {
+        const response = await fetch(`${apiUrl}/laps/newLap`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -180,7 +180,7 @@ export const postLap = async (token, lapData) => {
 
 export const updateLap = async (token, lapData) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${lapData.id}/edit`, {
+        const response = await fetch(`${apiUrl}/laps/${lapData.id}/edit`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -199,7 +199,7 @@ export const updateLap = async (token, lapData) => {
 
 export const deleteLap = async (token, lapData) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${lapData.id}/delete`, {
+        const response = await fetch(`${apiUrl}/laps/${lapData.id}/delete`, {
             method: 'POST',
             headers: {
                 'Authorization': `Bearer ${token}`
@@ -231,7 +231,7 @@ export const getLapDetails = async(token, id) => {
 
 export const getComments = async(token, id) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${id}/comments`, {
+        const response = await fetch(`${apiUrl}/laps/${id}/comments`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             },
@@ -246,7 +246,7 @@ export const getComments = async(token, id) => {
 
 export const postComment = async (token, lapId, commentInput) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${lapId}/comments`, {
+        const response = await fetch(`${apiUrl}/laps/${lapId}/comments`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -268,7 +268,7 @@ export const postComment = async (token, lapId, commentInput) => {
 
 export const updateComment = async (token, lapId, commentInput) => {
     try {
-        const response = await fetch(`http://localhost:3000/comments/${lapId}/edit`, {
+        const response = await fetch(`${apiUrl}/comments/${lapId}/edit`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -289,7 +289,7 @@ export const updateComment = async (token, lapId, commentInput) => {
 
 export const deleteComment = async (token, id) => {
     try {
-        const response = await fetch(`http://localhost:3000/comments/${id}/delete`, {
+        const response = await fetch(`${apiUrl}/comments/${id}/delete`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
