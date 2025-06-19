@@ -4,7 +4,7 @@ const http = require('http');
 const server = http.createServer(app);
 const socket = require('./services/socket');
 const io = socket.init(server); // initializes and attaches socket.io
-const port = 3000;
+const port = process.env.PORT || 3000;
 
 const db = require('./services/database');
 // const ws = require('./services/websockets');
@@ -16,7 +16,7 @@ const path = require("path");
 
 const cors = require('cors');
 app.use(cors({
-    origin: 'http://localhost:5173',
+    // origin: 'http://localhost:5173',
     credentials: true
 }))
 
@@ -40,11 +40,17 @@ const trackRouter = require("./routes/track");
 const lapRouter = require("./routes/lap");
 const commentRouter = require("./routes/comment");
 
-app.use("/", indexRouter);
-app.use("/users", userRouter);
-app.use("/tracks", trackRouter);
-app.use("/laps", lapRouter);
-app.use("/", commentRouter);
+// app.use("/", indexRouter);
+// app.use("/users", userRouter);
+// app.use("/tracks", trackRouter);
+// app.use("/laps", lapRouter);
+// app.use("/", commentRouter);
+
+app.use("/api", indexRouter);
+app.use("/api/users", userRouter);
+app.use("/api/tracks", trackRouter);
+app.use("/api/laps", lapRouter);
+app.use("/api", commentRouter);
 
 // function errorHandler(error, req, res, next) {
 //     res.render("error", {error: error})
@@ -55,6 +61,12 @@ app.use("/", commentRouter);
 // app.listen(port, () => {
 //     console.log(`Example app listening at http://localhost:${port}`);
 // });
+
+app.use(express.static(path.join(__dirname, '../frontend/dist')))
+
+app.use((req, res) => {
+    res.sendFile(path.join(__dirname, "../frontend/dist", "index.html"))
+})
 
 server.listen(port, () => {
     console.log(`Example app listening at http://localhost:${port}`);
