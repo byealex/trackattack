@@ -7,7 +7,7 @@ export const getHomeFeed = async() => {
         return await response.json();
     } catch (error) {
         console.log('Fetch error message: ', error.message);
-        throw new Error('Failed to profile');
+        throw new Error('Failed to fetch home feed');
     }
 }
 
@@ -54,7 +54,7 @@ export const login = async (username, password) => {
 
     } catch (error) {
         console.error('Login error message: ', error.message);
-        throw new Error(error.error || 'Login failed')
+        throw new Error('Login failed')
     }
 }
 
@@ -92,8 +92,8 @@ export const getUser = async(token, id) => {
 
 export const editProfile = async(token, userId, formData) => {
     try {
-        const response = await fetch(`${apiUrl}/users/${userId}/edit`, {
-            method: 'POST',
+        const response = await fetch(`${apiUrl}/users/${userId}`, {
+            method: 'PUT',
             headers: {
                 'Authorization': `Bearer ${token}`
             },
@@ -112,7 +112,6 @@ export const deleteProfile = async(token, userId) => {
         const response = await fetch(`${apiUrl}/users/${userId}`, {
             method: 'DELETE',
             headers: {
-                // 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             },
         });
@@ -161,7 +160,7 @@ export const getGames = async() => {
 
 export const postLap = async (token, lapData) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/newLap`, {
+        const response = await fetch(`${apiUrl}/laps/newLap`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -174,14 +173,14 @@ export const postLap = async (token, lapData) => {
 
     } catch (error) {
         console.error('Post lap error message: ', error.message);
-        throw new Error(error.error || 'Lap post failed')
+        throw new Error('Lap post failed')
     }
 }
 
 export const updateLap = async (token, lapData) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${lapData.id}/edit`, {
-            method: 'POST',
+        const response = await fetch(`${apiUrl}/laps/${lapData.id}`, {
+            method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
@@ -193,14 +192,14 @@ export const updateLap = async (token, lapData) => {
 
     } catch (error) {
         console.error('Update lap error message: ', error.message);
-        throw new Error(error.error || 'Lap update failed')
+        throw new Error('Lap update failed')
     }
 }
 
 export const deleteLap = async (token, lapData) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${lapData.id}/delete`, {
-            method: 'POST',
+        const response = await fetch(`${apiUrl}/laps/${lapData.id}`, {
+            method: 'DELETE',
             headers: {
                 'Authorization': `Bearer ${token}`
             },
@@ -210,7 +209,7 @@ export const deleteLap = async (token, lapData) => {
 
     } catch (error) {
         console.error('Delete lap error message: ', error.message);
-        throw new Error(error.error || 'Lap delete failed')
+        throw new Error('Lap delete failed')
     }
 }
 
@@ -231,7 +230,7 @@ export const getLapDetails = async(token, id) => {
 
 export const getComments = async(token, id) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${id}/comments`, {
+        const response = await fetch(`${apiUrl}/laps/${id}/comments`, {
             headers: {
                 'Authorization': `Bearer ${token}`
             },
@@ -246,7 +245,7 @@ export const getComments = async(token, id) => {
 
 export const postComment = async (token, lapId, commentInput) => {
     try {
-        const response = await fetch(`http://localhost:3000/laps/${lapId}/comments`, {
+        const response = await fetch(`${apiUrl}/laps/${lapId}/comments`, {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -262,14 +261,14 @@ export const postComment = async (token, lapId, commentInput) => {
 
     } catch (error) {
         console.error('Post comment error message: ', error.message);
-        throw new Error(error.error || 'Comment post failed')
+        throw new Error('Comment post failed')
     }
 }
 
 export const updateComment = async (token, lapId, commentInput) => {
     try {
-        const response = await fetch(`http://localhost:3000/comments/${lapId}/edit`, {
-            method: 'POST',
+        const response = await fetch(`${apiUrl}/comments/${lapId}`, {
+            method: 'PUT',
             headers: {
                 'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
@@ -283,16 +282,15 @@ export const updateComment = async (token, lapId, commentInput) => {
 
     } catch (error) {
         console.error('Update comment error message: ', error.message);
-        throw new Error(error.error || 'Comment update failed')
+        throw new Error('Comment update failed')
     }
 }
 
 export const deleteComment = async (token, id) => {
     try {
-        const response = await fetch(`http://localhost:3000/comments/${id}/delete`, {
-            method: 'POST',
+        const response = await fetch(`${apiUrl}/comments/${id}`, {
+            method: 'DELETE',
             headers: {
-                'Content-Type': 'application/json',
                 'Authorization': `Bearer ${token}`
             }
         });
@@ -301,6 +299,6 @@ export const deleteComment = async (token, id) => {
 
     } catch (error) {
         console.error('Delete comment error message: ', error.message);
-        throw new Error(error.error || 'Comment delete failed')
+        throw new Error('Comment delete failed')
     }
 }

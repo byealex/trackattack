@@ -1,16 +1,21 @@
 import {useState} from "react";
 import {Link, useLocation, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
-import './Login.css'
+import '../styles/Login.css'
 
 function Login() {
-    // default credentials for testing/demo purposes
     const [username, setUsername] = useState('');
     const [password, setPassword] = useState('');
     const [error, setError] = useState('');
 
     const navigate = useNavigate();
+
+    // Get the current location object from React Router
     const location = useLocation();
+
+    // Extract the previous route user came from, if available
+    // used after login or redirects from protected routes
+    // Fallback to '/' (home) if no "from" location is stored in state
     const from = location.state?.from?.pathname || '/';
 
     // handles login submission by calling the API and navigating to users if successful

@@ -1,11 +1,12 @@
 import * as apiService from "../services/apiService.js";
-import {Link, useNavigate, useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router-dom";
 import {useEffect, useState} from "react";
 import { LAP_TYPES } from "../constants/lapTypes.js";
 
-import './PostLapForm.css'
+import '../styles/PostLapForm.css'
 
-const apiUrl = import.meta.env.VITE_API_URL;
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function PostLapForm() {
     const { id } = useParams();
@@ -23,8 +24,10 @@ function PostLapForm() {
     });
     const [games, setGames] = useState([]);
     const [tracks, setTracks] = useState([]);
+
     const [error, setError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+
     const navigate = useNavigate()
 
     let isEdit = !!id;
@@ -50,7 +53,6 @@ function PostLapForm() {
         setError('');
 
         try {
-            // const token = localStorage.getItem('token');
             const data = await apiService.getGames();
             setGames(data);
         } catch (error) {
@@ -141,15 +143,19 @@ function PostLapForm() {
         }
     }, [])
 
+
+    // After both currentUser and lapData are fetched, check if the logged-in user
+    // is allowed to edit the lap. If not, redirect them to the lap detail page.
+
+    // This extra protection is necessary in case someone manually navigates to
+    // the edit page (e.g. by typing the URL), bypassing the UI-level checks.
     useEffect(() => {
         if (isEdit && currentUser && lapData?.user_id) {
+            // If the logged-in user is not the owner of the lap, redirect them to the lap detail page
             if (lapData.user_id !== currentUser.id) {
-                console.log(lapData.user_id)
-                console.log(currentUser.id)
-                navigate(`/laps/${id}`); // redirect to lap detail if not owner
+                navigate(`/laps/${id}`);
             }
         }
-        console.log("Updated game_id:", lapData.game_id);
     }, [isEdit, currentUser, lapData, id, navigate]);
 
     if(isLoading) return <div>Posting lap...</div>;
@@ -167,7 +173,7 @@ function PostLapForm() {
                     <div id='games-row'>
                         {games.map(game => (
                             <button
-                                type="button"
+                                type="button" // if not specified, it till try to submit the form
                                 className={lapData.game_id === game.id ? 'game-select active' : 'game-select'}
                                 key={game.id}
                                 onClick={() => setLapData(prev => ({...prev, game_id: game.id}))}
@@ -175,7 +181,7 @@ function PostLapForm() {
                                 { lapData.game_id === game.id && (
                                     <img id='selected-check' src="/selected_check.svg" alt=""/>
                                 )}
-                                <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
+                                <img className="game-select-cover" src={`${backendUrl}${game.cover_url}`} alt=""/>
                                 <p>{game.name}</p>
                             </button>
                         ))}

@@ -1,5 +1,6 @@
 const db = require("../services/database").config;
 
+// not used, but there just in case
 let getLaps = () => new Promise((resolve, reject) => {
     let sql = 'SELECT * ' +
         'FROM lap';
@@ -30,25 +31,6 @@ let getLapDetails = (id) => new Promise((resolve, reject) => {
     })
 })
 
-// let getFastestLapsByTrackId = (trackId, limit=1) => new Promise((resolve, reject) => {
-//     let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name, track.layout_url AS track_layout ' +
-//         'FROM lap ' +
-//         'JOIN user ON lap.user_id = user.id ' +
-//         'JOIN game ON lap.game_id = game.id ' +
-//         'JOIN track ON lap.track_id = track.id ' +
-//         'WHERE track.id = ' + db.escape(parseInt(trackId)) + ' ' +
-//         'ORDER BY lap.lap_time ASC ' +
-//         `LIMIT ${db.escape(parseInt(limit))}`;
-//
-//     db.query(sql, function(err, result, fields) {
-//         if(err) {
-//             reject(err)
-//         } else {
-//             resolve(result[0])
-//         }
-//     })
-// })
-
 let getRecentLaps = (limit) => new Promise((resolve, reject) => {
     let sql = 'SELECT lap.*, user.username, game.name AS game_name, track.name AS track_name, track.layout_url AS track_layout ' +
         'FROM lap ' +
@@ -58,7 +40,7 @@ let getRecentLaps = (limit) => new Promise((resolve, reject) => {
         ' ORDER BY lap.created_at DESC ' +
         'LIMIT ' + db.escape(limit);
 
-    console.log('RECENT LAPS: ' + sql)
+    // console.log('RECENT LAPS: ' + sql)
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -79,7 +61,7 @@ let getRecentLapsByUser = (userId, limit) => new Promise((resolve, reject) => {
         ' ORDER BY lap.created_at DESC ' +
         'LIMIT ' + db.escape(limit);
 
-    console.log('RECENT LAPS: ' + sql)
+    // console.log('RECENT LAPS: ' + sql)
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -99,7 +81,7 @@ let getRecentLapsByTrack = (trackId, limit=3) => new Promise((resolve, reject) =
         ' ORDER BY lap.created_at DESC ' +
         'LIMIT ' + db.escape(limit);
 
-    console.log('RECENT LAPS: ' + sql)
+    // console.log('RECENT LAPS: ' + sql)
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -141,7 +123,7 @@ let getLeaderboardByTrack = (trackId, limit=3) => new Promise((resolve, reject) 
         ' ORDER BY lap.lap_time ASC ' +
         'LIMIT ' + db.escape(limit);
 
-    console.log('FASTEST LAPS/LEADERBOARD: ' + sql)
+    // console.log('FASTEST LAPS/LEADERBOARD: ' + sql)
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -168,7 +150,7 @@ let createLap = (lapData) => new Promise((resolve, reject) => {
         db.escape(lapData.game_id) + ", " +
         db.escape(lapData.track_id) + ')';
 
-    console.log(sql);
+    // console.log(sql);
 
     db.query(sql, function(err, result, fields) {
         if(err) {

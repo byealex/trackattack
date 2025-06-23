@@ -1,16 +1,18 @@
-// import {Link} from "react-router-dom";
-// import './HomePage.css';
-import './Tracks.css'
-
-import {use, useEffect, useState} from "react";
-import {Link, useNavigate} from "react-router-dom";
+import {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
-import {LAP_TYPES} from "../constants/lapTypes.js";
-const apiUrl = import.meta.env.VITE_API_URL;
+import '../styles/Tracks.css'
+
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function Tracks() {
     const [tracks, setTracks] = useState([]);
+
+    // filters
+    // search filter
     const [filterText, setFilterText] = useState('');
+    // dropdown filters/sorting
     const [nameSort, setNameSort] = useState('');
     const [lengthSort, setLengthSort] = useState('');
 
@@ -24,7 +26,7 @@ function Tracks() {
 
         try {
             const data = await apiService.getTracks();
-            console.log('Fetched tracks:', data);
+            // console.log('Fetched tracks:', data);
             setTracks(data);
         } catch (error) {
             setError(error.message);
@@ -36,49 +38,36 @@ function Tracks() {
         }
     }
 
-    const handleClick = async (trackId) => {
-        setIsLoading(true);
-        setError('');
-
-
-        try {
-            navigate(`/tracks/${trackId}`)
-        } catch (error) {
-            setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/tracks');
-            }
-        } finally {
-            setIsLoading(false);
-        }
-    }
-
-    // triggers every time the id changes
     useEffect(() => {
         fetchTrack();
     }, []);
 
+    // Filters and sorts the track list based on user input and selected sort options.
+    // Sorting is applied in two stages: first by name, then by length.
+    // Creates a copy of the tracks array to avoid mutating the original
     const filteredTracks = [...tracks]
+        // Filters tracks based on user input (case-insensitive match on track name)
         .filter((track) =>
             track.name.toLowerCase().includes(filterText.toLowerCase())
         )
+        // Sorts tracks by name if a nameSort option is selected ("asc" or "desc")
         .sort((a, b) => {
             if (nameSort === "asc") {
                 return a.name.localeCompare(b.name);
             } else if (nameSort === "desc") {
                 return b.name.localeCompare(a.name);
             }
-            return 0;
+            return 0; // No sorting if nameSort is not set
         })
+        // Then sort tracks by length (in kilometers) if a lengthSort is selected
         .sort((a, b) => {
             if (lengthSort === "short") {
                 return a.length_km - b.length_km;
             } else if (lengthSort === "long") {
                 return b.length_km - a.length_km;
             }
-            return 0;
+            return 0; // No sorting if lengthSort is not set
         });
-
 
     if(isLoading) return <div>Loading tracks...</div>;
 
@@ -88,7 +77,9 @@ function Tracks() {
         <div className="content">
             <h1>Track List</h1>
 
+            {/*the row of filters (dropdowns and search input) above the track cards*/}
             <div className="filter-row">
+                {/*dropdowns*/}
                 <div className="filter">
                     <div className="dropdown">
                         <label htmlFor="nameSort">Sort by Name</label>
@@ -117,6 +108,7 @@ function Tracks() {
                     </div>
                 </div>
 
+                {/*search input*/}
                 <div className="search-container">
                     <input
                         type="text"
@@ -128,12 +120,13 @@ function Tracks() {
                 </div>
             </div>
 
+            {/*displays the tracks as cards, based on applied filters*/}
             <div className="tracks-overview">
                 {filteredTracks.map(track => (
-                        <button className='track-card' onClick={() => navigate(`/tracks/${track.id}`)} key={track.id}>
-                            <img src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" />
-                            <p>{track.name}</p>
-                        </button>
+                    <button className='track-card' onClick={() => navigate(`/tracks/${track.id}`)} key={track.id}>
+                        <img src={`${backendUrl}${track.layout_url}`} alt={track.name} width="100" />
+                        <p>{track.name}</p>
+                    </button>
                 ))}
             </div>
         </div>

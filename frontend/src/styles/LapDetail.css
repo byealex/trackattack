@@ -2,7 +2,6 @@
     display: flex;
     justify-content: space-between;
     gap: 2rem;
-    /*padding: 2rem;*/
 }
 
 .lap-main-header {
@@ -13,22 +12,15 @@
 }
 
 .lap-main {
-    /*flex: 0 1 auto;*/
-    /*max-width: 70%;*/
     width: 900px;
-    /*width: fit-content;*/
 }
 
 .lap-sidebar {
     flex: 1;
     max-width: 35%;
-    /*background-color: #121212;*/
     padding: 1rem;
     border-radius: 12px;
     color: white;
-    /*display: flex;*/
-    /*flex-direction: column;*/
-    /*gap: 2rem;*/
 }
 
 .lap-sidebar h3 {
@@ -39,11 +31,13 @@
 
 .user-card {
     display: flex;
+    align-items: center;
     gap: 1rem;
 }
 
 .profile-pic {
-    width: 64px;
+    width: 100px;
+    height: 100px;
     border-radius: 999px;
     object-fit: cover;
 }
@@ -52,7 +46,6 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
-    /*background-color: #f0f0f0;*/
     border-radius: 18px;
 }
 
@@ -89,13 +82,7 @@
     box-sizing: border-box;
     overflow: hidden;
     margin: 2rem auto;
-    /*box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);*/
-    /*transition: transform 0.2s ease;*/
 }
-
-/*.media-wrapper:hover {*/
-/*    transform: scale(1.01);*/
-/*}*/
 
 .react-player {
     border-radius: 12px;
@@ -170,20 +157,10 @@
     color: #969696;
 }
 
-.empty-comment-state p {
-    /*text-align: center;*/
-}
-
 .all-comments {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-}
-
-.single-comment {
-    /*height: 100px;*/
-    /*display: flex;*/
-    /*flex-direction: column;*/
 }
 
 .comment-header {
@@ -213,17 +190,4 @@
     font-size: 0.95rem;
     color: #dcdcdc;
     border: none;
-}
-
-#delete-comment {
-    background-color: inherit;
-    font-weight: 400;
-    font-size: 0.95rem;
-    color: #dcdcdc;
-    border: none;
-}
-
-#delete-comment:hover {
-    color: #b11232;
-    /*border: none;*/
 }

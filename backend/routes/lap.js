@@ -5,11 +5,10 @@ const authenticationService = require("../services/authentication");
 
 router.use(authenticationService.authenticateJWT);
 
-router.get('/', lapController.getHomePageFeed);
 router.get('/:id', lapController.getLapDetails);
 
 router.post('/newLap', lapController.createLap);
-router.post('/:id/edit', lapController.updateLap);
-router.post('/:id/delete', lapController.deleteLap);
+router.put('/:id', lapController.updateLap);
+router.delete('/:id', lapController.deleteLap);
 
 module.exports = router;

@@ -1,22 +1,26 @@
 import {useEffect, useState} from "react";
-import {Link, useNavigate, useParams} from "react-router-dom";
+import {useNavigate, useParams} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
-import './TrackDetail.css'
+import '../styles/TrackDetail.css'
 import '../App.css'
 import {LAP_TYPES} from "../constants/lapTypes.js";
 import {formatDistanceToNow} from "date-fns";
 
-const apiUrl = import.meta.env.VITE_API_URL;
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function TrackDetail () {
     const { id } = useParams();
     const [track, setTrack] = useState({});
     const [games, setGames] = useState([]);
+
+    // filters
     const [gameFilter, setGameFilter] = useState('');
     const [typeFilter, setTypeFilter] = useState('');
 
     const [error, setError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+
     const navigate = useNavigate()
 
     const fetchTrack = async () => {
@@ -26,8 +30,7 @@ function TrackDetail () {
         try {
             const token = localStorage.getItem('token');
             const data = await apiService.getTrack(token, id);
-            console.trace("TrackDetail is mounting");
-            console.log(data)
+            // console.log(data)
             setTrack(data);
         } catch (error) {
             setError(error.message);
@@ -45,7 +48,7 @@ function TrackDetail () {
 
         try {
             const data = await apiService.getGames();
-            console.log(data)
+            // console.log(data)
             setGames(data);
         } catch (error) {
             setError(error.message);
@@ -57,26 +60,15 @@ function TrackDetail () {
         }
     }
 
-    // const handleClick = async (lapId) => {
-    //     setIsLoading(true);
-    //     setError('');
-    //
-    //     try {
-    //         navigate(`/laps/${lapId}`)
-    //     } catch (error) {
-    //         setError(error.message);
-    //         if(error.status === 401 || error.status === 403) {
-    //             navigate('/tracks');
-    //         }
-    //     } finally {
-    //         setIsLoading(false);
-    //     }
-    // }
-
     useEffect(() => {
         fetchTrack();
         fetchGames();
     }, []);
+
+
+    // Filter leaderboard laps by selected game and type (if any filters are active)
+    // - If no filter is selected (i.e. gameFilter or typeFilter is falsy), include all laps
+    // - Otherwise, include only laps that match the selected game and/or type
 
     const filteredLeaderboardLaps = track.leaderboard?.filter(lap => {
         const matchesGame = !gameFilter || lap.game_name === gameFilter;
@@ -84,12 +76,14 @@ function TrackDetail () {
         return matchesGame && matchesType;
     })
 
+    // same logic to the recent laps list
     const filteredRecentLaps = track.recentLaps?.filter(lap => {
         const matchesGame = !gameFilter || lap.game_name === gameFilter;
         const matchesType = !typeFilter || lap.type === typeFilter;
         return matchesGame && matchesType;
     })
 
+    // rank for the leaderboard
     // let rank=1;
 
     if(isLoading) return <div>Loading track...</div>;
@@ -105,12 +99,10 @@ function TrackDetail () {
                     </button>
                 </div>
 
-                {/*top row*/}
-                    {/*left half*/}
                 <div className="grid-track-info">
                     <h1 id="track-detail-title">{track.name}</h1>
                     <div id="track-stats">
-                        <img className="flag" src={`${apiUrl}${track.flag_url}`} alt="country flag"/>
+                        <img className="flag" src={`${backendUrl}${track.flag_url}`} alt="country flag"/>
                         <p>{track.location}</p>
                         <p>{track.length_km} km long</p>
                         <p>{track.track_type}</p>
@@ -125,11 +117,12 @@ function TrackDetail () {
                         for react to render the page faster and crash*/}
                         {track.games?.map(game => (
                             <div key={game.id}>
-                                {/*<p>{game.name}</p>*/}
-                                <img className="game-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
+                                <img className="game-cover" src={`${backendUrl}${game.cover_url}`} alt=""/>
                             </div>
                         ))}
                     </div>
+
+                    {/*dropdown filters*/}
                     <div className="filter">
                         <select
                             id="gameFilter"
@@ -155,7 +148,7 @@ function TrackDetail () {
                 </div>
 
                 <div className="grid-track-layout">
-                    <img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt="layout of the track"/>
+                    <img className="track-layout" src={`${backendUrl}${track.layout_url}`} alt="layout of the track"/>
                 </div>
 
                 <div className='grid-leaderboard'>
@@ -223,7 +216,8 @@ function TrackDetail () {
                                         </div>
                                     ) : (
                                         <span className="unverified">Not verified</span>
-                                    )}</td>
+                                    )}
+                                </td>
                             </tr>
                         ))}
                         </tbody>

@@ -5,10 +5,14 @@ import io from "socket.io-client";
 import ReactPlayer from 'react-player';
 import { formatDistanceToNow } from 'date-fns';
 
-import './LapDetail.css';
+import '../styles/LapDetail.css';
 
-const apiUrl = import.meta.env.VITE_API_URL;
-const socket = io("http://localhost:3000");
+// Get API URL from .env file
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
+
+// Connect to backend WebSocket server
+const socket = io(backendUrl);
 
 function LapDetail() {
     const { id } = useParams();
@@ -17,9 +21,12 @@ function LapDetail() {
     const [lapOwner, setLapOwner] = useState({});
     const [track, setTrack] = useState({});
 
+    // Toggle for showing full lap info (basic vs. detailed)
     const [showAllInfos, setShowAllInfos] = useState(false);
+
     const [error, setError] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
+
     const navigate = useNavigate();
 
     // comments
@@ -41,6 +48,7 @@ function LapDetail() {
         }
     };
 
+    // fetch currently logged-in user (for comments, edit checks, etc.)
     const fetchUser = async () => {
         setIsLoading(true);
         setError('');
@@ -56,6 +64,7 @@ function LapDetail() {
         }
     };
 
+    // fetch lap owner's profile data (username, avatar, etc.)
     const fetchLapOwner = async () => {
         setIsLoading(true);
         setError('');
@@ -65,6 +74,7 @@ function LapDetail() {
             setLapOwner(data);
         } catch (error) {
             console.error('Failed to fetch lap owner:', error.message);
+            if(error.status === 401 || error.status === 403) navigate('/');
         } finally {
             setIsLoading(false);
         }
@@ -100,6 +110,7 @@ function LapDetail() {
         }
     };
 
+    // submit a new comment
     const handleSendComment = async () => {
         setError('');
         try {
@@ -113,6 +124,7 @@ function LapDetail() {
         }
     };
 
+    // update an existing comment
     const handleUpdateComment = async (id) => {
         setError('');
         try {
@@ -127,9 +139,12 @@ function LapDetail() {
         }
     };
 
+    // delete a comment (with confirmation prompt)
     const handleDeleteComment = async (id) => {
         if (!confirm('Delete this comment?')) return;
+
         setError('');
+
         try {
             const token = localStorage.getItem('token');
             await apiService.deleteComment(token, id);
@@ -139,27 +154,33 @@ function LapDetail() {
         }
     };
 
+    // Initial load: lap details, logged-in user, and comments
     useEffect(() => {
         fetchLapDetails();
         fetchUser();
         fetchComments();
-    }, [id]);
+    }, [id]); // Dependency: re-run this effect if the route param `id` changes
 
+    // Fetch lap owner's profile after lap is loaded
+    // Once `lap.user_id` becomes available (after lap details are fetched),
     useEffect(() => {
         if (lap.user_id) fetchLapOwner();
     }, [lap.user_id]);
 
+    // Fetch track details after lap is loaded
     useEffect(() => {
         if (lap.track_id) fetchTrack();
     }, [lap.track_id]);
 
     useEffect(() => {
+        // When someone posts a new comment
         socket.on('newComment', (comment) => {
             if (comment.lap_id === lap.id) {
                 setComments(prev => [comment, ...prev]);
             }
         });
 
+        // When a comment is edited
         socket.on('updateComment', (updatedComment) => {
             setComments(prev =>
                 prev.map(c =>
@@ -168,10 +189,12 @@ function LapDetail() {
             );
         });
 
+        // When a comment is deleted
         socket.on('deleteComment', (commentId) => {
             setComments(prev => prev.filter(c => c.id !== commentId));
         });
 
+        // Clean up on unmount
         return () => {
             socket.off('newComment');
             socket.off('updateComment');
@@ -230,6 +253,7 @@ function LapDetail() {
 
     return (
         <div className='content'>
+            {/* Back button to return to the previous page */}
             <button id='return-btn' onClick={() => navigate(-1)}>
                 <img id="return-arrow" src="/back_arrow.svg" alt="" />
             </button>
@@ -237,11 +261,13 @@ function LapDetail() {
 
             <div className="lap-detail-container">
                 <div className="lap-main">
+                    {/* Header: submission time and "Edit" button for owner */}
                     <div className="lap-main-header">
                         {lap.created_at && formatDistanceToNow(lap.created_at, { addSuffix: true })}
                         {lap.user_id === user.id && <Link className="edit" to={`/laps/${lap.id}/edit`}>Edit</Link>}
                     </div>
 
+                    {/* Main media preview: video if available, fallback to image */}
                     {lap.media_url ? (
                         <div className="media-wrapper">
                             <ReactPlayer
@@ -257,13 +283,16 @@ function LapDetail() {
                         <div>
                             <img
                                 className="fallback-track-layout-img"
-                                src={`${apiUrl}${lap.track_layout}`}
+                                src={`${backendUrl}${lap.track_layout}`}
                                 alt="layout of the track"
                             />
                         </div>
                     )}
 
+                    {/* Lap stats — either short or full view */}
                     {visibleInfo}
+
+                    {/* Toggle button to show/hide full lap info */}
                     <div className='show-more-container'>
                         <button className='show-more' onClick={() => setShowAllInfos(prev => !prev)}>
                             {showAllInfos ? 'Show less' : 'Show more'}
@@ -274,8 +303,11 @@ function LapDetail() {
                         </button>
                     </div>
 
+                    {/* Comment Section */}
                     <div className="comment-section">
                         <h2>Comments</h2>
+
+                        {/* Comment input box and post button */}
                         <div className="typing-section">
                             <span id="user">{user.username}</span>
                             <input
@@ -287,38 +319,43 @@ function LapDetail() {
                             />
                             <button id="send-btn" onClick={handleSendComment}>Post</button>
                         </div>
+
+                        {/* Display all comments */}
                         <div className="all-comments">
+                            {/*if no comments available, display this message*/}
                             {comments.length === 0 ? (
                                 <div className='empty-comments-state'>
                                     <p>Be the first one to comment!</p>
                                 </div>
                             ) : (
-                                comments.map(c => (
-                                    <div className='single-comment' key={c.id}>
-                                        <p className="comment-header"><strong>@{c.username}</strong> <span className="created-at">{formatDistanceToNow(c.created_at, { addSuffix: true })}</span></p>
-                                        {editingCommentId === c.id ? (
+                                comments.map(comment => (
+                                    <div className='single-comment' key={comment.id}>
+                                        <p className="comment-header"><strong>@{comment.username}</strong> <span className="created-at">{formatDistanceToNow(comment.created_at, { addSuffix: true })}</span></p>
+
+                                        {/* If editing this comment, show editable input */}
+                                        {editingCommentId === comment.id ? (
                                             <div>
                                                 <input
                                                     value={editInput}
                                                     onChange={(e) => setEditInput(e.target.value)}
                                                     onKeyDown={(e) => {
-                                                        if (e.key === 'Enter') handleUpdateComment(c.id);
+                                                        if (e.key === 'Enter') handleUpdateComment(comment.id);
                                                         if (e.key === 'Escape') setEditingCommentId(null);
                                                     }}
                                                 />
-                                                <button onClick={() => handleUpdateComment(c.id)}>Save</button>
+                                                <button onClick={() => handleUpdateComment(comment.id)}>Save</button>
                                                 <button onClick={() => setEditingCommentId(null)}>Cancel</button>
                                             </div>
                                         ) : (
                                             <div className="comment-text">
-                                                <p>{c.content}</p>
-                                                {c.user_id === user.id && (
+                                                <p>{comment.content}</p>
+                                                {comment.user_id === user.id && (
                                                     <div className="options">
                                                         <button id="edit-comment" onClick={() => {
-                                                            setEditingCommentId(c.id);
-                                                            setEditInput(c.content);
+                                                            setEditingCommentId(comment.id);
+                                                            setEditInput(comment.content);
                                                         }}>Edit</button>
-                                                        <button className="delete-btn" onClick={() => handleDeleteComment(c.id)}>Delete</button>
+                                                        <button className="delete-btn" onClick={() => handleDeleteComment(comment.id)}>Delete</button>
                                                     </div>
                                                 )}
                                             </div>
@@ -330,16 +367,20 @@ function LapDetail() {
                     </div>
                 </div>
 
+                {/* Sidebar with user info and related laps */}
                 <div className="lap-sidebar">
+
+                    {/* Lap owner's user card */}
                     <div className="user-card">
                         <img
                             className="profile-pic"
-                            src={lapOwner.profile_image_url ? `${apiUrl}${lapOwner.profile_image_url}` : '/default-avatar.png'}
+                            src={lapOwner.profile_image_url ? `${backendUrl}${lapOwner.profile_image_url}` : '/default-avatar.png'}
                             alt="User avatar"
                         />
                         <p className="highlight"><strong>{lapOwner.username}</strong></p>
                     </div>
 
+                    {/* More laps from this user */}
                     <div className="lap-list">
                         <h3>More From This User</h3>
                         <div>
@@ -373,6 +414,7 @@ function LapDetail() {
                         </div>
                     </div>
 
+                    {/* Leaderboard for this track */}
                     <div className="lap-list">
                         <h3>This Track's Leaderboard</h3>
                         {track.leaderboard?.map((lap) => (

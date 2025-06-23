@@ -10,11 +10,9 @@ async function getHomePageFeed(req, res, next) {
         console.error('Update lap error:', e);
         res.sendStatus(500);
     }
-    // lapModel.getRecentLaps(10)
-    //     .then(laps => res.json(laps))
-    //     .catch(e => res.sendStatus(500))
 }
 
+// not used, but there just in case
 function getLaps(req, res, next) {
     lapModel.getLaps()
         .then(laps => res.json(laps))
@@ -48,8 +46,9 @@ async function updateLap(req, res, next) {
     try {
         const lap = await lapModel.getLapDetails(lapId);
 
-        console.log(lap.user_id)
-        console.log(userId)
+        // console.log(lap.user_id)
+        // console.log(userId)
+
         if(lap.user_id === userId) {
             await lapModel.updateLap(lapId, lapData);
         }
@@ -62,15 +61,6 @@ async function updateLap(req, res, next) {
         console.error('Update lap error:', e);
         res.sendStatus(500);
     }
-
-    // lapModel.updateLap(lapId, lapData)
-    //     .then(result => {
-    //         res.json({
-    //             message: 'Lap updated successfully',
-    //             id: result
-    //         });
-    //     })
-    //     .catch(e => res.sendStatus(500));
 }
 
 function deleteLap(req, res, next) {

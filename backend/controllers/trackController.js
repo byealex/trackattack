@@ -15,7 +15,6 @@ async function getTrack(req, res, next) {
         const track = await trackModel.getTrack(id);
 
         // Fetch related data in sequence
-        // track.games = await trackModel.getTrackGames(id);
         track.leaderboard = await lapModel.getLeaderboardByTrack(id);
         track.recentLaps = await lapModel.getRecentLapsByTrack(id);
 

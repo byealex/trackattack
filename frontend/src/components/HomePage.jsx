@@ -1,12 +1,14 @@
 import '../App.css'
-import './style.css';
-import './HomePage.css';
+import '../styles/layout.css';
+import '../styles/HomePage.css';
 import {useEffect, useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import {formatDistanceToNow} from "date-fns";
 import ReactPlayer from "react-player";
-const apiUrl = import.meta.env.VITE_API_URL;
+
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function HomePage() {
     const [data, setData] = useState([]);
@@ -35,31 +37,12 @@ function HomePage() {
         }
     }
 
-    // const fetchTracks = async () => {
-    //     setIsLoading(true);
-    //     setError('');
-    //
-    //     try {
-    //         const data = await apiService.getTracks();
-    //         setTracks(data);
-    //         console.log(data);
-    //     } catch (error) {
-    //         setError(error.message);
-    //     } finally {
-    //         setIsLoading(false);
-    //     }
-    // }
-
     useEffect(() => {
         fetchData();
-        // fetchTracks();
     }, [])
 
-
-    // triggers every time the id changes
-    // useEffect(() => {
-    // }, []);
-
+    // only show the 5 most recent laps as default
+    // if user presses 'show more' -> showAllLaps turns true -> show all recentLaps
     const visibleLaps = showAllLaps ? data.recentLaps : data.recentLaps?.slice(0,5);
 
     if(isLoading) return <div>Loading tracks...</div>;
@@ -76,11 +59,12 @@ function HomePage() {
                 <Link id='hero-btn-post-lap' to='/laps/newLap'>Post your lap</Link>
             </div>
 
+            {/*featured cards*/}
             <div id="feature-row">
                 <div id="featured-track">
                     <h2>Featured Track</h2>
                     <div className="featured-card">
-                        <img src={`${apiUrl}${tracks[8]?.layout_url}`} alt=""/>
+                        <img src={`${backendUrl}${tracks[8]?.layout_url}`} alt=""/>
                         <p>{tracks[8]?.name}</p>
                     </div>
                 </div>
@@ -108,16 +92,6 @@ function HomePage() {
                                 <p>{featuredLap.game_name}</p>
                                 <p>{featuredLap.track_name}</p>
                             </div>
-                            {/*<div className='featured-lap-right'>*/}
-                            {/*    {featuredLap.verified ? (*/}
-                            {/*        <div className="verified" aria-label="Verified lap">*/}
-                            {/*            Verified*/}
-                            {/*            <img src="/verified.svg" alt="" aria-hidden="true" />*/}
-                            {/*        </div>*/}
-                            {/*    ) : (*/}
-                            {/*        <p className="unverified">Not verified</p>*/}
-                            {/*    )}*/}
-                            {/*</div>*/}
                         </div>
                     )}
                 </div>
@@ -126,7 +100,6 @@ function HomePage() {
             <div>
                 <h2>Recent Submissions</h2>
                 <table className="recent-submissions">
-                    {/*<colgroup><col /><col style={{ width: "260px" }} /><col /><col /><col /><col style={{ width: "160px" }} /><col style={{ width: "160px" }} /></colgroup>*/}
                     <thead>
                         <tr>
                             <th>User</th>
@@ -134,11 +107,13 @@ function HomePage() {
                             <th>Time</th>
                             <th>Game</th>
                             <th>Type</th>
-                            {/*<th>Car</th>*/}
                             <th>Posted</th>
                         </tr>
                     </thead>
                     <tbody>
+                    {/* Render each visible lap as a clickable row */}
+                        {/* Uses optional chaining (the ? after visibleLaps) in case visibleLaps is still undefined during the initial render.*/}
+                        {/* This can happen because the component renders before the data is fetched from the server.*/}
                         {visibleLaps?.map(lap => (
                         <tr
                             onClick={() => navigate(`/laps/${lap.id}`)}
@@ -155,12 +130,14 @@ function HomePage() {
                             <td>{lap.lap_time}</td>
                             <td>{lap.game_name}</td>
                             <td>{lap.type}</td>
-                            {/*<td>{lap.car}</td>*/}
+                            {/* Shows how long ago the lap was posted (e.g., "3 hours ago") */}
+                            {/* The addSuffix option adds context like "ago" or "in" to the time string. */}
                             <td>{formatDistanceToNow(lap.created_at, { addSuffix: true })}</td>
                         </tr>
                         ))}
                     </tbody>
                 </table>
+                {/* Show/hide toggle for more laps, only if there are more than 5 */}
                 { data.recentLaps?.length > 5 && (
                     <div className='show-more-container'>
                         <button className='show-more' onClick={() => setShowAllLaps(prev => !prev)}>
