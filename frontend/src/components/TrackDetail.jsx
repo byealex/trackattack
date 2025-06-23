@@ -6,7 +6,8 @@ import '../App.css'
 import {LAP_TYPES} from "../constants/lapTypes.js";
 import {formatDistanceToNow} from "date-fns";
 
-const apiUrl = import.meta.env.VITE_API_URL;
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function TrackDetail () {
     const { id } = useParams();
@@ -110,7 +111,7 @@ function TrackDetail () {
                 <div className="grid-track-info">
                     <h1 id="track-detail-title">{track.name}</h1>
                     <div id="track-stats">
-                        <img className="flag" src={`${apiUrl}${track.flag_url}`} alt="country flag"/>
+                        <img className="flag" src={`${backendUrl}${track.flag_url}`} alt="country flag"/>
                         <p>{track.location}</p>
                         <p>{track.length_km} km long</p>
                         <p>{track.track_type}</p>
@@ -126,7 +127,7 @@ function TrackDetail () {
                         {track.games?.map(game => (
                             <div key={game.id}>
                                 {/*<p>{game.name}</p>*/}
-                                <img className="game-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
+                                <img className="game-cover" src={`${backendUrl}${game.cover_url}`} alt=""/>
                             </div>
                         ))}
                     </div>
@@ -155,7 +156,7 @@ function TrackDetail () {
                 </div>
 
                 <div className="grid-track-layout">
-                    <img className="track-layout" src={`${apiUrl}${track.layout_url}`} alt="layout of the track"/>
+                    <img className="track-layout" src={`${backendUrl}${track.layout_url}`} alt="layout of the track"/>
                 </div>
 
                 <div className='grid-leaderboard'>

@@ -63,11 +63,11 @@ app.use("/api", commentRouter);
 //     console.log(`Example app listening at http://localhost:${port}`);
 // });
 
-app.use(express.static(path.join(__dirname, '../frontend/dist')))
-
-app.use((req, res) => {
-    res.sendFile(path.join(__dirname, "../frontend/dist", "index.html"))
-})
+// app.use(express.static(path.join(__dirname, '../frontend/dist')))
+//
+// app.use((req, res) => {
+//     res.sendFile(path.join(__dirname, "../frontend/dist", "index.html"))
+// })
 
 server.listen(port, () => {
     console.log(`Example app listening at http://localhost:${port}`);

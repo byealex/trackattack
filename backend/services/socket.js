@@ -4,7 +4,7 @@ module.exports = {
     init: (server) => {
         io = require('socket.io')(server, {
             cors: {
-                origin: 'https://cc241018-10785.node.fhstp.cc',
+                origin: 'https://cc241018-10773.node.fhstp.cc',
                 methods: ['GET', 'POST']
             }
         });

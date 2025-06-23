@@ -4,7 +4,8 @@ import {Link, useNavigate} from "react-router-dom";
 import {formatDistanceToNow} from "date-fns";
 import './Profile.css'
 
-const apiUrl = import.meta.env.VITE_API_URL;
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function Profile() {
     const [user, setUser] = useState('');
@@ -56,7 +57,7 @@ function Profile() {
             </div>
 
             <div className='profile-container' key={user.id}>
-                <img className="profile-user-pic" src={ user.profile_image_url ? `${apiUrl}${user.profile_image_url}` : '/default-avatar.png'} alt="User avater" />
+                <img className="profile-user-pic" src={ user.profile_image_url ? `${backendUrl}${user.profile_image_url}` : '/default-avatar.png'} alt="User avater" />
                 <div>
                     <h1>{user.username}</h1>
                     <p>{user.email}</p>

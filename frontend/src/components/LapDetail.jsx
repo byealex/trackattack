@@ -7,7 +7,9 @@ import { formatDistanceToNow } from 'date-fns';
 
 import './LapDetail.css';
 
-const apiUrl = import.meta.env.VITE_API_URL;
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
+
 const socket = io("https://cc241018-10773.node.fhstp.cc");
 
 function LapDetail() {
@@ -257,7 +259,7 @@ function LapDetail() {
                         <div>
                             <img
                                 className="fallback-track-layout-img"
-                                src={`${apiUrl}${lap.track_layout}`}
+                                src={`${backendUrl}${lap.track_layout}`}
                                 alt="layout of the track"
                             />
                         </div>
@@ -334,7 +336,7 @@ function LapDetail() {
                     <div className="user-card">
                         <img
                             className="profile-pic"
-                            src={lapOwner.profile_image_url ? `${apiUrl}${lapOwner.profile_image_url}` : '/default-avatar.png'}
+                            src={lapOwner.profile_image_url ? `${backendUrl}${lapOwner.profile_image_url}` : '/default-avatar.png'}
                             alt="User avatar"
                         />
                         <p className="highlight"><strong>{lapOwner.username}</strong></p>

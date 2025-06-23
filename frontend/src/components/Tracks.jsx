@@ -2,8 +2,8 @@
 // import './HomePage.css';
 import './Tracks.css'
 
-import {use, useEffect, useState} from "react";
-import {Link, useNavigate} from "react-router-dom";
+import {useEffect, useState} from "react";
+import {useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
 import {LAP_TYPES} from "../constants/lapTypes.js";
 const apiUrl = import.meta.env.VITE_API_URL;
@@ -36,22 +36,22 @@ function Tracks() {
         }
     }
 
-    const handleClick = async (trackId) => {
-        setIsLoading(true);
-        setError('');
-
-
-        try {
-            navigate(`/tracks/${trackId}`)
-        } catch (error) {
-            setError(error.message);
-            if(error.status === 401 || error.status === 403) {
-                navigate('/tracks');
-            }
-        } finally {
-            setIsLoading(false);
-        }
-    }
+    // const handleClick = async (trackId) => {
+    //     setIsLoading(true);
+    //     setError('');
+    //
+    //
+    //     try {
+    //         navigate(`/tracks/${trackId}`)
+    //     } catch (error) {
+    //         setError(error.message);
+    //         if(error.status === 401 || error.status === 403) {
+    //             navigate('/tracks');
+    //         }
+    //     } finally {
+    //         setIsLoading(false);
+    //     }
+    // }
 
     // triggers every time the id changes
     useEffect(() => {
@@ -131,7 +131,7 @@ function Tracks() {
             <div className="tracks-overview">
                 {filteredTracks.map(track => (
                         <button className='track-card' onClick={() => navigate(`/tracks/${track.id}`)} key={track.id}>
-                            <img src={`${apiUrl}${track.layout_url}`} alt={track.name} width="100" />
+                            <img src={`${apiUrl.replace('/api', '')}${track.layout_url}`} alt={track.name} width="100" />
                             <p>{track.name}</p>
                         </button>
                 ))}

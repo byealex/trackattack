@@ -5,7 +5,8 @@ import { LAP_TYPES } from "../constants/lapTypes.js";
 
 import './PostLapForm.css'
 
-const apiUrl = import.meta.env.VITE_API_URL;
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function PostLapForm() {
     const { id } = useParams();
@@ -175,7 +176,7 @@ function PostLapForm() {
                                 { lapData.game_id === game.id && (
                                     <img id='selected-check' src="/selected_check.svg" alt=""/>
                                 )}
-                                <img className="game-select-cover" src={`${apiUrl}${game.cover_url}`} alt=""/>
+                                <img className="game-select-cover" src={`${backendUrl}${game.cover_url}`} alt=""/>
                                 <p>{game.name}</p>
                             </button>
                         ))}

@@ -6,7 +6,9 @@ import {Link, useNavigate} from "react-router-dom";
 import * as apiService from "../services/apiService.js";
 import {formatDistanceToNow} from "date-fns";
 import ReactPlayer from "react-player";
-const apiUrl = import.meta.env.VITE_API_URL;
+
+// const apiUrl = import.meta.env.VITE_API_URL;
+const backendUrl = import.meta.env.VITE_API_URL.replace('/api', '');
 
 function HomePage() {
     const [data, setData] = useState([]);
@@ -62,7 +64,7 @@ function HomePage() {
 
     const visibleLaps = showAllLaps ? data.recentLaps : data.recentLaps?.slice(0,5);
 
-    if(isLoading) return <div>Loading tracks...</div>;
+    if(isLoading) return <div>Loading home feed...</div>;
 
     if(error) return <div style={{color: 'red'}}>{error}</div>
 
@@ -80,7 +82,7 @@ function HomePage() {
                 <div id="featured-track">
                     <h2>Featured Track</h2>
                     <div className="featured-card">
-                        <img src={`${apiUrl}${tracks[8]?.layout_url}`} alt=""/>
+                        <img src={`${backendUrl}${tracks[8]?.layout_url}`} alt=""/>
                         <p>{tracks[8]?.name}</p>
                     </div>
                 </div>
