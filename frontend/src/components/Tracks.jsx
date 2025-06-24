@@ -124,7 +124,7 @@ function Tracks() {
             <div className="tracks-overview">
                 {filteredTracks.map(track => (
                     <button className='track-card' onClick={() => navigate(`/tracks/${track.id}`)} key={track.id}>
-                        <img src={`${backendUrl}${track.layout_url}`} alt={track.name} width="100" />
+                        <img src={`${backendUrl}${track.layout_url}`} alt={`Layout of the track ${track.name}`} />
                         <p>{track.name}</p>
                     </button>
                 ))}

@@ -231,7 +231,7 @@ function LapDetail() {
                     <p>{lap.game_name}</p>
                 </div>
                 {lap.verified ? (
-                    <div className="verified" aria-label="Verified lap">
+                    <div className="verified">
                         Verified
                         <img src="/verified.svg" alt="" aria-hidden="true" />
                     </div>
@@ -254,8 +254,8 @@ function LapDetail() {
     return (
         <div className='content'>
             {/* Back button to return to the previous page */}
-            <button id='return-btn' onClick={() => navigate(-1)}>
-                <img id="return-arrow" src="/back_arrow.svg" alt="" />
+            <button id='return-btn' onClick={() => navigate(-1)} aria-label="Go back">
+                <img id="return-arrow" src="/back_arrow.svg" alt="" aria-hidden="true"/>
             </button>
             <h1>Lap Details</h1>
 
@@ -284,7 +284,7 @@ function LapDetail() {
                             <img
                                 className="fallback-track-layout-img"
                                 src={`${backendUrl}${lap.track_layout}`}
-                                alt="layout of the track"
+                                alt={`Layout of the track ${lap.track_name}`}
                             />
                         </div>
                     )}
@@ -299,6 +299,7 @@ function LapDetail() {
                             <img
                                 src={`/${showAllInfos ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
                                 alt=""
+                                aria-hidden="true"
                             />
                         </button>
                     </div>
@@ -399,8 +400,8 @@ function LapDetail() {
                                         <div className="more-from-user-times">
                                             <p>{lap.lap_time}</p>
                                             {lap.verified !== 0 && (
-                                                <div aria-label="Verified lap">
-                                                    <img src="/verified.svg" alt="" aria-hidden="true" />
+                                                <div>
+                                                    <img src="/verified.svg" alt="Verified lap badge" />
                                                 </div>
                                             )}
                                         </div>
@@ -430,7 +431,7 @@ function LapDetail() {
                                 <div className="username">{lap.username}</div>
                                 <div className="lap-time">
                                     {lap.verified === 1 && (
-                                        <img src="/verified.svg" alt="Verified" />
+                                        <img src="/verified.svg" alt="Verified lap badge" />
                                     )}
                                     <span className="highlight">{lap.lap_time}</span>
                                 </div>

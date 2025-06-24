@@ -137,7 +137,7 @@ function ProfileEditForm() {
                             <img
                                 className="img-preview"
                                 src={`${import.meta.env.VITE_API_URL}${user.profile_image_url}`}
-                                alt="Current profile"
+                                alt="Current profile picture"
                             />
                         </div>
                     )}

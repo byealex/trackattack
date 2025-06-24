@@ -54,7 +54,7 @@ function HomePage() {
     return (
         <div className="content" id="home-div">
             <div id="hero-section">
-                <img id="f1-hero-img" src="/f1-hero.png" alt="generic black and yellow f1 car"/>
+                <img id="f1-hero-img" src="/f1-hero.png" alt="" aria-hidden="true"/>
                 <h1>Push your limits. Share your best laps. Join the race.</h1>
                 <Link id='hero-btn-post-lap' to='/laps/newLap'>Post your lap</Link>
             </div>
@@ -64,7 +64,7 @@ function HomePage() {
                 <div id="featured-track">
                     <h2>Featured Track</h2>
                     <div className="featured-card">
-                        <img src={`${backendUrl}${tracks[8]?.layout_url}`} alt=""/>
+                        <img src={`${backendUrl}${tracks[8]?.layout_url}`} alt={`Layout of ${tracks[8]?.name}`}/>
                         <p>{tracks[8]?.name}</p>
                     </div>
                 </div>
@@ -145,6 +145,7 @@ function HomePage() {
                             <img
                                 src={`/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
                                 alt=""
+                                aria-hidden="true"
                             />
                         </button>
                     </div>

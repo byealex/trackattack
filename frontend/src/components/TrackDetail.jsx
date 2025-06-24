@@ -94,15 +94,15 @@ function TrackDetail () {
         <>
             <div className='content track-details-grid'>
                 <div className="grid-back-button">
-                    <button id='return-btn' onClick={() => navigate(-1)}>
-                        <img id="return-arrow" src="/back_arrow.svg" alt=""/>
+                    <button id='return-btn' onClick={() => navigate(-1)} aria-label="Go back">
+                        <img id="return-arrow" src="/back_arrow.svg" alt="" aria-hidden="true"/>
                     </button>
                 </div>
 
                 <div className="grid-track-info">
                     <h1 id="track-detail-title">{track.name}</h1>
                     <div id="track-stats">
-                        <img className="flag" src={`${backendUrl}${track.flag_url}`} alt="country flag"/>
+                        <img className="flag" src={`${backendUrl}${track.flag_url}`} alt="Flag representing the track's country"/>
                         <p>{track.location}</p>
                         <p>{track.length_km} km long</p>
                         <p>{track.track_type}</p>
@@ -117,7 +117,7 @@ function TrackDetail () {
                         for react to render the page faster and crash*/}
                         {track.games?.map(game => (
                             <div key={game.id}>
-                                <img className="game-cover" src={`${backendUrl}${game.cover_url}`} alt=""/>
+                                <img className="game-cover" src={`${backendUrl}${game.cover_url}`} alt={`${game.name} cover`}/>
                             </div>
                         ))}
                     </div>
@@ -148,7 +148,7 @@ function TrackDetail () {
                 </div>
 
                 <div className="grid-track-layout">
-                    <img className="track-layout" src={`${backendUrl}${track.layout_url}`} alt="layout of the track"/>
+                    <img className="track-layout" src={`${backendUrl}${track.layout_url}`} alt={`Layout of ${track.name}`}/>
                 </div>
 
                 <div className='grid-leaderboard'>

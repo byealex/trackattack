@@ -96,7 +96,7 @@ function PostLapForm() {
         setIsLoading(true);
         setError('');
 
-        console.log('Submitting lapData:', lapData);
+        // console.log('Submitting lapData:', lapData);
 
         try {
             const token = localStorage.getItem('token');
@@ -170,6 +170,7 @@ function PostLapForm() {
                     <div className="push-button-right-container">
                         {isEdit && <button className="delete-btn" type="button" onClick={handleLapDelete}>Delete</button>}
                     </div>
+                    <p>Select Game</p>
                     <div id='games-row'>
                         {games.map(game => (
                             <button
@@ -179,9 +180,9 @@ function PostLapForm() {
                                 onClick={() => setLapData(prev => ({...prev, game_id: game.id}))}
                             >
                                 { lapData.game_id === game.id && (
-                                    <img id='selected-check' src="/selected_check.svg" alt=""/>
+                                    <img id='selected-check' src="/selected_check.svg" alt="" aria-hidden="true"/>
                                 )}
-                                <img className="game-select-cover" src={`${backendUrl}${game.cover_url}`} alt=""/>
+                                <img className="game-select-cover" src={`${backendUrl}${game.cover_url}`} alt={`${game.name} cover`}/>
                                 <p>{game.name}</p>
                             </button>
                         ))}

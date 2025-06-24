@@ -60,7 +60,7 @@ function Profile() {
 
             {/* User card: avatar, username, email, and edit link */}
             <div className='profile-container' key={user.id}>
-                <img className="profile-user-pic" src={ user.profile_image_url ? `${backendUrl}${user.profile_image_url}` : '/default-avatar.png'} alt="User avater" />
+                <img className="profile-user-pic" src={ user.profile_image_url ? `${backendUrl}${user.profile_image_url}` : '/default-avatar.png'} alt="User avatar" />
                 <div>
                     <h1>{user.username}</h1>
                     <p>{user.email}</p>
@@ -105,7 +105,7 @@ function Profile() {
                         <td>
                             {/* Display verification status with badge */}
                             {lap.verified ? (
-                                <div className="verified" aria-label="Verified lap">
+                                <div className="verified">
                                     Verified
                                     <img src="/verified.svg" alt="" aria-hidden="true" />
                                 </div>
@@ -126,6 +126,7 @@ function Profile() {
                         <img
                             src={`/${showAllLaps ? 'show_more_arrow_up' : 'show_more_arrow_down'}.svg`}
                             alt=""
+                            aria-hidden="true"
                         />
                     </button>
                 </div>
