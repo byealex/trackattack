@@ -1,7 +1,7 @@
 import {useState} from "react";
 import {Link, useNavigate} from "react-router-dom";
 import * as apiService from '../services/apiService.js'
-import './Register.css'
+import '../styles/Register.css'
 
 function Register() {
     const [username, setUsername] = useState('');
@@ -17,6 +17,8 @@ function Register() {
 
         try {
             await apiService.register(username, email, password);
+
+            // user then needs to log-in after creating an account to get a valid token
             navigate('/login');
         } catch (error) {
             setError(error.message);

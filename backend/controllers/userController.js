@@ -1,6 +1,5 @@
 const userModel = require("../models/userModel");
 const authenticationService = require("../services/authentication");
-const trackModel = require("../models/trackModel");
 const lapModel = require("../models/lapModel");
 
 function handleLogin(req, res, next) {
@@ -13,14 +12,15 @@ function handleLogin(req, res, next) {
         })
 }
 
+// Retrieve logged-in user's profile along with recent lap submissions
 async function getProfile(req, res, next) {
     const id = req.user.id;
+
     try {
         const user = await userModel.getUser(id);
 
-        // Fetch related data in sequence
+        // Fetch recent laps of the logged-in user and append it to the user object
         user.laps = await lapModel.getRecentLapsByUser(id, 10);
-        // user.laps = await lapModel.getRecentLapsByUserAndTrack(id, 10);
 
         res.send(user);
     } catch (err) {
@@ -53,8 +53,10 @@ async function getUser(req, res, next) {
     }
 }
 
+// Create a new user (registration)
 function createUser(req, res, next) {
     const userData = req.body;
+
     userModel.createUser(userData)
         .then(result => {
             res.status(201).json({ message: 'User created successfully' });
@@ -62,13 +64,15 @@ function createUser(req, res, next) {
         .catch(err => res.sendStatus(500));
 }
 
+// Update an existing user's details, including optional profile image
 function updateUser(req, res, next) {
     const userId = req.params.id;
     const userData = req.body;
 
-    console.log('Incoming body:', req.body);
-    console.log('FILE:', req.file);
+    // console.log('Incoming body:', req.body);
+    // console.log('FILE:', req.file);
 
+    // If a profile image was uploaded, update user's profile image URL accordingly
     if (req.file) {
         userData.profile_image_url = `/uploads/${req.file.filename}`;
     }
@@ -82,6 +86,7 @@ function updateUser(req, res, next) {
 
 function deleteUser(req, res, next) {
     const userId = req.params.id;
+
     userModel.deleteUser(userId)
         .then(result => {
             res.json({ message: 'User deleted successfully' });

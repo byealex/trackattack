@@ -37,7 +37,7 @@ let createComment = (lapId, userId, commentData) => new Promise((resolve, reject
         db.escape(userId) + ", " +
         db.escape(lapId) + ')';
 
-    console.log(sql);
+    // console.log(sql);
 
     db.query(sql, function(err, result, fields) {
         if(err) {
@@ -51,12 +51,10 @@ let createComment = (lapId, userId, commentData) => new Promise((resolve, reject
 let updateComment = (id, user_id, commentData) => new Promise((resolve, reject) => {
     let sql = `UPDATE comment SET ` +
         'content = ' + db.escape(commentData.content) +
-        // 'user_id = ' + db.escape(parseInt(user_id)) + ", " +
-        // 'lap_id = ' + db.escape(commentData.lap_id) +
         ' WHERE id = ' + db.escape(parseInt(id)) + ' AND ' +
         'user_id = ' + db.escape(parseInt(user_id));
 
-    console.log(sql);
+    // console.log(sql);
 
     db.query(sql, function(err, result, fields) {
         if(err) {

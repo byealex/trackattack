@@ -12,7 +12,7 @@ router.get("/", userController.getUsers);
 router.get('/profile', userController.getProfile);
 router.get("/:id", userController.getUser);
 
-router.post('/:id/edit', upload.single('profile_image'), userController.updateUser);
+router.put('/:id', upload.single('profile_image'), userController.updateUser);
 router.delete('/:id', userController.deleteUser);
 
 module.exports = router;

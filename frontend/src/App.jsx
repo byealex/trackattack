@@ -25,12 +25,14 @@ function App() {
                     <Link to={`/users/profile`}>Profile</Link>
                 </div>
             </nav>
+
             <Routes>
                 <Route path='/' element={<Homepage/>}/>
                 <Route path='/login' element={<LoginPage/>}/>
                 <Route path='/register' element={<Register/>}/>
                 <Route path='/tracks' element={<Tracks/>}/>
 
+                {/*protected paths*/}
                 <Route path='/tracks/:id' element={
                     <ProtectedRoute>
                         <TrackDetail/>
@@ -62,6 +64,7 @@ function App() {
                     </ProtectedRoute>
                 }/>
             </Routes>
+
             <footer>
                 <p>&copy; 2025</p>
             </footer>

@@ -7,9 +7,7 @@
 
 .tracks-overview {
     display: grid;
-    /*flex-wrap: wrap;*/
     gap: 2rem;
-    /*justify-content: space-evenly;*/
     grid-template-columns: repeat(auto-fit, minmax(18.75rem, 1fr));
 }
 
@@ -40,5 +38,4 @@
     font-size: 20px;
     text-align: center;
     margin: 0;
-    /*background-color: #181818;*/
 }

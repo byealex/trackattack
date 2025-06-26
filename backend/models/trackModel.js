@@ -3,7 +3,7 @@ const db = require("../services/database").config;
 let getTracks = () => new Promise((resolve, reject) => {
     let sql = 'SELECT * FROM track';
 
-    console.log(sql)
+    // console.log(sql)
 
     db.query(sql, function (err, result, fields) {
         if(err) {
@@ -18,7 +18,7 @@ let getTrack = (id) => new Promise((resolve, reject) => {
     let sql = 'SELECT * FROM track ' +
         `WHERE id = ${db.escape(parseInt(id))}`;
 
-    console.log(sql)
+    // console.log(sql)
 
     db.query(sql, function (err, result, fields) {
         if(err) {
