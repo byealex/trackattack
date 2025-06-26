@@ -90,7 +90,7 @@ input, textarea, select {
 .show-more {
   display: flex;
   justify-content: space-between;
-  color: #797979;
+  color: #B0B0B0;
   background-color: inherit;
   width: 10rem;
   border: none;

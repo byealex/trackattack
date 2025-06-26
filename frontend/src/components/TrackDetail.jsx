@@ -124,26 +124,33 @@ function TrackDetail () {
 
                     {/*dropdown filters*/}
                     <div className="filter">
-                        <select
-                            id="gameFilter"
-                            value={gameFilter}
-                            onChange={(e) => setGameFilter(e.target.value)}
-                        >
-                            <option value="">All Games</option>
-                            {games.map(game => (
-                                <option key={game.id} value={game.name}>{game.name}</option>
-                            ))}
-                        </select>
-                        <select
-                            id="typeFilter"
-                            value={typeFilter}
-                            onChange={(e) => setTypeFilter(e.target.value)}
-                        >
-                            <option value="">All Types</option>
-                            {LAP_TYPES.map(type => (
-                                <option key={type.value} value={type.value}>{type.value}</option>
-                            ))}
-                        </select>
+                        <div className="dropdown">
+                            <label htmlFor="gameFilter">Select Game</label>
+                            <select
+                                id="gameFilter"
+                                value={gameFilter}
+                                onChange={(e) => setGameFilter(e.target.value)}
+                            >
+                                <option value="">All Games</option>
+                                {games.map(game => (
+                                    <option key={game.id} value={game.name}>{game.name}</option>
+                                ))}
+                            </select>
+                        </div>
+
+                        <div className="dropdown">
+                            <label htmlFor="typeFilter">Select Type</label>
+                            <select
+                                id="typeFilter"
+                                value={typeFilter}
+                                onChange={(e) => setTypeFilter(e.target.value)}
+                            >
+                                <option value="">All Types</option>
+                                {LAP_TYPES.map(type => (
+                                    <option key={type.value} value={type.value}>{type.value}</option>
+                                ))}
+                            </select>
+                        </div>
                     </div>
                 </div>
 

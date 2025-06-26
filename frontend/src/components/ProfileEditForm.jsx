@@ -120,6 +120,7 @@ function ProfileEditForm() {
                     <label htmlFor="profile_image">Upload image:</label>
                     <input
                         type="file"
+                        id="profile_image"
                         name="profile_image"
                         onChange={handleFile}
                     />

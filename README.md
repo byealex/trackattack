@@ -139,7 +139,7 @@ This project was built as part of a coursework assignment for FH St. Pölten’s
 
 ---
 
-## 🙋 Author
+## 🙋‍♂️ Author
 
 **Name:** Alexandre Erzadeoglu  
 **Student ID:** cc241018  

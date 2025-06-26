@@ -1,40 +1,36 @@
 ## 🧾 Instructions for Teacher
 
-This file must be submitted with your final project. If any of the required information is missing or incomplete, you will receive **0 points** for your development documentation — no exceptions.
-
 ---
 
 ### ▶️ 1. Setup Instructions (Copy-paste Ready)
 
 #### How to clone your repository:
 ```bash
-# Replace with your actual repository link
-# Make sure I actually have access in Gitlab
 git clone https://git.nwt.fhstp.ac.at/cc241018/ss2025_ccl_cc241018.git
 ```
 
 
-List the exact commands needed to install and start both backend and frontend:
+The exact commands needed to install and start both backend and frontend:
 
 I recommend splitting the terminal or using two different terminals, one for backend and one for frontend, otherwise this might not work as intended. 
+
+Backend: 
 ```bash
-# Backend setup
 cd backend
 npm install
 node app.js
 ```
 
+Frontend, in another terminal:
 ```bash
-# Frontend setup
 cd frontend
 npm install
 npm run dev
 ```
 
-Add any environment variables or `.env` file setup notes if required - here's an example:
+Required environment variables or `.env` file setup:
 
 ```bash
-# Environment setup (if needed)
 Create a file called .env in /backend and add the following:
 DB_USERNAME=cc241018
 DB_PASSWORD=Ij7+Wn0+Sw1@
@@ -58,16 +54,15 @@ User: cc241018
 Password: Ij7+Wn0+Sw1@
 Database Name: cc241018
 ```
-If you used another service (e.g., MongoDB Atlas, Airtable), include a working access link and instructions.
 
 
 #### The link(s) to your instance(s):
 ```
-Backend: 
-Frontend: 
+Backend: https://cc241018-10773.node.fhstp.cc/
+Frontend: https://cc241018-10785.node.fhstp.cc/
 ```
 
-#### Admin Login (if you have one) - create this in your app:
+#### Admin Login:
 ```
 Email: N/A
 Password: N/A
@@ -86,7 +81,7 @@ User 2 Password: hunter2
 
 ### 🧭 3. User Flow / Grading Instructions
 
-Provide a clear walkthrough for testing your app - here's an example:
+A walkthrough for testing the app:
 
 1. Visit the homepage at: http://localhost:5173/
 2. Login as a user.
@@ -107,12 +102,11 @@ Feel free to number the steps. Be as specific as possible. This helps ensure you
 
 ---
 
-Add any additional notes or testing considerations here:
+Additional notes or testing considerations here:
 
 - This app was designed for desktop and not for mobile. For best experiences use a desktop device.
 - In case the token expires (after 1h), you might have to navigate to the profile page under /users/profile and then logout from there and then log back in.\
 In case the profile page is not working properly either, open the dev tools, then go to Application and under Storage > Local Storage > http://localhost:5173 you should find a token. Delete this token and then try to access the profile page again.
+- If the app isn't running properly on campus cloud, try stopping the instances and then run them again. This should fix it.
 
 ---
-
-Delete everything from my examples in here before you submit :)

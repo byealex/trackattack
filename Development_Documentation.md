@@ -1,10 +1,24 @@
 ## 💻 Hosting Setup
 
-Where and how did you host your app?
+Where and how did you host your app?   
+
+The app was hosted on the Campus Cloud provided by FH St. Pölten.    
+I run the app on two instances, one for backend and another one for frontend.
 
 What tools/services did you use for you app?
 
+* Campus Cloud for hosting the live app
+* FileZilla to upload project files to the server
+* MySQL database hosted at database.atp.fhstp.ac.at, managed via phpMyAdmin
+* Vite (React frontend tooling)
+* Node.js / Express backend
+* Multer for handling image uploads
+* Socket.IO for real-time commenting
+
 How did you deploy the frontend and backend?
+
+I deployed the frontend and backend on two separate Campus Cloud instances.   
+The backend runs via node app.js, while the frontend runs using Vite’s dev server (npm run dev). Both parts were uploaded via FileZilla.
 
 ## 🏗️ Project Architecture
 
@@ -40,7 +54,7 @@ Whether you want to post your lap times for future references, simply share it w
 ### What features should I test?
 
 Posting a lap is the heart of this application. Everything is built around this core feature, so it's a must-try. \
-To do so, press on 'Post a lap' in the home page or '+ Post' in the navbar to enter the Post Lap Form. Choose any game, any tracks, enter any time using hh:mm:sss.fff format and for best experience, go to YouTube and search for a random hotlap video (or any other video, doesn't matter for testing purposes) and copy the link into the url input field. Any other field can be left out and are optional. Post the lap and you will be redirected to the Lap Detail page of your newly created/posted lap.
+To do so, press on 'Post your lap' in the home page or '+ Post' in the navbar to enter the Post Lap Form. Choose any game, any tracks, enter any time using hh:mm:sss.fff format and for best experience, go to YouTube and search for a random hotlap video (or any other video, doesn't matter for testing purposes) and copy the link into the url input field. Any other field can be left out and are optional. Post the lap and you will be redirected to the Lap Detail page of your newly created/posted lap.
 
 After that, go to a different track than what you have posted, in the Track Details Page, choose any lap from either the leaderboard or recent submissions and post a comment on it. You may also edit and delete that comment.
 
@@ -52,7 +66,7 @@ The main flow depends on your main use-case. Generally there are two main flows:
 
 1. Post a lap time:
     
-   Press on 'Post a lap' in the home page or '+ Post' in the navbar -> fill out the form -> post it -> done\
+   Press on 'Post your lap' in the home page or '+ Post' in the navbar -> fill out the form -> post it -> done\
    You can find all your posted laps in your Profile page. 
 
 2. View laps of other people:
@@ -115,8 +129,11 @@ A possible solution could be to introduce user voting. Once enough upvotes, like
 ## ♿ Accessibility (Optional)
 I incorporated accessibility by applying the POUR principles into my app.
 
-I ensured each image has an appropriate alt property, further enhanced by the addition of aria-labels
+I ensured each image has an appropriate alt property, further enhanced by the addition of aria-labels.
+  
+I made sure that users can navigate the pages using only a keyboard.
 
-I ensured good contrast between the background and the contents of the app.
+I ensured good contrast between the background and the contents of the app.   
+Furthermore, there are no large chunks of texts and simple terminology is applied.
 
-I enabled navigation through my app by only using a keyboard.
+I tested each page with lighthouse from the dev tools. Each page achieves a score of 100 in accessibility.
